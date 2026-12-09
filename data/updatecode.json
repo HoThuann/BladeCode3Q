@@ -1,0 +1,325 @@
+{
+    "lastUpdated": "2026-12-09T17:39:00+07:00",
+    "codes": [
+        {
+            "code": "Heartland3",
+            "status": "active",
+            "releaseDate": "2026-11-20",
+            "expiryDate": null,
+            "sourceChannelId": "announcements",
+            "sourceMessageId": "log-heartland3",
+            "rewards": {
+                "vi": "Quà sự kiện Heartland Đợt 3 (Đã xác minh)",
+                "en": "Heartland Event Reward Batch 3 (Verified)",
+                "zh-CN": "Heartland 活动第3批奖励（已验证）",
+                "zh-TW": "Heartland 活動第3批獎勵（已驗證）",
+                "ko": "Heartland 이벤트 3차 보상 (확인됨)",
+                "ja": "Heartlandイベント第3弾報酬（確認済み）"
+            }
+        },
+        {
+            "code": "Heartland2",
+            "status": "active",
+            "releaseDate": "2026-11-21",
+            "expiryDate": null,
+            "sourceChannelId": "announcements",
+            "sourceMessageId": "log-heartland2",
+            "rewards": {
+                "vi": "Quà sự kiện Heartland Đợt 2 (Đã xác minh)",
+                "en": "Heartland Event Reward Batch 2 (Verified)",
+                "zh-CN": "Heartland 活动第2批奖励（已验证）",
+                "zh-TW": "Heartland 活動第2批獎勵（已驗證）",
+                "ko": "Heartland 이벤트 2차 보상 (확인됨)",
+                "ja": "Heartlandイベント第2弾報酬（確認済み）"
+            }
+        },
+        {
+            "code": "Heartland1",
+            "status": "active",
+            "releaseDate": "2026-11-22",
+            "expiryDate": null,
+            "sourceChannelId": "announcements",
+            "sourceMessageId": "log-heartland1",
+            "rewards": {
+                "vi": "Quà sự kiện Heartland Đợt 1 (Đã xác minh)",
+                "en": "Heartland Event Reward Batch 1 (Verified)",
+                "zh-CN": "Heartland 活动第1批奖励（已验证）",
+                "zh-TW": "Heartland 活動第1批獎勵（已驗證）",
+                "ko": "Heartland 이벤트 1차 보상 (확인됨)",
+                "ja": "Heartlandイベント第1弾報酬（確認済み）"
+            }
+        },
+        {
+            "code": "TOPUP30",
+            "status": "active",
+            "releaseDate": "2026-12-04",
+            "expiryDate": "2026-12-20",
+            "sourceChannelId": "lotuscoin-bonus",
+            "sourceMessageId": "log-topup30",
+            "rewards": {
+                "vi": "Vàng ×1,200, Lệnh Chiêu Mộ Cao Cấp ×4, Mảnh Vạn Năng Tướng UR ×1",
+                "en": "Gold ×1,200, Senior Recruit Order ×4, UR Hero Universal Shard ×1",
+                "zh-CN": "金币 ×1,200、高级招募令 ×4、UR武将万能碎片 ×1",
+                "zh-TW": "金幣 ×1,200、高級招募令 ×4、UR武將萬能碎片 ×1",
+                "ko": "골드 ×1,200, 고급 모집령 ×4, UR 영웅 만능 조각 ×1",
+                "ja": "金貨 ×1,200、高級募集令 ×4、UR武将万能欠片 ×1"
+            }
+        },
+        {
+            "code": "FIRSTFRAME",
+            "status": "active",
+            "releaseDate": "2026-11-27",
+            "expiryDate": "2026-12-20",
+            "sourceChannelId": "lotuscoin-bonus",
+            "sourceMessageId": "log-firstframe",
+            "rewards": {
+                "vi": "Vàng ×600, Lệnh Chiêu Mộ Cao Cấp ×2, Đá Rèn ×10",
+                "en": "Gold ×600, Senior Recruit Order ×2, Forge Stone ×10",
+                "zh-CN": "金币 ×600、高级招募令 ×2、锻造石 ×10",
+                "zh-TW": "金幣 ×600、高級招募令 ×2、鍛造石 ×10",
+                "ko": "골드 ×600, 고급 모집령 ×2, 제련석 ×10",
+                "ja": "金貨 ×600、高級募集令 ×2、鍛造石 ×10"
+            }
+        },
+        {
+            "code": "Thanks2026",
+            "status": "expired",
+            "releaseDate": "2026-11-26",
+            "expiryDate": null,
+            "sourceChannelId": "gift-codes",
+            "sourceMessageId": "log-thanks2026",
+            "rewards": {
+                "vi": "Quà sự kiện Tạ Ơn (Đã hết hạn)",
+                "en": "Thanksgiving Event Reward (Expired)",
+                "zh-CN": "感恩节活动奖励（已过期）",
+                "zh-TW": "感恩節活動獎勵（已過期）",
+                "ko": "추수감사절 이벤트 보상 (만료됨)",
+                "ja": "感謝祭イベント報酬（期限切れ）"
+            }
+        },
+        {
+            "code": "NOVPRIZE",
+            "status": "expired",
+            "releaseDate": "2026-11-24",
+            "expiryDate": "2026-11-27",
+            "sourceChannelId": "gift-codes",
+            "sourceMessageId": "log-novprize",
+            "rewards": {
+                "vi": "Quà Săn Giải Thưởng Tháng 11 - Mã 2 (Đã hết hạn)",
+                "en": "November Prize Hunt Reward - Code 2 (Expired)",
+                "zh-CN": "11月寻宝活动奖励 - 礼包码2（已过期）",
+                "zh-TW": "11月尋寶活動獎勵 - 禮包碼2（已過期）",
+                "ko": "11월 프라이즈 헌트 보상 - 코드 2 (만료됨)",
+                "ja": "11月プライズハント報酬・コード2（期限切れ）"
+            }
+        },
+        {
+            "code": "NOVHUNT",
+            "status": "expired",
+            "releaseDate": "2026-11-21",
+            "expiryDate": "2026-11-27",
+            "sourceChannelId": "gift-codes",
+            "sourceMessageId": "log-novhunt",
+            "rewards": {
+                "vi": "Quà Săn Giải Thưởng Tháng 11 - Mã 1 (Đã hết hạn)",
+                "en": "November Prize Hunt Reward - Code 1 (Expired)",
+                "zh-CN": "11月寻宝活动奖励 - 礼包码1（已过期）",
+                "zh-TW": "11月尋寶活動獎勵 - 禮包碼1（已過期）",
+                "ko": "11월 프라이즈 헌트 보상 - 코드 1 (만료됨)",
+                "ja": "11月プライズハント報酬・コード1（期限切れ）"
+            }
+        },
+        {
+            "code": "Kind2026",
+            "status": "expired",
+            "releaseDate": "2026-11-13",
+            "expiryDate": null,
+            "sourceChannelId": "gift-codes",
+            "sourceMessageId": "log-kind2026",
+            "rewards": {
+                "vi": "Quà Ngày Lòng Tốt Thế Giới (Đã hết hạn)",
+                "en": "World Kindness Day Reward (Expired)",
+                "zh-CN": "世界善良日奖励（已过期）",
+                "zh-TW": "世界善良日獎勵（已過期）",
+                "ko": "세계 친절의 날 보상 (만료됨)",
+                "ja": "世界親切デー報酬（期限切れ）"
+            }
+        },
+        {
+            "code": "Candy2026",
+            "status": "expired",
+            "releaseDate": "2026-11-01",
+            "expiryDate": null,
+            "sourceChannelId": "gift-codes",
+            "sourceMessageId": "log-candy2026",
+            "rewards": {
+                "vi": "Quà sự kiện Halloween (Đã hết hạn)",
+                "en": "Halloween Event Reward (Expired)",
+                "zh-CN": "万圣节活动奖励（已过期）",
+                "zh-TW": "萬聖節活動獎勵（已過期）",
+                "ko": "할로윈 이벤트 보상 (만료됨)",
+                "ja": "ハロウィンイベント報酬（期限切れ）"
+            }
+        },
+        {
+            "code": "ZNQJHT",
+            "status": "expired",
+            "releaseDate": "2026-10-16",
+            "expiryDate": "2026-10-31",
+            "sourceChannelId": "gift-codes",
+            "sourceMessageId": "log-znqjht",
+            "rewards": {
+                "vi": "Quà sự kiện Săn Code Tháng 10 - Mã 3 (Đã hết hạn)",
+                "en": "October Code Hunt Reward - Code 3 (Expired)",
+                "zh-CN": "10月寻码活动奖励 - 礼包码3（已过期）",
+                "zh-TW": "10月尋碼活動獎勵 - 禮包碼3（已過期）",
+                "ko": "10월 코드 헌트 보상 - 코드 3 (만료됨)",
+                "ja": "10月コードハント報酬・コード3（期限切れ）"
+            }
+        },
+        {
+            "code": "Event2026",
+            "status": "expired",
+            "releaseDate": "2026-10-14",
+            "expiryDate": "2026-10-31",
+            "sourceChannelId": "gift-codes",
+            "sourceMessageId": "log-event2026",
+            "rewards": {
+                "vi": "Quà sự kiện Săn Code Tháng 10 - Mã 2 (Đã hết hạn)",
+                "en": "October Code Hunt Reward - Code 2 (Expired)",
+                "zh-CN": "10月寻码活动奖励 - 礼包码2（已过期）",
+                "zh-TW": "10月尋碼活動獎勵 - 禮包碼2（已過期）",
+                "ko": "10월 코드 헌트 보상 - 코드 2 (만료됨)",
+                "ja": "10月コードハント報酬・コード2（期限切れ）"
+            }
+        },
+        {
+            "code": "Quiz2026",
+            "status": "expired",
+            "releaseDate": "2026-10-13",
+            "expiryDate": "2026-10-31",
+            "sourceChannelId": "gift-codes",
+            "sourceMessageId": "log-quiz2026",
+            "rewards": {
+                "vi": "Quà sự kiện Săn Code Tháng 10 - Mã 1 (Đã hết hạn)",
+                "en": "October Code Hunt Reward - Code 1 (Expired)",
+                "zh-CN": "10月寻码活动奖励 - 礼包码1（已过期）",
+                "zh-TW": "10月尋碼活動獎勵 - 禮包碼1（已過期）",
+                "ko": "10월 코드 헌트 보상 - 코드 1 (만료됨)",
+                "ja": "10月コードハント報酬・コード1（期限切れ）"
+            }
+        },
+        {
+            "code": "C6Q2B4",
+            "status": "expired",
+            "releaseDate": "2026-10-01",
+            "expiryDate": null,
+            "sourceChannelId": "announcements",
+            "sourceMessageId": "log-c6q2b4",
+            "rewards": {
+                "vi": "Quà Mốc 15.000 Người Theo Dõi (Đã hết hạn)",
+                "en": "15,000 Followers Milestone Reward (Expired)",
+                "zh-CN": "15,000关注里程碑奖励（已过期）",
+                "zh-TW": "15,000追蹤里程碑獎勵（已過期）",
+                "ko": "15,000 팔로워 달성 보상 (만료됨)",
+                "ja": "15,000フォロワー達成報酬（期限切れ）"
+            }
+        },
+        {
+            "code": "B6W8Q1",
+            "status": "expired",
+            "releaseDate": "2026-09-14",
+            "expiryDate": null,
+            "sourceChannelId": "gift-codes",
+            "sourceMessageId": "log-b6w8q1",
+            "rewards": {
+                "vi": "Giải Đặc Biệt Sự Kiện Cộng Đồng Tháng 9 (Đã hết hạn)",
+                "en": "September Community Event Grand Prize (Expired)",
+                "zh-CN": "9月社区活动特等奖（已过期）",
+                "zh-TW": "9月社群活動特等獎（已過期）",
+                "ko": "9월 커뮤니티 이벤트 대상 (만료됨)",
+                "ja": "9月コミュニティイベント特賞（期限切れ）"
+            }
+        },
+        {
+            "code": "L9X0S5",
+            "status": "expired",
+            "releaseDate": "2026-09-14",
+            "expiryDate": null,
+            "sourceChannelId": "gift-codes",
+            "sourceMessageId": "log-l9x0s5",
+            "rewards": {
+                "vi": "Quà Mốc 2 Sự Kiện Cộng Đồng Tháng 9 (Đã hết hạn)",
+                "en": "September Community Event Milestone 2 (Expired)",
+                "zh-CN": "9月社区活动第2档奖励（已过期）",
+                "zh-TW": "9月社群活動第2檔獎勵（已過期）",
+                "ko": "9월 커뮤니티 이벤트 2단계 보상 (만료됨)",
+                "ja": "9月コミュニティイベント第2段階報酬（期限切れ）"
+            }
+        },
+        {
+            "code": "S1H0X6",
+            "status": "expired",
+            "releaseDate": "2026-09-14",
+            "expiryDate": null,
+            "sourceChannelId": "gift-codes",
+            "sourceMessageId": "log-s1h0x6",
+            "rewards": {
+                "vi": "Quà Mốc 1 Sự Kiện Cộng Đồng Tháng 9 (Đã hết hạn)",
+                "en": "September Community Event Milestone 1 (Expired)",
+                "zh-CN": "9月社区活动第1档奖励（已过期）",
+                "zh-TW": "9月社群活動第1檔獎勵（已過期）",
+                "ko": "9월 커뮤니티 이벤트 1단계 보상 (만료됨)",
+                "ja": "9月コミュニティイベント第1段階報酬（期限切れ）"
+            }
+        },
+        {
+            "code": "BWWEBDES26",
+            "status": "expired",
+            "releaseDate": "2026-11-09",
+            "expiryDate": "2026-11-30",
+            "sourceChannelId": "lotuscoin-bonus",
+            "sourceMessageId": "log-bwwebdes26",
+            "rewards": {
+                "vi": "Vàng ×600, Lệnh Chiêu Mộ Cao Cấp ×6, Rương Trang Bị Bí Ẩn Cao Cấp ×1",
+                "en": "Gold ×600, Senior Recruit Order ×6, Premium Gear Mystery Chest ×1",
+                "zh-CN": "金币 ×600、高级招募令 ×6、高级装备神秘宝箱 ×1",
+                "zh-TW": "金幣 ×600、高級招募令 ×6、高級裝備神秘寶箱 ×1",
+                "ko": "골드 ×600, 고급 모집령 ×6, 고급 장비 미스터리 상자 ×1",
+                "ja": "金貨 ×600、高級募集令 ×6、高級装備ミステリーボックス ×1"
+            }
+        },
+        {
+            "code": "BW2DESK26",
+            "status": "expired",
+            "releaseDate": "2026-10-28",
+            "expiryDate": "2026-11-15",
+            "sourceChannelId": "lotuscoin-bonus",
+            "sourceMessageId": "log-bw2desk26",
+            "rewards": {
+                "vi": "Vàng ×600, Lệnh Chiêu Mộ Cao Cấp ×4, Tăng Tốc Vạn Năng (1h) ×2",
+                "en": "Gold ×600, Advanced Recruitment Order ×4, Universal Turbo (1h) ×2",
+                "zh-CN": "金币 ×600、高级招募令 ×4、通用加速（1小时） ×2",
+                "zh-TW": "金幣 ×600、高級招募令 ×4、通用加速（1小時） ×2",
+                "ko": "골드 ×600, 고급 모집령 ×4, 범용 가속(1시간) ×2",
+                "ja": "金貨 ×600、高級募集令 ×4、万能加速（1時間） ×2"
+            }
+        },
+        {
+            "code": "GIFT09",
+            "status": "expired",
+            "releaseDate": "2026-09-30",
+            "expiryDate": "2026-10-29",
+            "sourceChannelId": "lotuscoin-bonus",
+            "sourceMessageId": "log-gift09",
+            "rewards": {
+                "vi": "Vàng ×1,200, Lệnh Chiêu Mộ Cao Cấp ×5, Tăng Tốc Vạn Năng: 1h ×2",
+                "en": "Gold ×1,200, Senior Recruit Order ×5, Universal Turbo: 1h ×2",
+                "zh-CN": "金币 ×1,200、高级招募令 ×5、通用加速：1小时 ×2",
+                "zh-TW": "金幣 ×1,200、高級招募令 ×5、通用加速：1小時 ×2",
+                "ko": "골드 ×1,200, 고급 모집령 ×5, 범용 가속: 1시간 ×2",
+                "ja": "金貨 ×1,200、高級募集令 ×5、万能加速：1時間 ×2"
+            }
+        }
+    ]
+}

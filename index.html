@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blade War: Three Kingdoms — Gift Code Vault</title>
+  <meta name="description" content="Official gift code tracker and redemption guide for Blade War: Three Kingdoms." />
+  <link rel="icon" type="image/webp" href="./img/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <div class="forge-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="./img/logo.webp" alt="Blade War: Three Kingdoms Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="brandTitle">BLADE WAR</span>
+          <span class="brand-subtitle" data-i18n="brandSubtitle">THREE KINGDOMS • GIFT CODES</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-dropdown" id="langDropdown">
+          <button type="button" class="lang-trigger" id="langTrigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span id="langCurrentLabel">English</span>
+            <span class="lang-chevron" aria-hidden="true">▾</span>
+          </button>
+          <ul class="lang-menu hidden" id="langMenu" role="listbox" aria-label="Language selector">
+            <li role="option" data-lang="vi">🇻🇳 Tiếng Việt</li>
+            <li role="option" data-lang="en">🇺🇸 English</li>
+            <li role="option" data-lang="zh-CN">🇨🇳 简体中文</li>
+            <li role="option" data-lang="zh-TW">🇹🇼 繁體中文</li>
+            <li role="option" data-lang="ko">🇰🇷 한국어</li>
+            <li role="option" data-lang="ja">🇯🇵 日本語</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title" data-i18n="heroTitle">Official Gift Code Vault</h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Latest verified gift codes for Blade War: Three Kingdoms. One-click copy and direct redemption at the official portal.
+        </p>
+        <div class="hero-cta-row">
+          <a href="https://bladewar.evistagame.com/giftcode" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <span data-i18n="redeemPortalBtn">Redeem Now</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <div class="stats-bar">
+            <div class="stat-pill">
+              <span class="stat-label" data-i18n="totalCodes">Total Codes</span>
+              <strong id="statTotal" class="stat-value">0</strong>
+            </div>
+            <div class="stat-pill stat-pill-active">
+              <span class="stat-label" data-i18n="activeCodes">Active Now</span>
+              <strong id="statActive" class="stat-value">0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="Filter and search">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          data-i18n-placeholder="searchPlaceholder"
+          placeholder="Search code or reward..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="filter-group" role="group" aria-label="Status filter">
+        <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">All</button>
+        <button type="button" class="filter-btn" data-filter="active" data-i18n="filterActive">Active</button>
+        <button type="button" class="filter-btn" data-filter="expired" data-i18n="filterExpired">Expired</button>
+      </div>
+    </section>
+
+    <section aria-live="polite">
+      <div id="codesGrid" class="codes-grid"></div>
+      <div id="emptyState" class="empty-state hidden" data-i18n="emptyState">
+        No matching gift codes found.
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2 class="section-title" data-i18n="howToRedeemTitle">How to Redeem Gift Codes</h2>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3 class="guide-step-title" data-i18n="step1Title">1. Find Your Character ID</h3>
+          <p class="guide-step-desc" data-i18n="step1Desc">
+            Launch Blade War: Three Kingdoms and tap your Character Avatar at the top-left corner of the main screen to copy your Character ID.
+          </p>
+        </article>
+        <article class="guide-card">
+          <h3 class="guide-step-title" data-i18n="step2Title">2. Open Redemption Portal</h3>
+          <p class="guide-step-desc" data-i18n="step2Desc">
+            Click 'Redeem Now' above or visit https://bladewar.evistagame.com/giftcode in your browser.
+          </p>
+        </article>
+        <article class="guide-card">
+          <h3 class="guide-step-title" data-i18n="step3Title">3. Claim Your Rewards</h3>
+          <p class="guide-step-desc" data-i18n="step3Desc">
+            Select your Server, paste your Character ID, enter the Gift Code and captcha, then submit. Rewards arrive via in-game Mail.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <p data-i18n="footerNote">Community Gift Code Tracker for Blade War: Three Kingdoms. Auto-synced every 2 hours.</p>
+        <p class="author-signature">Crafted with ⚔ by <strong>M Thuận</strong></p>
+      </div>
+      <p class="sync-meta">
+        <span data-i18n="lastUpdated">Last synced</span>:
+        <time id="lastUpdatedTime">—</time>
+      </p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/app.js" defer></script>
+</body>
+</html>
