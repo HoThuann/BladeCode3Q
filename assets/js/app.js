@@ -1,13 +1,30 @@
 (() => {
   const SUPPORTED_LANGS = ["vi", "en", "zh-CN", "zh-TW", "ko", "ja"];
   const STORAGE_KEY = "bw_giftcode_lang";
+  const USED_CODES_KEY = "bw_used_codes";
+
+  function loadUsedCodes() {
+    try {
+      const raw = localStorage.getItem(USED_CODES_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr.map((c) => String(c).toUpperCase()) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveUsedCodes(set) {
+    localStorage.setItem(USED_CODES_KEY, JSON.stringify(Array.from(set)));
+  }
 
   const state = {
     lang: "en",
     filter: "all",
+    hideUsed: false,
     search: "",
     i18n: {},
     codes: [],
+    usedCodes: loadUsedCodes(),
     lastUpdated: null,
   };
 
@@ -27,6 +44,7 @@
     langMenu: document.getElementById("langMenu"),
     searchInput: document.getElementById("searchInput"),
     filterBtns: document.querySelectorAll(".filter-btn"),
+    hideUsedCheckbox: document.getElementById("hideUsedCheckbox"),
     codesGrid: document.getElementById("codesGrid"),
     emptyState: document.getElementById("emptyState"),
     statTotal: document.getElementById("statTotal"),
@@ -106,10 +124,39 @@
     }, 1600);
   }
 
+  function getEffectiveStatus(item) {
+    if (item.status === "expired") return "expired";
+    if (item.expiryDate) {
+      const endMs = Date.parse(`${item.expiryDate}T23:59:59Z`);
+      if (!Number.isNaN(endMs) && Date.now() > endMs) return "expired";
+    }
+    return "active";
+  }
+
+  function formatCountdown(expiryDate) {
+    if (!expiryDate) return null;
+    const endMs = Date.parse(`${expiryDate}T23:59:59Z`);
+    if (Number.isNaN(endMs)) return null;
+    const diffMs = endMs - Date.now();
+    if (diffMs <= 0) return null;
+    const totalHours = Math.floor(diffMs / 3600000);
+    const days = Math.floor(totalHours / 24);
+    const hours = totalHours % 24;
+    if (days > 0) {
+      return t("timeLeftDays").replace("{d}", days).replace("{h}", hours);
+    }
+    if (hours > 0) {
+      return t("timeLeftHours").replace("{h}", hours);
+    }
+    return t("expiredToday");
+  }
+
   function renderCodes() {
     const query = state.search.trim().toLowerCase();
     const filtered = state.codes.filter((item) => {
-      if (state.filter !== "all" && item.status !== state.filter) return false;
+      const effectiveStatus = getEffectiveStatus(item);
+      if (state.filter !== "all" && effectiveStatus !== state.filter) return false;
+      if (state.hideUsed && state.usedCodes.has(item.code.toUpperCase())) return false;
       if (!query) return true;
 
       const reward = (item.rewards?.[state.lang] || item.rewards?.en || "").toLowerCase();
@@ -127,9 +174,11 @@
 
     const fragment = document.createDocumentFragment();
     filtered.forEach((item) => {
-      const isExpired = item.status === "expired";
+      const effectiveStatus = getEffectiveStatus(item);
+      const isExpired = effectiveStatus === "expired";
+      const isUsed = state.usedCodes.has(item.code.toUpperCase());
       const card = document.createElement("article");
-      card.className = `code-card${isExpired ? " expired" : ""}`;
+      card.className = `code-card${isExpired ? " expired" : ""}${isUsed ? " used" : ""}`;
 
       const top = document.createElement("div");
       top.className = "card-top";
@@ -137,7 +186,23 @@
       const badge = document.createElement("span");
       badge.className = `code-badge ${isExpired ? "badge-expired" : "badge-active"}`;
       badge.textContent = isExpired ? t("statusExpired") : t("statusActive");
-      top.appendChild(badge);
+
+      const usedBtn = document.createElement("button");
+      usedBtn.type = "button";
+      usedBtn.className = `used-btn${isUsed ? " is-used" : ""}`;
+      usedBtn.textContent = isUsed ? t("markedUsedBtn") : t("markUsedBtn");
+      usedBtn.addEventListener("click", () => {
+        const key = item.code.toUpperCase();
+        if (state.usedCodes.has(key)) {
+          state.usedCodes.delete(key);
+        } else {
+          state.usedCodes.add(key);
+        }
+        saveUsedCodes(state.usedCodes);
+        renderCodes();
+      });
+
+      top.append(badge, usedBtn);
 
       const codeRow = document.createElement("div");
       codeRow.className = "code-row";
@@ -170,7 +235,12 @@
 
         if (item.expiryDate) {
           const exp = document.createElement("span");
-          exp.textContent = `${t("expiryLabel")}: ${item.expiryDate}`;
+          const countdown = !isExpired ? formatCountdown(item.expiryDate) : null;
+          if (countdown) {
+            exp.innerHTML = `${t("expiryLabel")}: ${item.expiryDate} · <span class="countdown-pill">${countdown}</span>`;
+          } else {
+            exp.textContent = `${t("expiryLabel")}: ${item.expiryDate}`;
+          }
           dates.appendChild(exp);
         }
 
@@ -229,6 +299,13 @@
       state.search = e.target.value;
       renderCodes();
     });
+
+    if (els.hideUsedCheckbox) {
+      els.hideUsedCheckbox.addEventListener("change", (e) => {
+        state.hideUsed = e.target.checked;
+        renderCodes();
+      });
+    }
 
     els.filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {

@@ -28,7 +28,13 @@
     "lastUpdated": "Cập nhật lần cuối",
     "totalCodes": "Tổng số mã",
     "activeCodes": "Đang hoạt động",
-    "footerNote": "Công cụ cộng đồng hỗ trợ tra cứu Giftcode Blade War: Three Kingdoms. Tự động đồng bộ mỗi 2 giờ."
+    "footerNote": "Công cụ cộng đồng hỗ trợ tra cứu Giftcode Blade War: Three Kingdoms. Tự động đồng bộ mỗi 2 giờ.",
+    "markUsedBtn": "Đánh dấu đã nhập",
+    "markedUsedBtn": "Đã nhập ✓",
+    "hideUsedLabel": "Ẩn mã đã nhập",
+    "timeLeftDays": "Còn {d} ngày {h} giờ",
+    "timeLeftHours": "Còn {h} giờ",
+    "expiredToday": "Hết hạn hôm nay"
   },
   "en": {
     "siteTitle": "Blade War: Three Kingdoms — Gift Code Vault",
@@ -59,7 +65,13 @@
     "lastUpdated": "Last synced",
     "totalCodes": "Total Codes",
     "activeCodes": "Active Now",
-    "footerNote": "Community Gift Code Tracker for Blade War: Three Kingdoms. Auto-synced every 2 hours."
+    "footerNote": "Community Gift Code Tracker for Blade War: Three Kingdoms. Auto-synced every 2 hours.",
+    "markUsedBtn": "Mark Redeemed",
+    "markedUsedBtn": "Redeemed ✓",
+    "hideUsedLabel": "Hide redeemed",
+    "timeLeftDays": "{d}d {h}h left",
+    "timeLeftHours": "{h}h left",
+    "expiredToday": "Expires today"
   },
   "zh-CN": {
     "siteTitle": "Blade War: Three Kingdoms — 礼包码中心",
@@ -90,7 +102,13 @@
     "lastUpdated": "最后同步",
     "totalCodes": "礼包码总数",
     "activeCodes": "当前有效",
-    "footerNote": "Blade War: Three Kingdoms 社区礼包码追踪站。每 2 小时自动同步。"
+    "footerNote": "Blade War: Three Kingdoms 社区礼包码追踪站。每 2 小时自动同步。",
+    "markUsedBtn": "标记已兑换",
+    "markedUsedBtn": "已兑换 ✓",
+    "hideUsedLabel": "隐藏已兑换",
+    "timeLeftDays": "剩余 {d} 天 {h} 小时",
+    "timeLeftHours": "剩余 {h} 小时",
+    "expiredToday": "今日过期"
   },
   "zh-TW": {
     "siteTitle": "Blade War: Three Kingdoms — 禮包碼中心",
@@ -121,7 +139,13 @@
     "lastUpdated": "最後同步",
     "totalCodes": "禮包碼總數",
     "activeCodes": "目前有效",
-    "footerNote": "Blade War: Three Kingdoms 社群禮包碼追蹤站。每 2 小時自動同步。"
+    "footerNote": "Blade War: Three Kingdoms 社群禮包碼追蹤站。每 2 小時自動同步。",
+    "markUsedBtn": "標記已兌換",
+    "markedUsedBtn": "已兌換 ✓",
+    "hideUsedLabel": "隱藏已兌換",
+    "timeLeftDays": "剩餘 {d} 天 {h} 小時",
+    "timeLeftHours": "剩餘 {h} 小時",
+    "expiredToday": "今日過期"
   },
   "ko": {
     "siteTitle": "Blade War: Three Kingdoms — 기프트 코드",
@@ -152,7 +176,13 @@
     "lastUpdated": "마지막 동기화",
     "totalCodes": "전체 코드",
     "activeCodes": "활성 코드",
-    "footerNote": "Blade War: Three Kingdoms 커뮤니티 코드 트래커. 2시간마다 자동 동기화됩니다."
+    "footerNote": "Blade War: Three Kingdoms 커뮤니티 코드 트래커. 2시간마다 자동 동기화됩니다.",
+    "markUsedBtn": "사용 완료 표시",
+    "markedUsedBtn": "사용 완료 ✓",
+    "hideUsedLabel": "사용 완료 숨기기",
+    "timeLeftDays": "{d}일 {h}시간 남음",
+    "timeLeftHours": "{h}시간 남음",
+    "expiredToday": "오늘 만료"
   },
   "ja": {
     "siteTitle": "Blade War: Three Kingdoms — ギフトコード",
@@ -183,6 +213,12 @@
     "lastUpdated": "最終同期",
     "totalCodes": "総コード数",
     "activeCodes": "有効なコード",
-    "footerNote": "Blade War: Three Kingdoms コミュニティコードトラッカー。2時間ごとに自動同期されます。"
+    "footerNote": "Blade War: Three Kingdoms コミュニティコードトラッカー。2時間ごとに自動同期されます。",
+    "markUsedBtn": "使用済みにする",
+    "markedUsedBtn": "使用済み ✓",
+    "hideUsedLabel": "使用済みを非表示",
+    "timeLeftDays": "残り {d}日 {h}時間",
+    "timeLeftHours": "残り {h}時間",
+    "expiredToday": "本日終了"
   }
 }

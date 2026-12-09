@@ -274,6 +274,56 @@ async function main() {
     return;
   }
 
+  // Final strict validation & normalization before writing
+  const LOCALES = ["vi", "en", "zh-CN", "zh-TW", "ko", "ja"];
+  const dateRe = /^\d{4}-\d{2}-\d{2}$/;
+  const dedupedMap = new Map();
+
+  for (const item of store.codes) {
+    if (!item || typeof item.code !== "string" || !item.code.trim()) {
+      throw new Error("Validation failed: found entry with empty code.");
+    }
+    const cleanCode = item.code.trim();
+    const key = cleanCode.toUpperCase();
+    const expiryDate =
+      typeof item.expiryDate === "string" && dateRe.test(item.expiryDate)
+        ? item.expiryDate
+        : null;
+    const isExpired =
+      item.status === "expired" || (expiryDate !== null && expiryDate < today);
+    const status = isExpired ? "expired" : "active";
+
+    const rawRewards = item.rewards && typeof item.rewards === "object" ? item.rewards : {};
+    const fallbackText =
+      LOCALES.map((l) => (typeof rawRewards[l] === "string" ? rawRewards[l].trim() : "")).find(
+        Boolean
+      ) || "";
+    if (!fallbackText) {
+      throw new Error(`Validation failed: "${cleanCode}" has no reward description in any locale.`);
+    }
+    const rewards = {};
+    for (const loc of LOCALES) {
+      const val = typeof rawRewards[loc] === "string" ? rawRewards[loc].trim() : "";
+      rewards[loc] = val || fallbackText;
+    }
+
+    const normalized = {
+      ...item,
+      code: cleanCode,
+      status,
+      expiryDate,
+      rewards,
+    };
+
+    if (!dedupedMap.has(key)) {
+      dedupedMap.set(key, normalized);
+    } else {
+      const prev = dedupedMap.get(key);
+      if (normalized.status === "expired") prev.status = "expired";
+    }
+  }
+
+  store.codes = Array.from(dedupedMap.values());
   store.lastUpdated = new Date().toISOString();
   await fs.writeFile(CODES_FILE, `${JSON.stringify(store, null, 2)}\n`, "utf8");
   console.log("Updated data/codes.json successfully.");

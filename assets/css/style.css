@@ -641,6 +641,63 @@ body {
   margin: 0;
 }
 
+.hide-used-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.hide-used-toggle input {
+  accent-color: var(--amber-bright);
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+}
+
+.used-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.used-btn:hover {
+  border-color: var(--border-amber);
+  color: var(--text-primary);
+}
+
+.used-btn.is-used {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.code-card.used {
+  opacity: 0.52;
+}
+
+.code-card.used .code-text {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.countdown-pill {
+  color: var(--amber-bright);
+  font-weight: 600;
+}
+
 /* Tablet / iPad */
 @media (max-width: 1024px) {
   .guide-grid {
