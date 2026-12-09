@@ -664,11 +664,13 @@ body {
 .meme-inline {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  justify-content: space-between;
+  flex: 1 1 260px;
+  gap: 0.75rem;
   background: var(--bg-canvas);
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
-  padding: 0.3rem 0.6rem 0.3rem 0.3rem;
+  padding: 0.35rem 0.75rem 0.35rem 0.35rem;
 }
 
 .meme-thumb {
