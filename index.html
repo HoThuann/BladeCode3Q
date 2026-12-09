@@ -3,55 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blade War: Three Kingdoms — Gift Code Vault</title>
-  <meta name="description" content="Official gift code tracker and redemption guide for Blade War: Three Kingdoms." />
+  <title data-i18n="siteTitle">Blade War: Three Kingdoms — Gift Code Vault</title>
   <link rel="icon" type="image/webp" href="./img/logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
 <body>
-  <div class="forge-bg" aria-hidden="true"></div>
-
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand">
-        <img src="./img/logo.webp" alt="Blade War: Three Kingdoms Logo" class="brand-logo" />
+      <a href="./" class="brand">
+        <img src="./img/logo.webp" alt="Blade War: Three Kingdoms" class="brand-logo" width="40" height="40" />
         <div class="brand-text">
-          <span class="brand-title" data-i18n="brandTitle">BLADE WAR</span>
-          <span class="brand-subtitle" data-i18n="brandSubtitle">THREE KINGDOMS • GIFT CODES</span>
+          <span class="brand-name" data-i18n="brandTitle">BLADE WAR</span>
+          <span class="brand-sub" data-i18n="brandSubtitle">THREE KINGDOMS • GIFT CODES</span>
         </div>
-      </div>
+      </a>
 
-      <div class="header-actions">
-        <div class="lang-dropdown" id="langDropdown">
-          <button type="button" class="lang-trigger" id="langTrigger" aria-haspopup="listbox" aria-expanded="false">
-            <span class="lang-globe" aria-hidden="true">🌐</span>
-            <span id="langCurrentLabel">English</span>
-            <span class="lang-chevron" aria-hidden="true">▾</span>
-          </button>
-          <ul class="lang-menu hidden" id="langMenu" role="listbox" aria-label="Language selector">
-            <li role="option" data-lang="vi">🇻🇳 Tiếng Việt</li>
-            <li role="option" data-lang="en">🇺🇸 English</li>
-            <li role="option" data-lang="zh-CN">🇨🇳 简体中文</li>
-            <li role="option" data-lang="zh-TW">🇹🇼 繁體中文</li>
-            <li role="option" data-lang="ko">🇰🇷 한국어</li>
-            <li role="option" data-lang="ja">🇯🇵 日本語</li>
-          </ul>
-        </div>
+      <div class="lang-dropdown" id="langDropdown">
+        <button
+          type="button"
+          class="lang-trigger"
+          id="langTrigger"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+        >
+          <span class="lang-icon" aria-hidden="true">🌐</span>
+          <span id="langCurrentLabel">English</span>
+          <span class="lang-chevron" aria-hidden="true">▾</span>
+        </button>
+        <ul class="lang-menu hidden" id="langMenu" role="listbox" aria-label="Language">
+          <li role="option" data-lang="en">English</li>
+          <li role="option" data-lang="vi">Tiếng Việt</li>
+          <li role="option" data-lang="zh-CN">简体中文</li>
+          <li role="option" data-lang="zh-TW">繁體中文</li>
+          <li role="option" data-lang="ko">한국어</li>
+          <li role="option" data-lang="ja">日本語</li>
+        </ul>
       </div>
     </div>
   </header>
 
   <main class="container main-content">
-    <section class="hero">
-      <div class="hero-content">
+    <section class="hero-split">
+      <div class="hero-info">
         <h1 class="hero-title" data-i18n="heroTitle">Official Gift Code Vault</h1>
         <p class="hero-desc" data-i18n="heroDesc">
           Latest verified gift codes for Blade War: Three Kingdoms. One-click copy and direct redemption at the official portal.
         </p>
-        <div class="hero-cta-row">
+
+        <div class="hero-actions">
           <a href="https://bladewar.evistagame.com/giftcode" target="_blank" rel="noopener noreferrer" class="btn-primary">
             <span class="btn-main">
               <span data-i18n="redeemPortalBtn">Redeem Now</span>
@@ -59,21 +64,31 @@
             </span>
             <span class="btn-sub">bladewar.evistagame.com/giftcode</span>
           </a>
-          <div class="stats-bar">
-            <div class="stat-pill">
+
+          <div class="stats-grid">
+            <div class="stat-tile">
               <span class="stat-label" data-i18n="totalCodes">Total Codes</span>
               <strong id="statTotal" class="stat-value">0</strong>
             </div>
-            <div class="stat-pill stat-pill-active">
+            <div class="stat-tile stat-tile-active">
               <span class="stat-label" data-i18n="activeCodes">Active Now</span>
               <strong id="statActive" class="stat-value">0</strong>
             </div>
           </div>
         </div>
       </div>
+
+      <div class="hero-visual">
+        <img
+          src="./img/Blade-War-Three-Kingdoms-Codes.webp"
+          alt="Blade War: Three Kingdoms Banner"
+          class="hero-banner-img"
+          loading="eager"
+        />
+      </div>
     </section>
 
-    <section class="controls-bar" aria-label="Filter and search">
+    <section class="command-bar" aria-label="Filter and search">
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">⌕</span>
         <input
@@ -86,16 +101,18 @@
         />
       </div>
 
-      <div class="filter-group" role="group" aria-label="Status filter">
-        <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">All</button>
-        <button type="button" class="filter-btn" data-filter="active" data-i18n="filterActive">Active</button>
-        <button type="button" class="filter-btn" data-filter="expired" data-i18n="filterExpired">Expired</button>
-      </div>
+      <div class="command-right">
+        <div class="filter-group" role="group" aria-label="Status filter">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">All</button>
+          <button type="button" class="filter-btn" data-filter="active" data-i18n="filterActive">Active</button>
+          <button type="button" class="filter-btn" data-filter="expired" data-i18n="filterExpired">Expired</button>
+        </div>
 
-      <label class="hide-used-toggle">
-        <input type="checkbox" id="hideUsedCheckbox" />
-        <span data-i18n="hideUsedLabel">Hide redeemed</span>
-      </label>
+        <label class="hide-used-toggle">
+          <input type="checkbox" id="hideUsedCheckbox" />
+          <span data-i18n="hideUsedLabel">Hide redeemed</span>
+        </label>
+      </div>
     </section>
 
     <section aria-live="polite">
@@ -117,6 +134,7 @@
             Launch Blade War: Three Kingdoms and tap your Character Avatar at the top-left corner of the main screen to copy your Character ID.
           </p>
         </article>
+
         <article class="guide-card">
           <div class="guide-step-head">
             <span class="guide-step-num">02</span>
@@ -130,6 +148,7 @@
             <span aria-hidden="true">↗</span>
           </a>
         </article>
+
         <article class="guide-card">
           <div class="guide-step-head">
             <span class="guide-step-num">03</span>
