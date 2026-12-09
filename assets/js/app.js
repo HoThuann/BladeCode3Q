@@ -284,6 +284,7 @@
         els.langTrigger.setAttribute("aria-expanded", "false");
         updateLangUI();
         applyTranslations();
+        updateMemeQuote();
         renderCodes();
       });
     });
@@ -361,22 +362,92 @@
     "./img-meme/1796816309578_254505475751624228_6303042144806574804_1f651a980a6ddd631d26bc3488d7066d.jpg",
   ];
 
-  const MEME_QUOTES = [
-    "Chúc bạn hôm nay quay tướng 10 phát ra 3 SSR! ✨",
-    "Code chỉ là phù du, nhân phẩm mới là tất cả. 🎲",
-    "Đừng nhìn nữa, nhập code đi kẻo hết hạn! ⏳",
-    "Nạp ít thôi, giữ thận mà chơi Tam Quốc! 🛡️",
-    "Hôm nay trời đẹp, rất hợp để... đi xin thêm code. 😎",
-    "Chúc bạn đánh đâu thắng đó, leo rank vù vù! ⚔️",
-    "Nhập code xong nhớ vào Thư nhận quà nha, đừng quên đó! 📩",
-    "Tướng xịn không tự nhiên sinh ra, nó đến từ... nhân phẩm. 🍀",
-    "Chúc bạn mở rương toàn đồ đỏ, không dính đồ rác! 🎁",
-    "Bấm ↻ để đổi vận mệnh... hoặc đổi cái meme khác. 🐱",
-  ];
+  const MEME_QUOTES = {
+    vi: [
+      "Chúc bạn hôm nay quay tướng 10 phát ra 3 SSR! ✨",
+      "Code chỉ là phù du, nhân phẩm mới là tất cả. 🎲",
+      "Đừng nhìn nữa, nhập code đi kẻo hết hạn! ⏳",
+      "Nạp ít thôi, giữ thận mà chơi Tam Quốc! 🛡️",
+      "Hôm nay trời đẹp, rất hợp để... đi xin thêm code. 😎",
+      "Chúc bạn đánh đâu thắng đó, leo rank vù vù! ⚔️",
+      "Nhập code xong nhớ vào Thư nhận quà nha, đừng quên đó! 📩",
+      "Tướng xịn không tự nhiên sinh ra, nó đến từ... nhân phẩm. 🍀",
+      "Chúc bạn mở rương toàn đồ đỏ, không dính đồ rác! 🎁",
+      "Bấm ↻ để đổi vận mệnh... hoặc đổi cái meme khác. 🐱",
+    ],
+    en: [
+      "May your next 10-pull bring 3 SSRs! ✨",
+      "Codes are temporary, gacha luck is forever. 🎲",
+      "Stop staring and redeem the code before it expires! ⏳",
+      "Save your wallet, play smart in Three Kingdoms! 🛡️",
+      "Great weather today... perfect for hunting more codes. 😎",
+      "May you win every battle and climb the ranks fast! ⚔️",
+      "Don't forget to check your in-game Mail after redeeming! 📩",
+      "Top-tier heroes don't grow on trees—they come from luck. 🍀",
+      "May every chest you open drop mythic gear! 🎁",
+      "Click ↻ to change your destiny... or just the meme. 🐱",
+    ],
+    "zh-CN": [
+      "祝你今天十连抽直接出3个SSR！✨",
+      "兑换码只是浮云，欧气才是王道。🎲",
+      "别光看着啦，赶紧去兑换，小心过期！⏳",
+      "理性氪金，快乐征战三国！🛡️",
+      "今天天气真好，最适合……再来白嫖几个礼包码。😎",
+      "祝你百战百胜，排位一路连胜！⚔️",
+      "兑换完别忘了去游戏邮箱领取奖励哦！📩",
+      "极品武将不是天生的，全靠人品爆发。🍀",
+      "祝你开箱全是红装，绝不歪垃圾！🎁",
+      "点击 ↻ 改写命运……或者只是换张表情包。🐱",
+    ],
+    "zh-TW": [
+      "祝你今天十連抽直接出3個SSR！✨",
+      "虛寶碼只是浮雲，歐氣才是王道。🎲",
+      "別光看著啦，趕緊去兌換，小心過期！⏳",
+      "理性課金，快樂征戰三國！🛡️",
+      "今天天氣真好，最適合……再來領幾個禮包碼。😎",
+      "祝你百戰百勝，排位一路連勝！⚔️",
+      "兌換完別忘了去遊戲信箱領取獎勵哦！📩",
+      "極品武將不是天生的，全靠人品爆發。🍀",
+      "祝你開箱全是紅裝，絕不歪垃圾！🎁",
+      "點擊 ↻ 改寫命運……或者只是換張迷因圖。🐱",
+    ],
+    ko: [
+      "오늘 10연차에서 SSR 3장 뜨길 기원합니다! ✨",
+      "쿠폰은 거들 뿐, 결국 중요한 건 뽑기 운! 🎲",
+      "구경만 하지 말고 만료되기 전에 얼른 입력하세요! ⏳",
+      "과금은 적당히, 삼국지는 즐겁게! 🛡️",
+      "날씨도 좋은데... 쿠폰이나 더 찾아볼까요? 😎",
+      "백전백승! 랭크 쭉쭉 올리세요! ⚔️",
+      "코드 입력 후 게임 내 우편함 확인하는 거 잊지 마세요! 📩",
+      "전설 장수는 하늘에서 떨어지지 않는다, 오직 운빨! 🍀",
+      "상자 열 때마다 최고급 장비만 나오길! 🎁",
+      "↻ 눌러서 운명을 바꿔보세요... 아니면 짤만 바꾸든가요. 🐱",
+    ],
+    ja: [
+      "今日の10連ガチャでSSRが3枚出ますように！✨",
+      "コードは一時的、でもガチャ運は永遠。🎲",
+      "見ているだけじゃダメ、期限切れ前に今すぐ入力！⏳",
+      "課金は計画的に、三国志を思いっきり楽しもう！🛡️",
+      "いい天気ですね…新しいギフトコードを探すのにぴったり。😎",
+      "連戦連勝！ランクを一気に駆け上がろう！⚔️",
+      "コード入力後はゲーム内メールの受け取りをお忘れなく！📩",
+      "最強武将は偶然じゃない、すべては引きの強さ。🍀",
+      "宝箱を開けるたびに最高レア装備が出ますように！🎁",
+      "↻ を押して運命を変える…か、ただミームを変えるだけ。🐱",
+    ],
+  };
+
+  let currentQuoteIndex = Math.floor(Math.random() * 10);
+
+  function updateMemeQuote() {
+    const quoteEl = document.getElementById("memeQuote");
+    if (!quoteEl) return;
+    const list = MEME_QUOTES[state.lang] || MEME_QUOTES.en;
+    quoteEl.textContent = list[currentQuoteIndex % list.length];
+  }
 
   function showRandomMeme() {
     const img = document.getElementById("memeImg");
-    const quoteEl = document.getElementById("memeQuote");
     if (img && MEME_FILES.length > 0) {
       const current = img.getAttribute("src");
       let next = MEME_FILES[Math.floor(Math.random() * MEME_FILES.length)];
@@ -385,14 +456,9 @@
       }
       img.src = next;
     }
-    if (quoteEl && MEME_QUOTES.length > 0) {
-      const currentQ = quoteEl.textContent;
-      let nextQ = MEME_QUOTES[Math.floor(Math.random() * MEME_QUOTES.length)];
-      if (MEME_QUOTES.length > 1 && nextQ === currentQ) {
-        nextQ = MEME_QUOTES[(MEME_QUOTES.indexOf(currentQ) + 1) % MEME_QUOTES.length];
-      }
-      quoteEl.textContent = nextQ;
-    }
+    const list = MEME_QUOTES[state.lang] || MEME_QUOTES.en;
+    currentQuoteIndex = (currentQuoteIndex + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+    updateMemeQuote();
   }
 
   const memeBtn = document.getElementById("memeRefreshBtn");
