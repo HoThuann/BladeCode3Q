@@ -361,15 +361,38 @@
     "./img-meme/1796816309578_254505475751624228_6303042144806574804_1f651a980a6ddd631d26bc3488d7066d.jpg",
   ];
 
+  const MEME_QUOTES = [
+    "Chúc bạn hôm nay quay tướng 10 phát ra 3 SSR! ✨",
+    "Code chỉ là phù du, nhân phẩm mới là tất cả. 🎲",
+    "Đừng nhìn nữa, nhập code đi kẻo hết hạn! ⏳",
+    "Nạp ít thôi, giữ thận mà chơi Tam Quốc! 🛡️",
+    "Hôm nay trời đẹp, rất hợp để... đi xin thêm code. 😎",
+    "Chúc bạn đánh đâu thắng đó, leo rank vù vù! ⚔️",
+    "Nhập code xong nhớ vào Thư nhận quà nha, đừng quên đó! 📩",
+    "Tướng xịn không tự nhiên sinh ra, nó đến từ... nhân phẩm. 🍀",
+    "Chúc bạn mở rương toàn đồ đỏ, không dính đồ rác! 🎁",
+    "Bấm ↻ để đổi vận mệnh... hoặc đổi cái meme khác. 🐱",
+  ];
+
   function showRandomMeme() {
     const img = document.getElementById("memeImg");
-    if (!img || MEME_FILES.length === 0) return;
-    const current = img.getAttribute("src");
-    let next = MEME_FILES[Math.floor(Math.random() * MEME_FILES.length)];
-    if (MEME_FILES.length > 1 && next === current) {
-      next = MEME_FILES[(MEME_FILES.indexOf(current) + 1) % MEME_FILES.length];
+    const quoteEl = document.getElementById("memeQuote");
+    if (img && MEME_FILES.length > 0) {
+      const current = img.getAttribute("src");
+      let next = MEME_FILES[Math.floor(Math.random() * MEME_FILES.length)];
+      if (MEME_FILES.length > 1 && next === current) {
+        next = MEME_FILES[(MEME_FILES.indexOf(current) + 1) % MEME_FILES.length];
+      }
+      img.src = next;
     }
-    img.src = next;
+    if (quoteEl && MEME_QUOTES.length > 0) {
+      const currentQ = quoteEl.textContent;
+      let nextQ = MEME_QUOTES[Math.floor(Math.random() * MEME_QUOTES.length)];
+      if (MEME_QUOTES.length > 1 && nextQ === currentQ) {
+        nextQ = MEME_QUOTES[(MEME_QUOTES.indexOf(currentQ) + 1) % MEME_QUOTES.length];
+      }
+      quoteEl.textContent = nextQ;
+    }
   }
 
   const memeBtn = document.getElementById("memeRefreshBtn");
