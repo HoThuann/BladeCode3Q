@@ -47,12 +47,6 @@
       return saved;
     }
 
-    const navLang = navigator.language || "en";
-    if (navLang.startsWith("vi")) return "vi";
-    if (navLang === "zh-TW" || navLang === "zh-HK") return "zh-TW";
-    if (navLang.startsWith("zh")) return "zh-CN";
-    if (navLang.startsWith("ko")) return "ko";
-    if (navLang.startsWith("ja")) return "ja";
     return "en";
   }
 
