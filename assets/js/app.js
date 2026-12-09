@@ -347,5 +347,34 @@
     bindEvents();
   }
 
+  const MEME_FILES = [
+    "./img-meme/1796816309478_254505475751624228_6303042144806574804_50cc97df6a81590cd9524b49e3cf848b.jpg",
+    "./img-meme/1796816309504_254505475751624228_6303042144806574804_f81889a67dec697d710ac9d32c3017b9.jpg",
+    "./img-meme/1796816309518_254505475751624228_6303042144806574804_f0151d4cafd85b29388c342d024c2c4f.jpg",
+    "./img-meme/1796816309529_254505475751624228_6303042144806574804_1e7fa1947bfc4af230c30b8225d06d74.jpg",
+    "./img-meme/1796816309539_254505475751624228_6303042144806574804_48be4d2ce3068e94420c23622c522422.jpg",
+    "./img-meme/1796816309548_254505475751624228_6303042144806574804_7e96b466ab3165c85dbf959d738a3d72.jpg",
+    "./img-meme/1796816309559_254505475751624228_6303042144806574804_910e1977deef04ad072e870a1777d458.jpg",
+    "./img-meme/1796816309568_254505475751624228_6303042144806574804_918b2b2b2802352ca8adeab3f9ea3d23.jpg",
+    "./img-meme/1796816309578_254505475751624228_6303042144806574804_1f651a980a6ddd631d26bc3488d7066d.jpg",
+  ];
+
+  function showRandomMeme() {
+    const img = document.getElementById("memeImg");
+    if (!img || MEME_FILES.length === 0) return;
+    const current = img.getAttribute("src");
+    let next = MEME_FILES[Math.floor(Math.random() * MEME_FILES.length)];
+    if (MEME_FILES.length > 1 && next === current) {
+      next = MEME_FILES[(MEME_FILES.indexOf(current) + 1) % MEME_FILES.length];
+    }
+    img.src = next;
+  }
+
+  const memeBtn = document.getElementById("memeRefreshBtn");
+  if (memeBtn) {
+    memeBtn.addEventListener("click", showRandomMeme);
+  }
+  showRandomMeme();
+
   init();
 })();
