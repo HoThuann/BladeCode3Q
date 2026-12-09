@@ -704,6 +704,11 @@ body {
     align-items: stretch;
   }
 
+  .search-wrap {
+    flex: none;
+    width: 100%;
+  }
+
   .filter-group {
     width: 100%;
     display: grid;
