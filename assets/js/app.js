@@ -295,10 +295,12 @@
       }
     });
 
-    els.searchInput.addEventListener("input", (e) => {
-      state.search = e.target.value;
-      renderCodes();
-    });
+    if (els.searchInput) {
+      els.searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderCodes();
+      });
+    }
 
     if (els.hideUsedCheckbox) {
       els.hideUsedCheckbox.addEventListener("change", (e) => {
