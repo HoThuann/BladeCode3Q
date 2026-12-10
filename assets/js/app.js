@@ -50,7 +50,24 @@
     statTotal: document.getElementById("statTotal"),
     statActive: document.getElementById("statActive"),
     lastUpdatedTime: document.getElementById("lastUpdatedTime"),
+    copyToast: document.getElementById("copyToast"),
+    copyToastText: document.getElementById("copyToastText"),
   };
+
+  let toastTimer = null;
+
+  function showCopyToast(code) {
+    if (!els.copyToast || !els.copyToastText) return;
+    const template = t("copySuccessToast") || "Copied {code}!";
+    els.copyToastText.textContent = template.replace("{code}", code);
+    els.copyToast.classList.add("show");
+    els.copyToast.setAttribute("aria-hidden", "false");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      els.copyToast.classList.remove("show");
+      els.copyToast.setAttribute("aria-hidden", "true");
+    }, 2200);
+  }
 
   function resolveInitialLang() {
     const params = new URLSearchParams(window.location.search);
@@ -118,6 +135,7 @@
 
     btn.textContent = t("copiedBtn");
     btn.classList.add("copied");
+    showCopyToast(code);
     setTimeout(() => {
       btn.textContent = t("copyBtn");
       btn.classList.remove("copied");
