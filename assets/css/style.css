@@ -737,7 +737,8 @@ body {
 .footer-left {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  align-items: flex-start;
+  gap: 0.65rem;
 }
 
 .footer-inner p {
@@ -745,13 +746,32 @@ body {
 }
 
 .author-signature {
-  color: var(--text-secondary);
-  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.18), rgba(245, 158, 11, 0.06));
+  border: 1px solid var(--border-amber);
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.12);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.author-signature:hover {
+  transform: translateY(-1px);
+  border-color: var(--amber-bright);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.22);
 }
 
 .author-signature strong {
-  color: var(--amber-bright);
-  font-weight: 700;
+  color: #fbbf24;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
 }
 
 /* Tablet / iPad */
