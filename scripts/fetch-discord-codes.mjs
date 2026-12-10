@@ -270,7 +270,9 @@ async function main() {
   }
 
   if (!hasChanges) {
-    console.log("No changes to data/codes.json.");
+    console.log("No new code changes; updating lastChecked timestamp.");
+    store.lastChecked = new Date().toISOString();
+    await fs.writeFile(CODES_FILE, `${JSON.stringify(store, null, 2)}\n`, "utf8");
     return;
   }
 
@@ -324,7 +326,9 @@ async function main() {
   }
 
   store.codes = Array.from(dedupedMap.values());
-  store.lastUpdated = new Date().toISOString();
+  const nowIso = new Date().toISOString();
+  store.lastUpdated = nowIso;
+  store.lastChecked = nowIso;
   await fs.writeFile(CODES_FILE, `${JSON.stringify(store, null, 2)}\n`, "utf8");
   console.log("Updated data/codes.json successfully.");
 }

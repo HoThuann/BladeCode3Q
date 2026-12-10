@@ -337,7 +337,7 @@
       state.i18n = await i18nRes.json();
       const codesPayload = await codesRes.json();
       state.codes = Array.isArray(codesPayload.codes) ? codesPayload.codes : [];
-      state.lastUpdated = codesPayload.lastUpdated || null;
+      state.lastUpdated = codesPayload.lastChecked || codesPayload.lastUpdated || null;
 
       applyTranslations();
       renderStats();
