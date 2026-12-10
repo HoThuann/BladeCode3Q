@@ -56,6 +56,16 @@
 
   let toastTimer = null;
 
+  function trackEvent(path, title) {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({
+        path,
+        title,
+        event: true,
+      });
+    }
+  }
+
   function showCopyToast(code) {
     if (!els.copyToast || !els.copyToastText) return;
     const template = t("copySuccessToast") || "Copied {code}!";
@@ -136,6 +146,7 @@
     btn.textContent = t("copiedBtn");
     btn.classList.add("copied");
     showCopyToast(code);
+    trackEvent(`/event/copy/${encodeURIComponent(code)}`, `Copy Code: ${code}`);
     setTimeout(() => {
       btn.textContent = t("copyBtn");
       btn.classList.remove("copied");
