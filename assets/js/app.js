@@ -486,5 +486,22 @@
   }
   showRandomMeme();
 
+  // Hero 3-artwork showcase carousel
+  const carousel = document.getElementById("heroCarousel");
+  if (carousel) {
+    const slides = Array.from(carousel.querySelectorAll(".hero-art-img"));
+    const dots = Array.from(carousel.querySelectorAll(".carousel-dot"));
+    let activeIdx = 0;
+    const setSlide = (idx) => {
+      activeIdx = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === activeIdx));
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === activeIdx));
+    };
+    dots.forEach((dot, i) => dot.addEventListener("click", () => setSlide(i)));
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && slides.length > 1) {
+      setInterval(() => setSlide(activeIdx + 1), 4500);
+    }
+  }
+
   init();
 })();
