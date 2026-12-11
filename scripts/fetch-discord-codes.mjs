@@ -1,10 +1,12 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const CODES_FILE = path.resolve(process.cwd(), "data/codes.json");
 const DISCORD_API_BASE = "https://discord.com/api/v10";
 const GEMINI_MODEL = "gemini-2.5-flash";
 const DEFAULT_CHANNEL_IDS = "1508761547697160193,1554103025256112149,1507214223804207184";
+const GEMINI_BATCH_SIZE = 12;
 
 const FALSE_POSITIVES = new Set([
   "UPDATE",
@@ -27,38 +29,115 @@ const FALSE_POSITIVES = new Set([
   "WELCOME",
   "SUPPORT",
   "VERSION",
+  "PLAYERS",
+  "SPECIAL",
+  "BONUSES",
 ]);
 
 const LOCALES = ["vi", "en", "zh-CN", "zh-TW", "ko", "ja"];
+const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchWithRetry(url, options, maxRetries = 3) {
+async function fetchWithRetry(url, options, maxRetries = 4) {
+  let lastError = null;
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
-    const res = await fetch(url, options);
-    if (res.status === 429) {
-      const retryAfterHeader = res.headers.get("retry-after");
-      const body = await res.json().catch(() => ({}));
-      const waitSec = Number(body.retry_after || retryAfterHeader || 5);
-      console.warn(`Rate limited (429). Waiting ${waitSec}s before retry ${attempt}/${maxRetries}...`);
-      await sleep(Math.ceil(waitSec * 1000) + 250);
-      continue;
+    try {
+      const res = await fetch(url, options);
+      if (!RETRYABLE_STATUS.has(res.status) || attempt === maxRetries) {
+        return res;
+      }
+
+      let waitMs = Math.min(2000 * 2 ** (attempt - 1), 15000);
+      if (res.status === 429) {
+        const retryAfterHeader = res.headers.get("retry-after");
+        const body = await res.json().catch(() => ({}));
+        const waitSec = Number(body.retry_after || retryAfterHeader || 5);
+        waitMs = Math.ceil(waitSec * 1000) + 250;
+      }
+      console.warn(
+        `HTTP ${res.status} from ${url.split("?")[0]}. Waiting ${waitMs}ms before retry ${attempt}/${maxRetries}...`
+      );
+      await sleep(waitMs);
+    } catch (err) {
+      lastError = err;
+      if (attempt === maxRetries) break;
+      const waitMs = Math.min(2000 * 2 ** (attempt - 1), 15000);
+      console.warn(
+        `Network error (${err.message}). Waiting ${waitMs}ms before retry ${attempt}/${maxRetries}...`
+      );
+      await sleep(waitMs);
     }
-    return res;
   }
-  throw new Error(`Exhausted retries for ${url}`);
+  throw lastError || new Error(`Exhausted retries for ${url.split("?")[0]}`);
 }
 
-function extractCandidateTokens(text) {
+export function extractCandidateTokens(text) {
   if (!text) return [];
-  const matches = text.match(/\b[A-Za-z0-9_-]{6,24}\b/g) || [];
+  const matches = text.match(/\b[A-Za-z0-9_-]{4,32}\b/g) || [];
   return [...new Set(matches)].filter((token) => {
     if (FALSE_POSITIVES.has(token.toUpperCase())) return false;
     if (/^\d+$/.test(token)) return false;
     return true;
   });
+}
+
+function extractComponentsText(components, parts) {
+  if (!Array.isArray(components)) return;
+  for (const comp of components) {
+    if (!comp || typeof comp !== "object") continue;
+    if (typeof comp.content === "string" && comp.content.trim()) {
+      parts.push(comp.content);
+    }
+    if (typeof comp.label === "string" && comp.label.trim()) {
+      parts.push(comp.label);
+    }
+    if (Array.isArray(comp.components)) {
+      extractComponentsText(comp.components, parts);
+    }
+    if (comp.accessory) {
+      extractComponentsText([comp.accessory], parts);
+    }
+  }
+}
+
+export function extractMessageText(msg) {
+  if (!msg || typeof msg !== "object") return "";
+  const parts = [];
+
+  if (typeof msg.content === "string" && msg.content.trim()) {
+    parts.push(msg.content);
+  }
+
+  if (Array.isArray(msg.embeds)) {
+    for (const embed of msg.embeds) {
+      if (!embed || typeof embed !== "object") continue;
+      if (embed.author?.name) parts.push(embed.author.name);
+      if (embed.title) parts.push(embed.title);
+      if (embed.description) parts.push(embed.description);
+      if (Array.isArray(embed.fields)) {
+        for (const field of embed.fields) {
+          if (field?.name) parts.push(field.name);
+          if (field?.value) parts.push(field.value);
+        }
+      }
+      if (embed.footer?.text) parts.push(embed.footer.text);
+    }
+  }
+
+  extractComponentsText(msg.components, parts);
+
+  // Include forwarded messages (Discord message_snapshots)
+  if (Array.isArray(msg.message_snapshots)) {
+    for (const snap of msg.message_snapshots) {
+      const snapText = extractMessageText(snap?.message);
+      if (snapText) parts.push(snapText);
+    }
+  }
+
+  return parts.join("\n").trim();
 }
 
 async function fetchDiscordMessages(token, channelId) {
@@ -78,7 +157,7 @@ async function fetchDiscordMessages(token, channelId) {
   return res.json();
 }
 
-async function parseWithGemini(apiKey, candidates) {
+async function parseBatchWithGemini(apiKey, batch) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
 
   const prompt = [
@@ -91,7 +170,7 @@ async function parseWithGemini(apiKey, candidates) {
     "If no expiry date is mentioned, set expiryDate to null. Otherwise format as YYYY-MM-DD.",
     "",
     "Messages:",
-    JSON.stringify(candidates, null, 2),
+    JSON.stringify(batch, null, 2),
   ].join("\n");
 
   const payload = {
@@ -154,12 +233,46 @@ async function parseWithGemini(apiKey, candidates) {
   return Array.isArray(parsed.extracted) ? parsed.extracted : [];
 }
 
-function isValidEntry(entry) {
-  if (!entry || typeof entry.code !== "string" || entry.code.trim().length < 4) return false;
-  if (!entry.sourceChannelId || typeof entry.sourceChannelId !== "string") return false;
-  if (!entry.sourceMessageId || typeof entry.sourceMessageId !== "string") return false;
-  if (!entry.rewards || typeof entry.rewards !== "object") return false;
-  return LOCALES.every((loc) => typeof entry.rewards[loc] === "string" && entry.rewards[loc].trim().length > 0);
+async function parseWithGemini(apiKey, candidates) {
+  const allExtracted = [];
+  for (let i = 0; i < candidates.length; i += GEMINI_BATCH_SIZE) {
+    const batch = candidates.slice(i, i + GEMINI_BATCH_SIZE);
+    const batchNum = Math.floor(i / GEMINI_BATCH_SIZE) + 1;
+    const totalBatches = Math.ceil(candidates.length / GEMINI_BATCH_SIZE);
+    console.log(`Parsing Gemini batch ${batchNum}/${totalBatches} (${batch.length} message(s))...`);
+    const extracted = await parseBatchWithGemini(apiKey, batch);
+    allExtracted.push(...extracted);
+  }
+  return allExtracted;
+}
+
+function normalizeEntry(entry) {
+  if (!entry || typeof entry.code !== "string" || entry.code.trim().length < 4) {
+    return { valid: false, reason: "missing or too-short code" };
+  }
+  if (!entry.sourceChannelId || typeof entry.sourceChannelId !== "string") {
+    return { valid: false, reason: `missing sourceChannelId for "${entry.code}"` };
+  }
+  if (!entry.sourceMessageId || typeof entry.sourceMessageId !== "string") {
+    return { valid: false, reason: `missing sourceMessageId for "${entry.code}"` };
+  }
+  const rawRewards = entry.rewards && typeof entry.rewards === "object" ? entry.rewards : {};
+  const fallback =
+    (typeof rawRewards.en === "string" && rawRewards.en.trim()) ||
+    (typeof rawRewards.vi === "string" && rawRewards.vi.trim()) ||
+    LOCALES.map((loc) => (typeof rawRewards[loc] === "string" ? rawRewards[loc].trim() : "")).find(Boolean);
+
+  if (!fallback) {
+    return { valid: false, reason: `empty rewards for "${entry.code}"` };
+  }
+
+  const rewards = {};
+  for (const loc of LOCALES) {
+    const val = typeof rawRewards[loc] === "string" ? rawRewards[loc].trim() : "";
+    rewards[loc] = val || fallback;
+  }
+
+  return { valid: true, entry: { ...entry, rewards } };
 }
 
 async function main() {
@@ -172,7 +285,9 @@ async function main() {
     .filter(Boolean);
 
   if (!discordToken || !geminiKey || channelIds.length === 0) {
-    throw new Error("Missing required environment variables: DISCORD_BOT_TOKEN, GEMINI_API_KEY, or DISCORD_CHANNEL_IDS");
+    throw new Error(
+      "Missing required environment variables: DISCORD_BOT_TOKEN, GEMINI_API_KEY, or DISCORD_CHANNEL_IDS"
+    );
   }
 
   const rawFile = await fs.readFile(CODES_FILE, "utf8");
@@ -193,20 +308,19 @@ async function main() {
   const seenMessageIds = new Set(existingCodes.map((c) => c.sourceMessageId).filter(Boolean));
 
   const candidates = [];
+  let successfulChannels = 0;
+  const channelErrors = [];
 
   for (let i = 0; i < channelIds.length; i++) {
     const channelId = channelIds[i];
     try {
       const messages = await fetchDiscordMessages(discordToken, channelId);
+      successfulChannels++;
+      let channelCandidates = 0;
+
       for (const msg of messages) {
         if (!msg?.id || seenMessageIds.has(msg.id)) continue;
-        const text = [
-          msg.content || "",
-          ...(msg.embeds || []).map((e) => `${e.title || ""} ${e.description || ""}`),
-        ]
-          .join("\n")
-          .trim();
-
+        const text = extractMessageText(msg);
         const tokens = extractCandidateTokens(text);
         if (tokens.length === 0) continue;
 
@@ -217,9 +331,14 @@ async function main() {
           candidateTokens: tokens,
           text,
         });
+        channelCandidates++;
       }
+      console.log(
+        `Channel ${channelId}: fetched ${messages.length} message(s), ${channelCandidates} new candidate(s).`
+      );
     } catch (err) {
-      console.warn(`Skipping channel ${channelId}: ${err.message}`);
+      console.warn(`Channel ${channelId} failed: ${err.message}`);
+      channelErrors.push(`${channelId}: ${err.message}`);
     }
 
     if (i < channelIds.length - 1) {
@@ -227,12 +346,22 @@ async function main() {
     }
   }
 
+  if (successfulChannels === 0) {
+    throw new Error(`All Discord channels failed to fetch:\n${channelErrors.join("\n")}`);
+  }
+
   if (candidates.length > 0) {
     const extracted = await parseWithGemini(geminiKey, candidates);
+    console.log(`Gemini returned ${extracted.length} extracted item(s).`);
     const newEntries = [];
 
-    for (const item of extracted) {
-      if (!isValidEntry(item)) continue;
+    for (const rawItem of extracted) {
+      const result = normalizeEntry(rawItem);
+      if (!result.valid) {
+        console.warn(`Skipped extracted item (${result.reason}).`);
+        continue;
+      }
+      const item = result.entry;
       const normalizedCode = item.code.trim();
       const upperKey = normalizedCode.toUpperCase();
       const isExpired = item.status === "expired" || (item.expiryDate && item.expiryDate < today);
@@ -263,7 +392,7 @@ async function main() {
     if (newEntries.length > 0) {
       store.codes = [...newEntries, ...existingCodes];
       hasChanges = true;
-      console.log(`Added ${newEntries.length} new gift code(s).`);
+      console.log(`Added ${newEntries.length} new gift code(s): ${newEntries.map((e) => e.code).join(", ")}`);
     }
   } else {
     console.log("No new candidate messages found across channels.");
@@ -277,7 +406,6 @@ async function main() {
   }
 
   // Final strict validation & normalization before writing
-  const LOCALES = ["vi", "en", "zh-CN", "zh-TW", "ko", "ja"];
   const dateRe = /^\d{4}-\d{2}-\d{2}$/;
   const dedupedMap = new Map();
 
@@ -333,7 +461,12 @@ async function main() {
   console.log("Updated data/codes.json successfully.");
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const isDirectRun =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

@@ -2,7 +2,7 @@ name: Sync Gift Codes & Deploy Pages
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
   push:
     branches:
@@ -46,6 +46,7 @@ jobs:
             echo "No new codes to commit."
           else
             git commit -m "chore(data): sync latest gift codes"
+            git pull --rebase origin main
             git push
           fi
 

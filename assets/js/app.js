@@ -355,8 +355,8 @@
 
     try {
       const [i18nRes, codesRes] = await Promise.all([
-        fetch("./data/i18n.json"),
-        fetch("./data/codes.json"),
+        fetch("./data/i18n.json", { cache: "no-store" }),
+        fetch("./data/codes.json", { cache: "no-store" }),
       ]);
 
       if (!i18nRes.ok || !codesRes.ok) {
