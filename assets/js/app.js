@@ -25,7 +25,6 @@
     i18n: {},
     codes: [],
     usedCodes: loadUsedCodes(),
-    lastUpdated: null,
   };
 
   const LANG_LABELS = {
@@ -49,7 +48,6 @@
     emptyState: document.getElementById("emptyState"),
     statTotal: document.getElementById("statTotal"),
     statActive: document.getElementById("statActive"),
-    lastUpdatedTime: document.getElementById("lastUpdatedTime"),
     copyToast: document.getElementById("copyToast"),
     copyToastText: document.getElementById("copyToastText"),
   };
@@ -113,13 +111,6 @@
       const key = el.getAttribute("data-i18n-placeholder");
       el.setAttribute("placeholder", t(key));
     });
-
-    if (state.lastUpdated) {
-      const date = new Date(state.lastUpdated);
-      els.lastUpdatedTime.textContent = Number.isNaN(date.getTime())
-        ? state.lastUpdated
-        : date.toLocaleString(state.lang);
-    }
   }
 
   function renderStats() {
@@ -366,7 +357,6 @@
       state.i18n = await i18nRes.json();
       const codesPayload = await codesRes.json();
       state.codes = Array.isArray(codesPayload.codes) ? codesPayload.codes : [];
-      state.lastUpdated = codesPayload.lastChecked || codesPayload.lastUpdated || null;
 
       applyTranslations();
       renderStats();

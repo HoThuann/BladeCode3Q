@@ -1,7 +1,24 @@
 {
-  "lastUpdated": "2026-12-09T10:41:17.951Z",
-  "lastChecked": "2026-12-11T11:05:26.821Z",
+  "lastUpdated": "2026-12-11T11:22:00.000Z",
+  "lastChecked": "2026-12-11T11:22:00.000Z",
   "codes": [
+    {
+      "code": "26DAILYSPIN",
+      "status": "active",
+      "releaseDate": "2026-12-11",
+      "expiryDate": "2026-12-31",
+      "sourceChannelId": "1554103025256112149",
+      "sourceMessageId": "manual-26dailyspin",
+      "rewards": {
+        "vi": "Vàng ×600, Lệnh Chiêu Mộ Thường ×6, Tăng Tốc Chung 1 phút ×120",
+        "en": "Gold ×600, General Recruit Order ×6, Universal Turbo (1m) ×120",
+        "zh-CN": "金币 ×600、普通招募令 ×6、通用加速 1分钟 ×120",
+        "zh-TW": "金幣 ×600、普通招募令 ×6、通用加速 1分鐘 ×120",
+        "ko": "골드 ×600, 일반 모집령 ×6, 범용 가속 1분 ×120",
+        "ja": "金貨 ×600、一般募集令 ×6、汎用加速 1分 ×120"
+      },
+      "verified": true
+    },
     {
       "code": "Heartland3",
       "status": "active",
