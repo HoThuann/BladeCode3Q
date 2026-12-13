@@ -593,10 +593,9 @@
   }
 
   // Auto Redeem All Codes
-  const REDEEM_API_BASE =
-    window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
-      ? "https://bladecode3q-proxy.homythuan9778.workers.dev"
-      : "/api/redeem";
+  const REDEEM_API_BASE = window.location.hostname.endsWith(".vercel.app")
+    ? "/api/redeem"
+    : "https://bladecode3q.vercel.app/api/redeem";
   const USER_ID_STORAGE_KEY = "bw_redeem_user_id";
 
   function initAutoRedeem() {
