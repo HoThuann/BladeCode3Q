@@ -527,5 +527,33 @@
     updateContactBanner();
   }
 
+  // Author signature scroll reveal & click effect
+  const authorSig = document.querySelector(".author-signature");
+  if (authorSig) {
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              authorSig.classList.add("is-visible");
+              obs.unobserve(authorSig);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+      obs.observe(authorSig);
+    } else {
+      authorSig.classList.add("is-visible");
+    }
+
+    authorSig.addEventListener("click", () => {
+      authorSig.classList.remove("is-clicked");
+      void authorSig.offsetWidth;
+      authorSig.classList.add("is-clicked");
+      setTimeout(() => authorSig.classList.remove("is-clicked"), 260);
+    });
+  }
+
   init();
 })();

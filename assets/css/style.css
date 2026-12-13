@@ -1399,3 +1399,106 @@ body {
     justify-content: flex-end;
   }
 }
+
+/* Author Nameplate Frame */
+.author-signature {
+  background: url("../../img/author-frame.png") center / 122% 520% no-repeat;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 30px;
+  color: var(--text-primary);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.author-signature strong {
+  color: var(--amber-gold);
+}
+
+/* Author Signature Reveal, Hover & Click Effects */
+@keyframes authorReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.84);
+    filter: brightness(0.7);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.06);
+    filter: brightness(1.25);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 28px rgba(251, 191, 36, 0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@keyframes authorShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.author-signature {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  opacity: 0;
+  transform: translateY(28px) scale(0.84);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              filter 0.25s ease;
+}
+
+.author-signature::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.45), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.author-signature.is-visible {
+  animation: authorReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.author-signature.is-visible::after {
+  animation: authorShimmer 0.9s ease-out 0.25s forwards;
+}
+
+.author-signature.is-visible:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(251, 191, 36, 0.45);
+  filter: brightness(1.12);
+}
+
+.author-signature.is-visible:hover::after {
+  animation: authorShimmer 0.75s ease-out;
+}
+
+.author-signature.is-visible:active,
+.author-signature.is-clicked {
+  transform: translateY(2px) scale(0.94);
+  filter: brightness(1.3);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), 0 0 32px rgba(253, 230, 138, 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .author-signature {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+}
