@@ -1283,3 +1283,119 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Scroll-to-bottom Contact Notification */
+.site-footer {
+  padding-bottom: 96px;
+}
+
+.contact-banner {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: min(460px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-amber);
+  box-shadow: var(--shadow-panel);
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.contact-banner.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.contact-banner-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.contact-banner-icon {
+  color: var(--amber-bright);
+  flex-shrink: 0;
+}
+
+.contact-banner-text {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.contact-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.contact-banner-cta {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  border: 1px solid var(--border-amber);
+  color: var(--amber-gold);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-banner-cta:hover {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: var(--border-amber-strong);
+}
+
+.contact-banner-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-banner-close:hover {
+  color: var(--text-primary);
+  border-color: var(--border-amber);
+}
+
+@media (max-width: 640px) {
+  .site-footer {
+    padding-bottom: 132px;
+  }
+
+  .contact-banner {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .contact-banner-actions {
+    justify-content: flex-end;
+  }
+}

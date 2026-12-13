@@ -503,5 +503,29 @@
     }
   }
 
+  // Scroll-to-bottom contact notification
+  const contactBanner = document.getElementById("contactBanner");
+  const contactBannerClose = document.getElementById("contactBannerClose");
+  if (contactBanner) {
+    let bannerDismissed = false;
+    const updateContactBanner = () => {
+      if (bannerDismissed) return;
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      const isNearBottom = docHeight - scrollBottom <= 120;
+      contactBanner.classList.toggle("show", isNearBottom);
+      contactBanner.setAttribute("aria-hidden", isNearBottom ? "false" : "true");
+    };
+    window.addEventListener("scroll", updateContactBanner, { passive: true });
+    if (contactBannerClose) {
+      contactBannerClose.addEventListener("click", () => {
+        bannerDismissed = true;
+        contactBanner.classList.remove("show");
+        contactBanner.setAttribute("aria-hidden", "true");
+      });
+    }
+    updateContactBanner();
+  }
+
   init();
 })();
