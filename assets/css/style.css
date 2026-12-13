@@ -1502,3 +1502,124 @@ body {
     transition: none;
   }
 }
+
+/* Auto Redeem Box */
+.auto-redeem-box {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.auto-redeem-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.auto-redeem-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.auto-redeem-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fbbf24;
+}
+
+.auto-redeem-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.auto-redeem-input {
+  flex: 1 1 190px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.75);
+  color: #f8fafc;
+  font-size: 0.9rem;
+  font-family: "JetBrains Mono", monospace;
+  outline: none;
+  transition: border-color 0.18s ease;
+}
+
+.auto-redeem-input:focus {
+  border-color: #f59e0b;
+}
+
+.auto-redeem-btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.auto-redeem-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.auto-redeem-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auto-redeem-status {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.auto-redeem-log {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  list-style: none;
+  max-height: 170px;
+  overflow-y: auto;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.auto-redeem-log li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: 1.35;
+}
+
+.auto-redeem-log .log-code {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.auto-redeem-log .log-ok {
+  color: #4ade80;
+}
+
+.auto-redeem-log .log-warn {
+  color: #fbbf24;
+}
+
+.auto-redeem-log .log-err {
+  color: #f87171;
+}

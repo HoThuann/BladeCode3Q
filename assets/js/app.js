@@ -218,6 +218,7 @@
         } else {
           state.usedCodes.add(key);
         }
+        localStorage.setItem(redeemedKey, JSON.stringify(Array.from(redeemedForUser)));
         saveUsedCodes(state.usedCodes);
         renderCodes();
       });
@@ -383,76 +384,112 @@
 
   const MEME_QUOTES = {
     vi: [
-      "Chúc bạn hôm nay quay tướng 10 phát ra 3 SSR! ✨",
-      "Code chỉ là phù du, nhân phẩm mới là tất cả. 🎲",
-      "Đừng nhìn nữa, nhập code đi kẻo hết hạn! ⏳",
-      "Nạp ít thôi, giữ thận mà chơi Tam Quốc! 🛡️",
-      "Hôm nay trời đẹp, rất hợp để... đi xin thêm code. 😎",
-      "Chúc bạn đánh đâu thắng đó, leo rank vù vù! ⚔️",
-      "Nhập code xong nhớ vào Thư nhận quà nha, đừng quên đó! 📩",
-      "Tướng xịn không tự nhiên sinh ra, nó đến từ... nhân phẩm. 🍀",
-      "Chúc bạn mở rương toàn đồ đỏ, không dính đồ rác! 🎁",
-      "Bấm ↻ để đổi vận mệnh... hoặc đổi cái meme khác. 🐱",
+      "Lửa trại sắp tắt rồi, nhập code sưởi ấm đi chúa công! 🔥",
+      "Lữ Bố cũng phải quỳ trước tốc độ săn code của bạn. 🐴",
+      "Gia Cát Lượng bấm quẻ bảo hôm nay bạn mở rương ra toàn mảnh cam! 🔮",
+      "Tào Tháo còn chưa kịp nghĩ mưu, bạn đã đổi xong hết code! ⚡",
+      "Đánh dã thú không bằng săn code miễn phí. 🐺",
+      "Trương Phi hét vang trời: 'Nhập code lẹ kẻo hết hạn!' 📢",
+      "Mùa đông tới rồi, tích lương thảo từ kho code thôi! ❄️",
+      "Triệu Vân một mình cân cả bản đồ, còn bạn cân sạch kho quà! 🗡️",
+      "Đổi xong nhớ mở Thư liền, để lâu lính canh ăn mất ráng chịu! 📩",
+      "Bấm ↻ để cầu khấn Khổng Minh đổi gió! 🍃",
+      "Hứa Chử ăn no rồi mới đánh, còn bạn nhập code xong mới quẩy! 🍖",
+      "Tôn Quyền ngồi yên giữ Giang Đông, còn bạn gom sạch code! 🌊",
+      "Điêu Thuyền mê hoặc Lữ Bố, còn bạn mê hoặc kho quà miễn phí! 💃",
+      "Hoa Đà bốc thuốc trị hết cảnh... hết code! 🌿",
+      "Quách Gia tính toán như thần, nhưng không tính được lúc nào hết mã! 🧠",
+      "Nhập từng mã mà tay run như cầy sấy vì sợ hết lượt! 🙌",
     ],
     en: [
-      "May your next 10-pull bring 3 SSRs! ✨",
-      "Codes are temporary, gacha luck is forever. 🎲",
-      "Stop staring and redeem the code before it expires! ⏳",
-      "Save your wallet, play smart in Three Kingdoms! 🛡️",
-      "Great weather today... perfect for hunting more codes. 😎",
-      "May you win every battle and climb the ranks fast! ⚔️",
-      "Don't forget to check your in-game Mail after redeeming! 📩",
-      "Top-tier heroes don't grow on trees—they come from luck. 🍀",
-      "May every chest you open drop mythic gear! 🎁",
-      "Click ↻ to change your destiny... or just the meme. 🐱",
+      "The bonfire is fading—redeem a code to warm up, My Lord! 🔥",
+      "Even Lu Bu bows to your code-hunting speed. 🐴",
+      "Zhuge Liang's divination says mythic shards drop today! 🔮",
+      "Cao Cao is still scheming, while you already claimed every code! ⚡",
+      "Hunting beasts is nice, hunting free codes is better. 🐺",
+      "Zhang Fei roars: 'Redeem now before they expire!' 📢",
+      "Winter is here—stockpile supplies from the code vault! ❄️",
+      "Zhao Yun solos the map; you solo the entire gift stash! 🗡️",
+      "Check your in-game Mail fast before the guards eat your loot! 📩",
+      "Hit ↻ to ask Zhuge Liang to summon better winds! 🍃",
+      "Xu Chu eats before fighting; you redeem codes before rolling! 🍖",
+      "Sun Quan guards the river; you loot every single code! 🌊",
+      "Diaochan charms Lu Bu; you charm every free reward! 💃",
+      "Hua Tuo cures everything—except expired codes! 🌿",
+      "Guo Jia plans like a genius, yet cannot predict code limits! 🧠",
+      "Redeeming codes with shaking hands before redemptions run out! 🙌",
     ],
     "zh-CN": [
-      "祝你今天十连抽直接出3个SSR！✨",
-      "兑换码只是浮云，欧气才是王道。🎲",
-      "别光看着啦，赶紧去兑换，小心过期！⏳",
-      "理性氪金，快乐征战三国！🛡️",
-      "今天天气真好，最适合……再来白嫖几个礼包码。😎",
-      "祝你百战百胜，排位一路连胜！⚔️",
-      "兑换完别忘了去游戏邮箱领取奖励哦！📩",
-      "极品武将不是天生的，全靠人品爆发。🍀",
-      "祝你开箱全是红装，绝不歪垃圾！🎁",
-      "点击 ↻ 改写命运……或者只是换张表情包。🐱",
+      "篝火快熄啦，主公快领码暖暖身子！🔥",
+      "吕布见了你的领码手速都得甘拜下风。🐴",
+      "诸葛亮掐指一算：你今天开箱必出橙色碎片！🔮",
+      "曹操还在想计谋，你已经把码全兑换完了！⚡",
+      "野外打猎哪有白嫖礼包码香。🐺",
+      "张飞怒吼一声：“再不兑换就要过期啦！”📢",
+      "寒冬已至，全靠礼包码囤粮草过冬！❄️",
+      "赵云七进七出，你把福利库搬得干干净净！🗡️",
+      "领完赶紧看邮箱，放久了小心被士兵偷吃！📩",
+      "点一下 ↻ 请孔明借点东风改改运！🍃",
+      "许褚吃饱才开打，你领完码才开冲！🍖",
+      "孙权稳守江东，你把兑换码全搬空！🌊",
+      "貂蝉迷倒吕布，你把免费福利全拿下！💃",
+      "华佗妙手回春，唯独治不好过期码！🌿",
+      "郭嘉算尽天机，唯独算不准礼包码余量！🧠",
+      "手抖着逐个兑换，生怕下一秒额度就没了！🙌",
     ],
     "zh-TW": [
-      "祝你今天十連抽直接出3個SSR！✨",
-      "虛寶碼只是浮雲，歐氣才是王道。🎲",
-      "別光看著啦，趕緊去兌換，小心過期！⏳",
-      "理性課金，快樂征戰三國！🛡️",
-      "今天天氣真好，最適合……再來領幾個禮包碼。😎",
-      "祝你百戰百勝，排位一路連勝！⚔️",
-      "兌換完別忘了去遊戲信箱領取獎勵哦！📩",
-      "極品武將不是天生的，全靠人品爆發。🍀",
-      "祝你開箱全是紅裝，絕不歪垃圾！🎁",
-      "點擊 ↻ 改寫命運……或者只是換張迷因圖。🐱",
+      "篝火快熄啦，主公快領碼暖暖身子！🔥",
+      "呂布見了你的領碼手速都得甘拜下風。🐴",
+      "諸葛亮掐指一算：你今天開箱必出橙色碎片！🔮",
+      "曹操還在想計謀，你已經把碼全兌換完了！⚡",
+      "野外打獵哪有白嫖禮包碼香。🐺",
+      "張飛怒吼一聲：「再不兌換就要過期啦！」📢",
+      "寒冬已至，全靠禮包碼囤糧草過冬！❄️",
+      "趙雲七進七出，你把福利庫搬得乾乾淨淨！🗡️",
+      "領完趕緊看信箱，放久了小心被士兵偷吃！📩",
+      "按一下 ↻ 請孔明借點東風改改運！🍃",
+      "許褚吃飽才開打，你領完碼才開衝！🍖",
+      "孫權穩守江東，你把兌換碼全搬空！🌊",
+      "貂蟬迷倒呂布，你把免費福利全拿下！💃",
+      "華佗妙手回春，唯獨治不好過期碼！🌿",
+      "郭嘉算盡天機，唯獨算不准禮包碼餘量！🧠",
+      "手抖著逐個兌換，生怕下一秒額度就沒了！🙌",
     ],
     ko: [
-      "오늘 10연차에서 SSR 3장 뜨길 기원합니다! ✨",
-      "쿠폰은 거들 뿐, 결국 중요한 건 뽑기 운! 🎲",
-      "구경만 하지 말고 만료되기 전에 얼른 입력하세요! ⏳",
-      "과금은 적당히, 삼국지는 즐겁게! 🛡️",
-      "날씨도 좋은데... 쿠폰이나 더 찾아볼까요? 😎",
-      "백전백승! 랭크 쭉쭉 올리세요! ⚔️",
-      "코드 입력 후 게임 내 우편함 확인하는 거 잊지 마세요! 📩",
-      "전설 장수는 하늘에서 떨어지지 않는다, 오직 운빨! 🍀",
-      "상자 열 때마다 최고급 장비만 나오길! 🎁",
-      "↻ 눌러서 운명을 바꿔보세요... 아니면 짤만 바꾸든가요. 🐱",
+      "화톳불이 꺼져가요, 주군! 코드 입력하고 몸 녹이세요! 🔥",
+      "여포도 당신의 코드 사냥 속도엔 혀를 내두르겠네요. 🐴",
+      "제갈량의 점괘: 오늘 상자에서 전설 조각이 쏟아집니다! 🔮",
+      "조조가 계책을 짜는 동안 당신은 이미 코드를 다 썼군요! ⚡",
+      "야수 사냥보다 무료 코드 사냥이 제맛이죠. 🐺",
+      "장비의 사자후: '만료되기 전에 얼른 입력해라!' 📢",
+      "혹한기가 왔어요—코드 창고에서 군량미를 비축하세요! ❄️",
+      "조운이 전장을 휩쓸듯, 당신은 보상 창고를 싹쓸이하네요! 🗡️",
+      "병사들이 몰래 먹기 전에 우편함부터 얼른 확인하세요! 📩",
+      "↻ 눌러서 제갈량에게 동남풍 좀 빌려달라고 해보세요! 🍃",
+      "허저도 배 채우고 싸우듯, 코드부터 챙기고 달립시다! 🍖",
+      "손권이 강동을 지키듯, 당신은 코드를 싹 쓸어담네요! 🌊",
+      "초선이 여포를 홀리듯, 당신은 무료 보상을 다 챙기네요! 💃",
+      "화타도 만료된 코드 앞에서는 고개를 젓습니다! 🌿",
+      "곽가도 코드 잔여 수량까지는 예측 못 했죠! 🧠",
+      "수량 떨어질까 봐 손 덜덜 떨며 코드 입력 중! 🙌",
     ],
     ja: [
-      "今日の10連ガチャでSSRが3枚出ますように！✨",
-      "コードは一時的、でもガチャ運は永遠。🎲",
-      "見ているだけじゃダメ、期限切れ前に今すぐ入力！⏳",
-      "課金は計画的に、三国志を思いっきり楽しもう！🛡️",
-      "いい天気ですね…新しいギフトコードを探すのにぴったり。😎",
-      "連戦連勝！ランクを一気に駆け上がろう！⚔️",
-      "コード入力後はゲーム内メールの受け取りをお忘れなく！📩",
-      "最強武将は偶然じゃない、すべては引きの強さ。🍀",
-      "宝箱を開けるたびに最高レア装備が出ますように！🎁",
-      "↻ を押して運命を変える…か、ただミームを変えるだけ。🐱",
+      "焚き火が消えそうですぞ、主君！コード入力で暖まりましょう！🔥",
+      "呂布ですら、あなたのコード回収速度には脱帽です。🐴",
+      "諸葛亮の占い：今日は宝箱から神話欠片がザクザク出ます！🔮",
+      "曹操が策を練る間に、あなたはもう全コード交換済み！⚡",
+      "野獣狩りより、無料コード狩りの方が美味しいですね。🐺",
+      "張飛が一喝：「期限が切れる前にさっさと入力しろ！」📢",
+      "極寒の冬到来—コード庫から兵糧を確保せよ！❄️",
+      "趙雲が戦場を駆けるがごとく、報酬庫を総取りですね！🗡️",
+      "兵士につまみ食いされる前に、すぐゲーム内メールを確認！📩",
+      "↻ を押して孔明に東南の風を吹かせてもらおう！🍃",
+      "許褚は腹ごしらえしてから出陣、あなたはコード回収してから出陣！🍖",
+      "孫権が江東を守る横で、あなたは全コードを総ざらい！🌊",
+      "貂蝉が呂布を魅了するように、あなたは無料報酬を全部ゲット！💃",
+      "華佗の名医をもってしても、期限切れコードだけは治せない！🌿",
+      "郭嘉の神算をもってしても、コードの残り枠までは読めない！🧠",
+      "枠がなくなる前にと、手を震わせながらコード入力中！🙌",
     ],
   };
 
@@ -555,5 +592,156 @@
     });
   }
 
+  // Auto Redeem All Codes
+  const REDEEM_API_BASE =
+    window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
+      ? "https://bladecode3q-proxy.homythuan9778.workers.dev"
+      : "/api/redeem";
+  const USER_ID_STORAGE_KEY = "bw_redeem_user_id";
+
+  function initAutoRedeem() {
+    const userIdInput = document.getElementById("autoRedeemUserId");
+    const redeemBtn = document.getElementById("autoRedeemBtn");
+    const progressEl = document.getElementById("autoRedeemProgress");
+    const statusEl = document.getElementById("autoRedeemStatus");
+    const logEl = document.getElementById("autoRedeemLog");
+
+    if (!userIdInput || !redeemBtn || !statusEl || !logEl) return;
+
+    const savedId = localStorage.getItem(USER_ID_STORAGE_KEY);
+    if (savedId) userIdInput.value = savedId;
+
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    redeemBtn.addEventListener("click", async () => {
+      const userId = userIdInput.value.trim();
+      if (!userId) {
+        statusEl.textContent = t("autoRedeemNeedId");
+        statusEl.classList.remove("hidden");
+        userIdInput.focus();
+        return;
+      }
+
+      localStorage.setItem(USER_ID_STORAGE_KEY, userId);
+
+      const redeemedKey = `bw_redeemed_${userId}`;
+      let redeemedForUser = new Set();
+      try {
+        const raw = localStorage.getItem(redeemedKey);
+        if (raw) redeemedForUser = new Set(JSON.parse(raw));
+      } catch { }
+
+      const targetCodes = (state.codes || []).filter(
+        (item) =>
+          item &&
+          item.code &&
+          item.status !== "expired" &&
+          !redeemedForUser.has(String(item.code).trim().toUpperCase())
+      );
+
+      if (targetCodes.length === 0) {
+        statusEl.textContent = t("autoRedeemNoCodes");
+        statusEl.classList.remove("hidden");
+        return;
+      }
+
+      redeemBtn.disabled = true;
+      userIdInput.disabled = true;
+      logEl.innerHTML = "";
+      logEl.classList.remove("hidden");
+      statusEl.classList.remove("hidden");
+
+      let successCount = 0;
+      let alreadyUsedCount = 0;
+      let failCount = 0;
+
+      for (let i = 0; i < targetCodes.length; i++) {
+        const codeStr = String(targetCodes[i].code).trim();
+        if (progressEl) {
+          progressEl.textContent = `${i + 1}/${targetCodes.length}`;
+        }
+        statusEl.textContent = t("autoRedeemProgressing")
+          .replace("{code}", codeStr)
+          .replace("{current}", String(i + 1))
+          .replace("{total}", String(targetCodes.length));
+
+        const li = document.createElement("li");
+        const codeSpan = document.createElement("span");
+        codeSpan.className = "log-code";
+        codeSpan.textContent = codeStr;
+
+        const msgSpan = document.createElement("span");
+
+        try {
+          const url = `${REDEEM_API_BASE}?user_id=${encodeURIComponent(
+            userId
+          )}&code=${encodeURIComponent(codeStr)}&region=global&cloud_id=167`;
+          let res = await fetch(url, { method: "GET" });
+          let json = await res.json();
+
+          if (json && json.code === 100009) {
+            await sleep(3000);
+            res = await fetch(url, { method: "GET" });
+            json = await res.json();
+          }
+
+          if (json && (json.code === 0 || json.code === 200)) {
+            successCount++;
+            msgSpan.className = "log-ok";
+            msgSpan.textContent = t("autoRedeemSuccess");
+            state.usedCodes.add(codeStr.toUpperCase());
+            redeemedForUser.add(codeStr.toUpperCase());
+          } else if (json && json.code === 100037) {
+            alreadyUsedCount++;
+            msgSpan.className = "log-warn";
+            msgSpan.textContent = t("autoRedeemUsed");
+            state.usedCodes.add(codeStr.toUpperCase());
+            redeemedForUser.add(codeStr.toUpperCase());
+          } else {
+            failCount++;
+            msgSpan.className = "log-err";
+            const detail = json && json.detail ? String(json.detail) : "";
+            if (detail.includes("操作太頻繁") || detail.includes("频繁")) {
+              msgSpan.textContent =
+                state.lang === "vi"
+                  ? "Thao tác quá nhanh, thử lại sau"
+                  : `Rate limited (${json.code})`;
+            } else {
+              msgSpan.textContent = detail || `Error (${json ? json.code : res.status})`;
+            }
+          }
+        } catch (err) {
+          failCount++;
+          msgSpan.className = "log-err";
+          msgSpan.textContent = t("autoRedeemNetErr");
+        }
+
+        li.appendChild(codeSpan);
+        li.appendChild(msgSpan);
+        logEl.appendChild(li);
+        logEl.scrollTop = logEl.scrollHeight;
+
+        if (i < targetCodes.length - 1) {
+          await sleep(1200);
+        }
+      }
+
+      localStorage.setItem(redeemedKey, JSON.stringify(Array.from(redeemedForUser)));
+      saveUsedCodes(state.usedCodes);
+      if (typeof renderCodes === "function") {
+        renderCodes();
+      }
+
+      statusEl.textContent = t("autoRedeemDone")
+        .replace("{ok}", String(successCount))
+        .replace("{used}", String(alreadyUsedCount))
+        .replace("{fail}", String(failCount));
+      redeemBtn.disabled = false;
+      userIdInput.disabled = false;
+      trackEvent("auto-redeem-complete", `Auto Redeem (${successCount} ok)`);
+    });
+  }
+
+  initAutoRedeem();
   init();
 })();

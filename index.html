@@ -5,7 +5,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://goldenbiu.goatcounter.com; connect-src 'self' https://goldenbiu.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'
+  https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:
+  https://goldenbiu.goatcounter.com; connect-src 'self' https://goldenbiu.goatcounter.com
+  https://bladecode3q-proxy.homythuan9778.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <title data-i18n="siteTitle">Blade War: Three Kingdoms - Gift Code Vault</title>
@@ -96,6 +99,23 @@
           </a>
         </div>
 
+        <div class="auto-redeem-box" id="autoRedeemBox">
+          <div class="auto-redeem-header">
+            <span class="auto-redeem-title" data-i18n="autoRedeemTitle">⚡ Auto Redeem All Codes</span>
+            <span class="auto-redeem-badge" id="autoRedeemProgress"></span>
+          </div>
+          <div class="auto-redeem-form">
+            <input type="text" id="autoRedeemUserId" class="auto-redeem-input"
+              data-i18n-placeholder="autoRedeemPlaceholder" placeholder="Enter Character ID (e.g. 101700000786363)"
+              inputmode="numeric" autocomplete="off" />
+            <button type="button" id="autoRedeemBtn" class="auto-redeem-btn" data-i18n="autoRedeemBtn">
+              Redeem All
+            </button>
+          </div>
+          <div id="autoRedeemStatus" class="auto-redeem-status hidden" aria-live="polite"></div>
+          <ul id="autoRedeemLog" class="auto-redeem-log hidden"></ul>
+        </div>
+
         <div class="stats-grid">
           <div class="stat-tile">
             <span class="stat-label" data-i18n="totalCodes">Total Codes</span>
@@ -110,12 +130,11 @@
 
       <div class="hero-side">
         <div class="hero-art-card" id="heroCarousel">
-          <img src="./img/Blade-War-Codes.webp" alt="Blade War: Three Kingdoms Codes"
-            class="hero-art-img is-active" loading="eager" />
+          <img src="./img/Blade-War-Codes.webp" alt="Blade War: Three Kingdoms Codes" class="hero-art-img is-active"
+            loading="eager" />
           <img src="./img/Blade-War-Three-Kingdoms-Codes.webp" alt="Blade War: Three Kingdoms Banner"
             class="hero-art-img" loading="lazy" />
-          <img src="./img/page.webp" alt="Survive Chaos, Forge Weapons"
-            class="hero-art-img" loading="lazy" />
+          <img src="./img/page.webp" alt="Survive Chaos, Forge Weapons" class="hero-art-img" loading="lazy" />
           <div class="hero-carousel-dots" aria-label="Banner slides">
             <button type="button" class="carousel-dot is-active" data-slide="0" aria-label="Slide 1"></button>
             <button type="button" class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
@@ -240,7 +259,8 @@
           <nav class="footer-links" aria-label="Footer">
             <a href="#vault" class="footer-pill" data-i18n="filterAll">All</a>
             <a href="#redeem-guide" class="footer-pill" data-i18n="howToRedeemTitle">How to Redeem Gift Codes</a>
-            <a href="mailto:goldenbiuz6@gmail.com" class="footer-pill" aria-label="Contact via email goldenbiuz6@gmail.com">
+            <a href="mailto:goldenbiuz6@gmail.com" class="footer-pill"
+              aria-label="Contact via email goldenbiuz6@gmail.com">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="4" width="20" height="16" rx="2"></rect>
@@ -271,7 +291,8 @@
         <rect x="2" y="4" width="20" height="16" rx="2"></rect>
         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
       </svg>
-      <span class="contact-banner-text" data-i18n="contactBannerText">Contact me for work &amp; website projects you want to build</span>
+      <span class="contact-banner-text" data-i18n="contactBannerText">Contact me for work &amp; website projects you
+        want to build</span>
     </div>
     <div class="contact-banner-actions">
       <a href="mailto:goldenbiuz6@gmail.com" class="contact-banner-cta" data-i18n="contactBannerCta">Send Email</a>

@@ -38,7 +38,17 @@
     "hideUsedLabel": "Ẩn mã đã nhập",
     "timeLeftDays": "Còn {d} ngày {h} giờ",
     "timeLeftHours": "Còn {h} giờ",
-    "expiredToday": "Hết hạn hôm nay"
+    "expiredToday": "Hết hạn hôm nay",
+    "autoRedeemTitle": "⚡ Tự Động Đổi Tất Cả Code",
+    "autoRedeemPlaceholder": "Nhập ID Nhân vật (VD: 101700000786363)",
+    "autoRedeemBtn": "Đổi tất cả",
+    "autoRedeemNeedId": "Vui lòng nhập ID Nhân vật trước khi đổi.",
+    "autoRedeemNoCodes": "Hiện chưa có mã code nào khả dụng.",
+    "autoRedeemProgressing": "Đang đổi mã {code} ({current}/{total})...",
+    "autoRedeemSuccess": "✓ Thành công",
+    "autoRedeemUsed": "Đã dùng trước đó",
+    "autoRedeemNetErr": "Lỗi kết nối",
+    "autoRedeemDone": "Hoàn tất! Thành công: {ok} • Đã dùng: {used} • Thất bại: {fail}"
   },
   "en": {
     "siteTitle": "Blade War: Three Kingdoms — Gift Code Vault",
@@ -79,7 +89,17 @@
     "hideUsedLabel": "Hide redeemed",
     "timeLeftDays": "{d}d {h}h left",
     "timeLeftHours": "{h}h left",
-    "expiredToday": "Expires today"
+    "expiredToday": "Expires today",
+    "autoRedeemTitle": "⚡ Auto Redeem All Codes",
+    "autoRedeemPlaceholder": "Enter Character ID (e.g. 101700000786363)",
+    "autoRedeemBtn": "Redeem All",
+    "autoRedeemNeedId": "Please enter your Character ID first.",
+    "autoRedeemNoCodes": "No active gift codes available.",
+    "autoRedeemProgressing": "Redeeming {code} ({current}/{total})...",
+    "autoRedeemSuccess": "✓ Success",
+    "autoRedeemUsed": "Already used",
+    "autoRedeemNetErr": "Network error",
+    "autoRedeemDone": "Done! Success: {ok} • Used: {used} • Failed: {fail}"
   },
   "zh-CN": {
     "siteTitle": "Blade War: Three Kingdoms — 礼包码中心",
@@ -120,7 +140,17 @@
     "hideUsedLabel": "隐藏已兑换",
     "timeLeftDays": "剩余 {d} 天 {h} 小时",
     "timeLeftHours": "剩余 {h} 小时",
-    "expiredToday": "今日过期"
+    "expiredToday": "今日过期",
+    "autoRedeemTitle": "⚡ 自动兑换全部礼包码",
+    "autoRedeemPlaceholder": "输入角色ID (例: 101700000786363)",
+    "autoRedeemBtn": "全部兑换",
+    "autoRedeemNeedId": "请先输入角色ID。",
+    "autoRedeemNoCodes": "暂无可用礼包码。",
+    "autoRedeemProgressing": "正在兑换 {code} ({current}/{total})...",
+    "autoRedeemSuccess": "✓ 兑换成功",
+    "autoRedeemUsed": "已使用过",
+    "autoRedeemNetErr": "网络错误",
+    "autoRedeemDone": "完成！成功: {ok} • 已用: {used} • 失败: {fail}"
   },
   "zh-TW": {
     "siteTitle": "Blade War: Three Kingdoms — 禮包碼中心",
@@ -161,7 +191,17 @@
     "hideUsedLabel": "隱藏已兌換",
     "timeLeftDays": "剩餘 {d} 天 {h} 小時",
     "timeLeftHours": "剩餘 {h} 小時",
-    "expiredToday": "今日過期"
+    "expiredToday": "今日過期",
+    "autoRedeemTitle": "⚡ 自動兌換全部禮包碼",
+    "autoRedeemPlaceholder": "輸入角色ID (例: 101700000786363)",
+    "autoRedeemBtn": "全部兌換",
+    "autoRedeemNeedId": "請先輸入角色ID。",
+    "autoRedeemNoCodes": "目前沒有可用的禮包碼。",
+    "autoRedeemProgressing": "正在兌換 {code} ({current}/{total})...",
+    "autoRedeemSuccess": "✓ 兌換成功",
+    "autoRedeemUsed": "已使用過",
+    "autoRedeemNetErr": "網路錯誤",
+    "autoRedeemDone": "完成！成功: {ok} • 已用: {used} • 失敗: {fail}"
   },
   "ko": {
     "siteTitle": "Blade War: Three Kingdoms — 기프트 코드",
@@ -202,7 +242,17 @@
     "hideUsedLabel": "사용 완료 숨기기",
     "timeLeftDays": "{d}일 {h}시간 남음",
     "timeLeftHours": "{h}시간 남음",
-    "expiredToday": "오늘 만료"
+    "expiredToday": "오늘 만료",
+    "autoRedeemTitle": "⚡ 모든 코드 자동 교환",
+    "autoRedeemPlaceholder": "캐릭터 ID 입력 (예: 101700000786363)",
+    "autoRedeemBtn": "모두 교환",
+    "autoRedeemNeedId": "먼저 캐릭터 ID를 입력하세요.",
+    "autoRedeemNoCodes": "사용 가능한 코드가 없습니다.",
+    "autoRedeemProgressing": "{code} 교환 중 ({current}/{total})...",
+    "autoRedeemSuccess": "✓ 성공",
+    "autoRedeemUsed": "이미 사용됨",
+    "autoRedeemNetErr": "네트워크 오류",
+    "autoRedeemDone": "완료! 성공: {ok} • 사용됨: {used} • 실패: {fail}"
   },
   "ja": {
     "siteTitle": "Blade War: Three Kingdoms — ギフトコード",
@@ -243,6 +293,16 @@
     "hideUsedLabel": "使用済みを非表示",
     "timeLeftDays": "残り {d}日 {h}時間",
     "timeLeftHours": "残り {h}時間",
-    "expiredToday": "本日終了"
+    "expiredToday": "本日終了",
+    "autoRedeemTitle": "⚡ 全コード自動引き換え",
+    "autoRedeemPlaceholder": "キャラクターIDを入力 (例: 101700000786363)",
+    "autoRedeemBtn": "一括引き換え",
+    "autoRedeemNeedId": "先にキャラクターIDを入力してください。",
+    "autoRedeemNoCodes": "利用可能なコードがありません。",
+    "autoRedeemProgressing": "{code} を引き換え中 ({current}/{total})...",
+    "autoRedeemSuccess": "✓ 成功",
+    "autoRedeemUsed": "使用済み",
+    "autoRedeemNetErr": "通信エラー",
+    "autoRedeemDone": "完了！成功: {ok} • 使用済み: {used} • 失敗: {fail}"
   }
 }
