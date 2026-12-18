@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 const CODES_FILE = path.resolve(process.cwd(), "data/codes.json");
 const DISCORD_API_BASE = "https://discord.com/api/v10";
 const GEMINI_MODEL = "gemini-2.5-flash";
-const DEFAULT_CHANNEL_IDS = "1508761547697160193,1554103025256112149,1507214223804207184";
+const DEFAULT_CHANNEL_IDS = "1580163321942773883";
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 const GEMINI_BATCH_SIZE = 12;
 
 const FALSE_POSITIVES = new Set([
@@ -140,6 +141,77 @@ export function extractMessageText(msg) {
   return parts.join("\n").trim();
 }
 
+export function extractMessageImageUrls(msg) {
+  if (!msg || typeof msg !== "object") return [];
+  const urls = [];
+
+  if (Array.isArray(msg.attachments)) {
+    for (const att of msg.attachments) {
+      if (!att?.url) continue;
+      const isImageType = typeof att.content_type === "string" && att.content_type.startsWith("image/");
+      const isImageExt = /\.(png|jpe?g|webp|gif)(\?|$)/i.test(att.url);
+      if (isImageType || isImageExt) {
+        urls.push(att.url);
+      }
+    }
+  }
+
+  if (Array.isArray(msg.embeds)) {
+    for (const embed of msg.embeds) {
+      if (!embed || typeof embed !== "object") continue;
+      if (embed.image?.url) urls.push(embed.image.url);
+      if (embed.thumbnail?.url) urls.push(embed.thumbnail.url);
+    }
+  }
+
+  if (Array.isArray(msg.message_snapshots)) {
+    for (const snap of msg.message_snapshots) {
+      urls.push(...extractMessageImageUrls(snap?.message));
+    }
+  }
+
+  return [...new Set(urls)];
+}
+
+async function fetchImageAsInlineData(url) {
+  try {
+    const res = await fetchWithRetry(url, {
+      headers: { "User-Agent": "BladeWarGiftCodeBot/1.0" },
+    });
+    if (!res.ok) {
+      console.warn(`Skipping image (${res.status}): ${url}`);
+      return null;
+    }
+
+    const contentType = (res.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+    if (!contentType.startsWith("image/")) {
+      return null;
+    }
+
+    const contentLength = Number(res.headers.get("content-length") || 0);
+    if (contentLength > MAX_IMAGE_BYTES) {
+      console.warn(`Skipping image exceeding 4MB (${contentLength} bytes): ${url}`);
+      return null;
+    }
+
+    const buffer = await res.arrayBuffer();
+    if (buffer.byteLength > MAX_IMAGE_BYTES) {
+      console.warn(`Skipping image exceeding 4MB (${buffer.byteLength} bytes): ${url}`);
+      return null;
+    }
+
+    return {
+      inlineData: {
+        mimeType: contentType,
+        data: Buffer.from(buffer).toString("base64"),
+      },
+    };
+  } catch (err) {
+    console.warn(`Failed to download image (${err.message}): ${url}`);
+    return null;
+  }
+}
+
 async function fetchDiscordMessages(token, channelId) {
   const url = `${DISCORD_API_BASE}/channels/${channelId}/messages?limit=50`;
   const res = await fetchWithRetry(url, {
@@ -160,9 +232,12 @@ async function fetchDiscordMessages(token, channelId) {
 async function parseBatchWithGemini(apiKey, batch) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
 
+  const batchForPrompt = batch.map(({ images, ...rest }) => rest);
+  const imageParts = batch.flatMap((item) => item.images || []);
+
   const prompt = [
     "You are a precise game announcement parser for 'Blade War: Three Kingdoms'.",
-    "Analyze the following Discord messages and extract ONLY genuine gift codes (both active and expired).",
+    "Analyze the following Discord messages (and any attached banner/announcement images) and extract ONLY genuine gift codes (both active and expired).",
     "Ignore normal uppercase words (e.g., UPDATE, EVENT, SERVER, SEASON, DISCORD, REWARD, MAINTENANCE) or URLs.",
     "Never translate the gift code string itself.",
     "Set status to 'expired' if the message states the code has expired or its expiryDate is in the past; otherwise 'active'.",
@@ -170,11 +245,11 @@ async function parseBatchWithGemini(apiKey, batch) {
     "If no expiry date is mentioned, set expiryDate to null. Otherwise format as YYYY-MM-DD.",
     "",
     "Messages:",
-    JSON.stringify(batch, null, 2),
+    JSON.stringify(batchForPrompt, null, 2),
   ].join("\n");
 
   const payload = {
-    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    contents: [{ role: "user", parts: [{ text: prompt }, ...imageParts] }],
     generationConfig: {
       temperature: 0.1,
       responseMimeType: "application/json",
@@ -311,6 +386,8 @@ async function main() {
   let successfulChannels = 0;
   const channelErrors = [];
 
+  console.log(`Scanning ${channelIds.length} Discord channel(s): ${channelIds.join(", ")}`);
+
   for (let i = 0; i < channelIds.length; i++) {
     const channelId = channelIds[i];
     try {
@@ -318,11 +395,19 @@ async function main() {
       successfulChannels++;
       let channelCandidates = 0;
 
-      for (const msg of messages) {
-        if (!msg?.id || seenMessageIds.has(msg.id)) continue;
+      for (let idx = 0; idx < messages.length; idx++) {
+        const msg = messages[idx];
+        const isRecent = idx < 5;
+        if (!msg?.id || (!isRecent && seenMessageIds.has(msg.id))) continue;
+
         const text = extractMessageText(msg);
         const tokens = extractCandidateTokens(text);
-        if (tokens.length === 0) continue;
+        const imageUrls = extractMessageImageUrls(msg);
+        if (tokens.length === 0 && imageUrls.length === 0) continue;
+
+        const images = (
+          await Promise.all(imageUrls.map((url) => fetchImageAsInlineData(url)))
+        ).filter(Boolean);
 
         candidates.push({
           sourceChannelId: channelId,
@@ -330,11 +415,13 @@ async function main() {
           releaseDate: (msg.timestamp || new Date().toISOString()).slice(0, 10),
           candidateTokens: tokens,
           text,
+          imageCount: images.length,
+          images,
         });
         channelCandidates++;
       }
       console.log(
-        `Channel ${channelId}: fetched ${messages.length} message(s), ${channelCandidates} new candidate(s).`
+        `Channel ${channelId}: fetched ${messages.length} message(s), ${channelCandidates} candidate(s).`
       );
     } catch (err) {
       console.warn(`Channel ${channelId} failed: ${err.message}`);
@@ -350,9 +437,14 @@ async function main() {
     throw new Error(`All Discord channels failed to fetch:\n${channelErrors.join("\n")}`);
   }
 
+  console.log(`Scanned ${successfulChannels}/${channelIds.length} channel(s) successfully.`);
+
   if (candidates.length > 0) {
     const extracted = await parseWithGemini(geminiKey, candidates);
-    console.log(`Gemini returned ${extracted.length} extracted item(s).`);
+    const extractedCodesList = extracted.map((e) => e?.code).filter(Boolean);
+    console.log(
+      `Gemini returned ${extracted.length} extracted item(s): ${extractedCodesList.join(", ") || "none"}.`
+    );
     const newEntries = [];
 
     for (const rawItem of extracted) {

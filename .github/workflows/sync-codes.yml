@@ -66,10 +66,15 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare clean site folder
+        run: |
+          mkdir -p _site
+          rsync -av --exclude='_site' --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='scripts' ./ _site/
+
       - name: Upload static artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
-          path: "."
+          path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment
