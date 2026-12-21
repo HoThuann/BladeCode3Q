@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-11T11:22:00.000Z",
-  "lastChecked": "2026-12-20T22:04:25.339Z",
+  "lastUpdated": "2026-12-21T01:26:14.050Z",
+  "lastChecked": "2026-12-21T01:26:14.050Z",
   "codes": [
     {
       "code": "26DAILYSPIN",
@@ -72,7 +72,7 @@
     },
     {
       "code": "TOPUP30",
-      "status": "active",
+      "status": "expired",
       "releaseDate": "2026-12-04",
       "expiryDate": "2026-12-20",
       "sourceChannelId": "lotuscoin-bonus",
@@ -88,7 +88,7 @@
     },
     {
       "code": "FIRSTFRAME",
-      "status": "active",
+      "status": "expired",
       "releaseDate": "2026-11-27",
       "expiryDate": "2026-12-20",
       "sourceChannelId": "lotuscoin-bonus",
