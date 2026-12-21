@@ -1,7 +1,24 @@
 {
-  "lastUpdated": "2026-12-21T01:26:14.050Z",
-  "lastChecked": "2026-12-21T07:37:50.361Z",
+  "lastUpdated": "2026-12-21T12:38:08.000Z",
+  "lastChecked": "2026-12-21T12:38:08.000Z",
   "codes": [
+    {
+      "code": "DEC1219",
+      "status": "active",
+      "releaseDate": "2026-12-21",
+      "expiryDate": "2026-12-26",
+      "sourceChannelId": "gift-codes",
+      "sourceMessageId": "manual-dec1219",
+      "rewards": {
+        "vi": "Quà Săn Giải Thưởng Lớn IV - Mã 1 (Grand Prize Hunt IV)",
+        "en": "Grand Prize Hunt IV - Gift Code 1",
+        "zh-CN": "大奖狩猎 IV - 礼包码 1",
+        "zh-TW": "大獎狩獵 IV - 禮包碼 1",
+        "ko": "그랜드 프라이즈 헌트 IV - 기프트 코드 1",
+        "ja": "グランドプライズハント IV - ギフトコード 1"
+      },
+      "verified": true
+    },
     {
       "code": "26DAILYSPIN",
       "status": "active",
