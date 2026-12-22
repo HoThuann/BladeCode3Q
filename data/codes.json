@@ -1,7 +1,41 @@
 {
-  "lastUpdated": "2026-12-21T12:38:08.000Z",
-  "lastChecked": "2026-12-22T05:15:32.338Z",
+  "lastUpdated": "2026-12-22T11:59:09.000Z",
+  "lastChecked": "2026-12-22T11:59:09.000Z",
   "codes": [
+    {
+      "code": "XMAS2026",
+      "status": "active",
+      "releaseDate": "2026-12-22",
+      "expiryDate": "2027-01-03",
+      "sourceChannelId": "announcements",
+      "sourceMessageId": "manual-xmas2026",
+      "rewards": {
+        "vi": "Vàng ×600, Lệnh Chiêu Mộ Cao Cấp ×6, Rương Trang Bị Bí Ẩn Cao Cấp ×2",
+        "en": "Gold ×600, Senior Recruit Order ×6, Premium Gear Mystery Chest ×2",
+        "zh-CN": "金币 ×600、高级招募令 ×6、高级装备神秘宝箱 ×2",
+        "zh-TW": "金幣 ×600、高級招募令 ×6、高級裝備神秘寶箱 ×2",
+        "ko": "골드 ×600, 고급 모집령 ×6, 고급 장비 미스터리 상자 ×2",
+        "ja": "金貨 ×600、高級募集令 ×6、高級装備ミステリーボックス ×2"
+      },
+      "verified": true
+    },
+    {
+      "code": "DEC2026",
+      "status": "active",
+      "releaseDate": "2026-12-22",
+      "expiryDate": "2026-12-26",
+      "sourceChannelId": "gift-codes",
+      "sourceMessageId": "manual-dec2026",
+      "rewards": {
+        "vi": "Quà Săn Giải Thưởng Lớn IV - Mã 2 (Grand Prize Hunt IV)",
+        "en": "Grand Prize Hunt IV - Gift Code 2",
+        "zh-CN": "大奖狩猎 IV - 礼包码 2",
+        "zh-TW": "大獎狩獵 IV - 禮包碼 2",
+        "ko": "그랜드 프라이즈 헌트 IV - 기프트 코드 2",
+        "ja": "グランドプライズハント IV - ギフトコード 2"
+      },
+      "verified": true
+    },
     {
       "code": "DEC1219",
       "status": "active",

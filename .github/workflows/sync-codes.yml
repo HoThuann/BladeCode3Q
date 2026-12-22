@@ -1,8 +1,6 @@
 name: Sync Gift Codes & Deploy Pages
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"
   workflow_dispatch:
   push:
     branches:
@@ -20,7 +18,7 @@ concurrency:
 jobs:
   sync-codes:
     runs-on: ubuntu-latest
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
