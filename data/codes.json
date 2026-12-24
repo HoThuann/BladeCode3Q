@@ -1,7 +1,24 @@
 {
-  "lastUpdated": "2026-12-24T10:45:17.000Z",
-  "lastChecked": "2026-12-24T15:00:51.172Z",
+  "lastUpdated": "2026-12-24T16:52:50.000Z",
+  "lastChecked": "2026-12-24T16:52:50.000Z",
   "codes": [
+    {
+      "code": "2000WIN",
+      "status": "active",
+      "releaseDate": "2026-12-24",
+      "expiryDate": null,
+      "sourceChannelId": "gift-codes",
+      "sourceMessageId": "manual-2000win",
+      "rewards": {
+        "vi": "Quà Gift Code 2000WIN",
+        "en": "2000WIN Gift Code Reward",
+        "zh-CN": "2000WIN 礼包码奖励",
+        "zh-TW": "2000WIN 禮包碼獎勵",
+        "ko": "2000WIN 기프트 코드 보상",
+        "ja": "2000WIN ギフトコード報酬"
+      },
+      "verified": true
+    },
     {
       "code": "XMAS2026",
       "status": "active",
