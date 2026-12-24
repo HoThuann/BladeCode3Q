@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-22T11:59:09.000Z",
-  "lastChecked": "2026-12-24T07:12:17.262Z",
+  "lastUpdated": "2026-12-24T10:45:17.000Z",
+  "lastChecked": "2026-12-24T10:45:17.000Z",
   "codes": [
     {
       "code": "XMAS2026",
@@ -16,6 +16,23 @@
         "zh-TW": "金幣 ×600、高級招募令 ×6、高級裝備神秘寶箱 ×2",
         "ko": "골드 ×600, 고급 모집령 ×6, 고급 장비 미스터리 상자 ×2",
         "ja": "金貨 ×600、高級募集令 ×6、高級装備ミステリーボックス ×2"
+      },
+      "verified": true
+    },
+    {
+      "code": "IWNRNU",
+      "status": "active",
+      "releaseDate": "2026-12-24",
+      "expiryDate": "2026-12-26",
+      "sourceChannelId": "gift-codes",
+      "sourceMessageId": "manual-iwnrnu",
+      "rewards": {
+        "vi": "Quà Săn Giải Thưởng Lớn IV - Mã 3 (Grand Prize Hunt IV)",
+        "en": "Grand Prize Hunt IV - Gift Code 3",
+        "zh-CN": "大奖狩猎 IV - 礼包码 3",
+        "zh-TW": "大獎狩獵 IV - 禮包碼 3",
+        "ko": "그랜드 프라이즈 헌트 IV - 기프트 코드 3",
+        "ja": "グランドプライズハント IV - ギフトコード 3"
       },
       "verified": true
     },
