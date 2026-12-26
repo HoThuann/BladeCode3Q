@@ -171,6 +171,22 @@
     return t("expiredToday");
   }
 
+  function isNewCode(item) {
+    if (!item.releaseDate) return false;
+    const relMs = Date.parse(`${item.releaseDate}T00:00:00Z`);
+    if (Number.isNaN(relMs)) return false;
+    const diffMs = Date.now() - relMs;
+    return diffMs >= 0 && diffMs <= 48 * 3600000;
+  }
+
+  function isExpiringSoon(item) {
+    if (!item.expiryDate) return false;
+    const endMs = Date.parse(`${item.expiryDate}T23:59:59Z`);
+    if (Number.isNaN(endMs)) return false;
+    const diffMs = endMs - Date.now();
+    return diffMs > 0 && diffMs <= 48 * 3600000;
+  }
+
   function renderCodes() {
     const query = state.search.trim().toLowerCase();
     const filtered = state.codes.filter((item) => {
@@ -181,6 +197,18 @@
 
       const reward = (item.rewards?.[state.lang] || item.rewards?.en || "").toLowerCase();
       return item.code.toLowerCase().includes(query) || reward.includes(query);
+    });
+
+    filtered.sort((a, b) => {
+      const aExp = getEffectiveStatus(a) === "expired" ? 1 : 0;
+      const bExp = getEffectiveStatus(b) === "expired" ? 1 : 0;
+      if (aExp !== bExp) return aExp - bExp;
+      if (!aExp) {
+        const aSoon = isExpiringSoon(a) ? 0 : 1;
+        const bSoon = isExpiringSoon(b) ? 0 : 1;
+        if (aSoon !== bSoon) return aSoon - bSoon;
+      }
+      return 0;
     });
 
     els.codesGrid.innerHTML = "";
@@ -203,9 +231,20 @@
       const top = document.createElement("div");
       top.className = "card-top";
 
+      const badgesWrap = document.createElement("div");
+      badgesWrap.className = "card-badges";
+
       const badge = document.createElement("span");
       badge.className = `code-badge ${isExpired ? "badge-expired" : "badge-active"}`;
       badge.textContent = isExpired ? t("statusExpired") : t("statusActive");
+      badgesWrap.appendChild(badge);
+
+      if (!isExpired && isNewCode(item)) {
+        const newBadge = document.createElement("span");
+        newBadge.className = "code-badge badge-new";
+        newBadge.textContent = "NEW";
+        badgesWrap.appendChild(newBadge);
+      }
 
       const usedBtn = document.createElement("button");
       usedBtn.type = "button";
@@ -218,12 +257,11 @@
         } else {
           state.usedCodes.add(key);
         }
-        localStorage.setItem(redeemedKey, JSON.stringify(Array.from(redeemedForUser)));
         saveUsedCodes(state.usedCodes);
         renderCodes();
       });
 
-      top.append(badge, usedBtn);
+      top.append(badgesWrap, usedBtn);
 
       const codeRow = document.createElement("div");
       codeRow.className = "code-row";
@@ -258,7 +296,8 @@
           const exp = document.createElement("span");
           const countdown = !isExpired ? formatCountdown(item.expiryDate) : null;
           if (countdown) {
-            exp.innerHTML = `${t("expiryLabel")}: ${item.expiryDate} · <span class="countdown-pill">${countdown}</span>`;
+            const soonClass = isExpiringSoon(item) ? " expiring-soon" : "";
+            exp.innerHTML = `${t("expiryLabel")}: ${item.expiryDate} · <span class="countdown-pill${soonClass}">${countdown}</span>`;
           } else {
             exp.textContent = `${t("expiryLabel")}: ${item.expiryDate}`;
           }
@@ -348,7 +387,7 @@
     try {
       const [i18nRes, codesRes] = await Promise.all([
         fetch("./data/i18n.json", { cache: "no-store" }),
-        fetch("./data/codes.json", { cache: "no-store" }),
+        fetch(`./data/codes.json?v=${Date.now()}`, { cache: "no-store" }),
       ]);
 
       if (!i18nRes.ok || !codesRes.ok) {
