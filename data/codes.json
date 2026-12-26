@@ -1,7 +1,24 @@
 {
-  "lastUpdated": "2026-12-24T16:52:50.000Z",
-  "lastChecked": "2026-12-26T01:31:40.374Z",
+  "lastUpdated": "2026-12-26T04:59:08.000Z",
+  "lastChecked": "2026-12-26T04:59:08.000Z",
   "codes": [
+    {
+      "code": "MERRYXMAS",
+      "status": "active",
+      "releaseDate": "2026-12-26",
+      "expiryDate": null,
+      "sourceChannelId": "announcements",
+      "sourceMessageId": "manual-merryxmas",
+      "rewards": {
+        "vi": "Quà Giáng Sinh đặc biệt (Merry Christmas)",
+        "en": "Special Christmas Gift Code Reward",
+        "zh-CN": "圣诞节特别礼包码奖励",
+        "zh-TW": "聖誕節特別禮包碼獎勵",
+        "ko": "크리스마스 특별 기프트 코드 보상",
+        "ja": "クリスマス特別ギフトコード報酬"
+      },
+      "verified": true
+    },
     {
       "code": "2000WIN",
       "status": "active",
