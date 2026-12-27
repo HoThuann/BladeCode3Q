@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-26T04:59:08.000Z",
-  "lastChecked": "2026-12-26T23:28:47.529Z",
+  "lastUpdated": "2026-12-27T02:48:06.115Z",
+  "lastChecked": "2026-12-27T02:48:06.115Z",
   "codes": [
     {
       "code": "MERRYXMAS",
@@ -55,7 +55,7 @@
     },
     {
       "code": "IWNRNU",
-      "status": "active",
+      "status": "expired",
       "releaseDate": "2026-12-24",
       "expiryDate": "2026-12-26",
       "sourceChannelId": "gift-codes",
@@ -72,7 +72,7 @@
     },
     {
       "code": "DEC2026",
-      "status": "active",
+      "status": "expired",
       "releaseDate": "2026-12-22",
       "expiryDate": "2026-12-26",
       "sourceChannelId": "gift-codes",
@@ -89,7 +89,7 @@
     },
     {
       "code": "DEC1219",
-      "status": "active",
+      "status": "expired",
       "releaseDate": "2026-12-21",
       "expiryDate": "2026-12-26",
       "sourceChannelId": "gift-codes",
