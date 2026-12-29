@@ -1,7 +1,41 @@
 {
-  "lastUpdated": "2026-12-27T02:48:06.115Z",
-  "lastChecked": "2026-12-29T12:09:00.575Z",
+  "lastUpdated": "2026-12-29T15:02:58.000Z",
+  "lastChecked": "2026-12-29T15:02:58.000Z",
   "codes": [
+    {
+      "code": "1000GIFT",
+      "status": "active",
+      "releaseDate": "2026-12-29",
+      "expiryDate": null,
+      "sourceChannelId": "gift-codes",
+      "sourceMessageId": "manual-1000gift",
+      "rewards": {
+        "vi": "Quà Gift Code 1000GIFT",
+        "en": "1000GIFT Gift Code Reward",
+        "zh-CN": "1000GIFT 礼包码奖励",
+        "zh-TW": "1000GIFT 禮包碼獎勵",
+        "ko": "1000GIFT 기프트 코드 보상",
+        "ja": "1000GIFT ギフトコード報酬"
+      },
+      "verified": true
+    },
+    {
+      "code": "MOONLIGHT",
+      "status": "active",
+      "releaseDate": "2026-12-29",
+      "expiryDate": null,
+      "sourceChannelId": "gift-codes",
+      "sourceMessageId": "manual-moonlight",
+      "rewards": {
+        "vi": "Quà Gift Code MOONLIGHT",
+        "en": "MOONLIGHT Gift Code Reward",
+        "zh-CN": "MOONLIGHT 礼包码奖励",
+        "zh-TW": "MOONLIGHT 禮包碼獎勵",
+        "ko": "MOONLIGHT 기프트 코드 보상",
+        "ja": "MOONLIGHT ギフトコード報酬"
+      },
+      "verified": true
+    },
     {
       "code": "MERRYXMAS",
       "status": "active",
