@@ -600,8 +600,31 @@ body {
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: stretch;
   gap: 0.75rem;
   margin-bottom: 1.35rem;
+}
+
+.btn-install-app {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(245, 158, 11, 0.14));
+  color: #6ee7b7;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-install-app:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.8);
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.2);
 }
 
 .hero-art-card {
@@ -1669,7 +1692,8 @@ body {
     font-size: 1.4rem;
   }
 
-  .btn-primary {
+  .btn-primary,
+  .btn-install-app {
     width: 100%;
     align-items: center;
     text-align: center;
