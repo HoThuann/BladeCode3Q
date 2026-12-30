@@ -61,7 +61,14 @@
     "backToTop": "Lên đầu trang",
     "shareCodesBtn": "Chia sẻ code",
     "shareCodesSuccess": "Đã chép danh sách chia sẻ ({n} code)!",
-    "shareCodesHeader": "🎁 Code Blade War: Three Kingdoms mới nhất:"
+    "shareCodesHeader": "🎁 Code Blade War: Three Kingdoms mới nhất:",
+    "nyThemeBadge": "🏮 Tết 2027",
+    "nyCountdownTitle": "Đếm Ngược Năm Mới 2027",
+    "nyDays": "Ngày",
+    "nyHours": "Giờ",
+    "nyMinutes": "Phút",
+    "nySeconds": "Giây",
+    "nyArrived": "🎆 Chúc Mừng Năm Mới 2027! Chúc Chúa Công Bách Chiến Bách Thắng!"
   },
   "en": {
     "siteTitle": "Blade War: Three Kingdoms — Gift Code Vault",
@@ -125,7 +132,14 @@
     "backToTop": "Back to top",
     "shareCodesBtn": "Share codes",
     "shareCodesSuccess": "Copied share list ({n} codes)!",
-    "shareCodesHeader": "🎁 Latest Blade War: Three Kingdoms Gift Codes:"
+    "shareCodesHeader": "🎁 Latest Blade War: Three Kingdoms Gift Codes:",
+    "nyThemeBadge": "🏮 New Year 2027",
+    "nyCountdownTitle": "New Year 2027 Countdown",
+    "nyDays": "Days",
+    "nyHours": "Hours",
+    "nyMinutes": "Mins",
+    "nySeconds": "Secs",
+    "nyArrived": "🎆 Happy New Year 2027! May Victory Be Yours, My Lord!"
   },
   "zh-CN": {
     "siteTitle": "Blade War: Three Kingdoms — 礼包码中心",
@@ -189,7 +203,14 @@
     "backToTop": "返回顶部",
     "shareCodesBtn": "分享礼包码",
     "shareCodesSuccess": "已复制分享文本（{n} 个礼包码）！",
-    "shareCodesHeader": "🎁 Blade War: Three Kingdoms 最新礼包码："
+    "shareCodesHeader": "🎁 Blade War: Three Kingdoms 最新礼包码：",
+    "nyThemeBadge": "🏮 2027 新春",
+    "nyCountdownTitle": "2027 跨年倒计时",
+    "nyDays": "天",
+    "nyHours": "时",
+    "nyMinutes": "分",
+    "nySeconds": "秒",
+    "nyArrived": "🎆 2027 新年快乐！祝主公旗开得胜，万事如意！"
   },
   "zh-TW": {
     "siteTitle": "Blade War: Three Kingdoms — 禮包碼中心",
@@ -253,7 +274,14 @@
     "backToTop": "返回頂部",
     "shareCodesBtn": "分享禮包碼",
     "shareCodesSuccess": "已複製分享文字（{n} 個禮包碼）！",
-    "shareCodesHeader": "🎁 Blade War: Three Kingdoms 最新禮包碼："
+    "shareCodesHeader": "🎁 Blade War: Three Kingdoms 最新禮包碼：",
+    "nyThemeBadge": "🏮 2027 新春",
+    "nyCountdownTitle": "2027 跨年倒數",
+    "nyDays": "天",
+    "nyHours": "時",
+    "nyMinutes": "分",
+    "nySeconds": "秒",
+    "nyArrived": "🎆 2027 新年快樂！祝主公旗開得勝，萬事如意！"
   },
   "ko": {
     "siteTitle": "Blade War: Three Kingdoms — 기프트 코드",
@@ -317,7 +345,14 @@
     "backToTop": "맨 위로",
     "shareCodesBtn": "코드 공유",
     "shareCodesSuccess": "공유 목록 복사됨 ({n}개 코드)!",
-    "shareCodesHeader": "🎁 Blade War: Three Kingdoms 최신 기프트 코드:"
+    "shareCodesHeader": "🎁 Blade War: Three Kingdoms 최신 기프트 코드:",
+    "nyThemeBadge": "🏮 2027 새해",
+    "nyCountdownTitle": "2027 새해 카운트다운",
+    "nyDays": "일",
+    "nyHours": "시간",
+    "nyMinutes": "분",
+    "nySeconds": "초",
+    "nyArrived": "🎆 2027 새해 복 많이 받으세요! 주군의 승리를 기원합니다!"
   },
   "ja": {
     "siteTitle": "Blade War: Three Kingdoms — ギフトコード",
@@ -381,6 +416,13 @@
     "backToTop": "トップへ戻る",
     "shareCodesBtn": "コードを共有",
     "shareCodesSuccess": "共有リストをコピーしました（{n}件）！",
-    "shareCodesHeader": "🎁 Blade War: Three Kingdoms 最新ギフトコード："
+    "shareCodesHeader": "🎁 Blade War: Three Kingdoms 最新ギフトコード：",
+    "nyThemeBadge": "🏮 2027 新春",
+    "nyCountdownTitle": "2027年 カウントダウン",
+    "nyDays": "日",
+    "nyHours": "時間",
+    "nyMinutes": "分",
+    "nySeconds": "秒",
+    "nyArrived": "🎆 2027年 明けましておめでとうございます！主君に勝利あれ！"
   }
 }

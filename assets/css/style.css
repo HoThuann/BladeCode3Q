@@ -31,6 +31,166 @@
   --shadow-gold: 0 18px 40px rgba(245, 158, 11, 0.16), 0 8px 20px rgba(0, 0, 0, 0.52);
 }
 
+/* =========================================
+   Tet / New Year 2027 Festive Theme & Countdown
+   ========================================= */
+body.theme-tet-2027 {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(220, 38, 38, 0.16), transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.14), transparent 40%);
+}
+
+.tet-decor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.tet-petal {
+  position: absolute;
+  top: -10%;
+  font-size: 1.05rem;
+  opacity: 0.45;
+  animation: tetFall linear infinite;
+  user-select: none;
+}
+
+.tet-p1 { left: 6%; animation-duration: 13s; animation-delay: 0s; }
+.tet-p2 { left: 18%; animation-duration: 16s; animation-delay: 2s; font-size: 0.85rem; }
+.tet-p3 { left: 32%; animation-duration: 14s; animation-delay: 4s; }
+.tet-p4 { left: 48%; animation-duration: 18s; animation-delay: 1s; font-size: 1.15rem; }
+.tet-p5 { left: 64%; animation-duration: 15s; animation-delay: 3s; }
+.tet-p6 { left: 77%; animation-duration: 17s; animation-delay: 5s; font-size: 0.85rem; }
+.tet-p7 { left: 88%; animation-duration: 13.5s; animation-delay: 2.5s; }
+.tet-p8 { left: 94%; animation-duration: 19s; animation-delay: 6s; }
+
+@keyframes tetFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.5;
+  }
+  90% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(24px, 110vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tet-decor-layer {
+    display: none;
+  }
+}
+
+.ny-countdown-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+  padding: 0.95rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  background: linear-gradient(125deg, rgba(153, 27, 27, 0.32) 0%, rgba(17, 18, 24, 0.92) 55%, rgba(217, 119, 6, 0.2) 100%);
+  box-shadow: 0 12px 32px rgba(220, 38, 38, 0.14), inset 0 1px 0 rgba(253, 230, 138, 0.16);
+}
+
+.ny-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ny-theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(220, 38, 38, 0.28);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: var(--amber-gold);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.ny-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fef3c7;
+  letter-spacing: 0.01em;
+}
+
+.ny-countdown-grid {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ny-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 54px;
+  padding: 0.4rem 0.55rem;
+  border-radius: 10px;
+  background: rgba(7, 7, 10, 0.72);
+  border: 1px solid rgba(251, 191, 36, 0.26);
+}
+
+.ny-num {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--amber-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.ny-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.ny-sep {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: rgba(251, 191, 36, 0.55);
+  font-size: 1.1rem;
+}
+
+.ny-arrived-msg {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--amber-gold);
+}
+
+@media (max-width: 640px) {
+  .ny-countdown-banner {
+    justify-content: center;
+    text-align: center;
+  }
+  .ny-banner-left {
+    justify-content: center;
+  }
+  .ny-unit {
+    min-width: 48px;
+  }
+}
+
 .live-status-pill {
   display: inline-flex;
   align-items: center;

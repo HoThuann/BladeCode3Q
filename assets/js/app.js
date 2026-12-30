@@ -1018,6 +1018,46 @@
     });
   }
 
+  function initNewYearCountdown() {
+    const gridEl = document.getElementById("nyCountdownGrid");
+    const arrivedEl = document.getElementById("nyArrivedMsg");
+    const daysEl = document.getElementById("nyDays");
+    const hoursEl = document.getElementById("nyHours");
+    const minsEl = document.getElementById("nyMinutes");
+    const secsEl = document.getElementById("nySeconds");
+    if (!gridEl || !daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+    const targetMs = new Date(2027, 0, 1, 0, 0, 0).getTime();
+    const pad = (n) => String(n).padStart(2, "0");
+
+    const tick = () => {
+      const diff = targetMs - Date.now();
+      if (diff <= 0) {
+        gridEl.classList.add("hidden");
+        if (arrivedEl) arrivedEl.classList.remove("hidden");
+        return false;
+      }
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+
+      daysEl.textContent = pad(days);
+      hoursEl.textContent = pad(hours);
+      minsEl.textContent = pad(mins);
+      secsEl.textContent = pad(secs);
+      return true;
+    };
+
+    if (tick()) {
+      const timer = setInterval(() => {
+        if (!tick()) clearInterval(timer);
+      }, 1000);
+    }
+  }
+
+  initNewYearCountdown();
   initAutoRedeem();
   init();
 })();
