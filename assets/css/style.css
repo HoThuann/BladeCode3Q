@@ -83,6 +83,106 @@ body.theme-tet-2027 {
   }
 }
 
+/* Hanging Swaying Lanterns */
+.tet-lantern {
+  position: fixed;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: lanternSway 4.2s ease-in-out infinite;
+  opacity: 0.88;
+}
+
+.tet-lantern-left { left: 18px; }
+.tet-lantern-right { right: 18px; animation-delay: -2.1s; }
+
+.lantern-cord {
+  width: 2px;
+  height: 28px;
+  background: linear-gradient(180deg, #fbbf24, #b45309);
+}
+
+.lantern-body {
+  width: 38px;
+  height: 46px;
+  border-radius: 50% / 44%;
+  background: radial-gradient(circle at 35% 30%, #ef4444, #991b1b 72%, #7f1d1d);
+  border: 2px solid #fbbf24;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.45), inset 0 0 8px rgba(251, 191, 36, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fde68a;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.lantern-tassel {
+  width: 4px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #fbbf24, #dc2626);
+}
+
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.5deg); }
+}
+
+@media (max-width: 1120px) {
+  .tet-lantern { display: none; }
+}
+
+/* Festive Card & Header Accents */
+body.theme-tet-2027 .site-header {
+  border-bottom-color: rgba(251, 191, 36, 0.22);
+}
+
+body.theme-tet-2027 .code-card:not(.expired) {
+  border-top-color: #ef4444;
+  background: linear-gradient(180deg, rgba(153, 27, 27, 0.08) 0%, var(--bg-panel) 45%);
+}
+
+/* Lucky Draw Button & Particle Burst */
+.ny-lucky-btn {
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.5), rgba(217, 119, 6, 0.42));
+  color: #fef3c7;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ny-lucky-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+}
+
+.tet-spark {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  font-size: 1.05rem;
+  animation: tetSparkFly 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tetSparkFly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -60px)) scale(1.25) rotate(180deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tet-decor-layer {
     display: none;
@@ -1651,6 +1751,106 @@ body {
   outline-offset: 2px;
 }
 
+/* Hanging Swaying Lanterns */
+.tet-lantern {
+  position: fixed;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: lanternSway 4.2s ease-in-out infinite;
+  opacity: 0.88;
+}
+
+.tet-lantern-left { left: 18px; }
+.tet-lantern-right { right: 18px; animation-delay: -2.1s; }
+
+.lantern-cord {
+  width: 2px;
+  height: 28px;
+  background: linear-gradient(180deg, #fbbf24, #b45309);
+}
+
+.lantern-body {
+  width: 38px;
+  height: 46px;
+  border-radius: 50% / 44%;
+  background: radial-gradient(circle at 35% 30%, #ef4444, #991b1b 72%, #7f1d1d);
+  border: 2px solid #fbbf24;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.45), inset 0 0 8px rgba(251, 191, 36, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fde68a;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.lantern-tassel {
+  width: 4px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #fbbf24, #dc2626);
+}
+
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.5deg); }
+}
+
+@media (max-width: 1120px) {
+  .tet-lantern { display: none; }
+}
+
+/* Festive Card & Header Accents */
+body.theme-tet-2027 .site-header {
+  border-bottom-color: rgba(251, 191, 36, 0.22);
+}
+
+body.theme-tet-2027 .code-card:not(.expired) {
+  border-top-color: #ef4444;
+  background: linear-gradient(180deg, rgba(153, 27, 27, 0.08) 0%, var(--bg-panel) 45%);
+}
+
+/* Lucky Draw Button & Particle Burst */
+.ny-lucky-btn {
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.5), rgba(217, 119, 6, 0.42));
+  color: #fef3c7;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ny-lucky-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+}
+
+.tet-spark {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  font-size: 1.05rem;
+  animation: tetSparkFly 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tetSparkFly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -60px)) scale(1.25) rotate(180deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1873,6 +2073,106 @@ body {
   transform: translateY(2px) scale(0.94);
   filter: brightness(1.3);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), 0 0 32px rgba(253, 230, 138, 0.75);
+}
+
+/* Hanging Swaying Lanterns */
+.tet-lantern {
+  position: fixed;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: lanternSway 4.2s ease-in-out infinite;
+  opacity: 0.88;
+}
+
+.tet-lantern-left { left: 18px; }
+.tet-lantern-right { right: 18px; animation-delay: -2.1s; }
+
+.lantern-cord {
+  width: 2px;
+  height: 28px;
+  background: linear-gradient(180deg, #fbbf24, #b45309);
+}
+
+.lantern-body {
+  width: 38px;
+  height: 46px;
+  border-radius: 50% / 44%;
+  background: radial-gradient(circle at 35% 30%, #ef4444, #991b1b 72%, #7f1d1d);
+  border: 2px solid #fbbf24;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.45), inset 0 0 8px rgba(251, 191, 36, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fde68a;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.lantern-tassel {
+  width: 4px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #fbbf24, #dc2626);
+}
+
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.5deg); }
+}
+
+@media (max-width: 1120px) {
+  .tet-lantern { display: none; }
+}
+
+/* Festive Card & Header Accents */
+body.theme-tet-2027 .site-header {
+  border-bottom-color: rgba(251, 191, 36, 0.22);
+}
+
+body.theme-tet-2027 .code-card:not(.expired) {
+  border-top-color: #ef4444;
+  background: linear-gradient(180deg, rgba(153, 27, 27, 0.08) 0%, var(--bg-panel) 45%);
+}
+
+/* Lucky Draw Button & Particle Burst */
+.ny-lucky-btn {
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.5), rgba(217, 119, 6, 0.42));
+  color: #fef3c7;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ny-lucky-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+}
+
+.tet-spark {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  font-size: 1.05rem;
+  animation: tetSparkFly 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tetSparkFly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -60px)) scale(1.25) rotate(180deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

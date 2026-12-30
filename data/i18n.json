@@ -68,7 +68,8 @@
     "nyHours": "Giờ",
     "nyMinutes": "Phút",
     "nySeconds": "Giây",
-    "nyArrived": "🎆 Chúc Mừng Năm Mới 2027! Chúc Chúa Công Bách Chiến Bách Thắng!"
+    "nyArrived": "🎆 Chúc Mừng Năm Mới 2027! Chúc Chúa Công Bách Chiến Bách Thắng!",
+    "tetLuckyBtn": "🧧 Hái Lộc Xuân"
   },
   "en": {
     "siteTitle": "Blade War: Three Kingdoms — Gift Code Vault",
@@ -139,7 +140,8 @@
     "nyHours": "Hours",
     "nyMinutes": "Mins",
     "nySeconds": "Secs",
-    "nyArrived": "🎆 Happy New Year 2027! May Victory Be Yours, My Lord!"
+    "nyArrived": "🎆 Happy New Year 2027! May Victory Be Yours, My Lord!",
+    "tetLuckyBtn": "🧧 Lucky Draw"
   },
   "zh-CN": {
     "siteTitle": "Blade War: Three Kingdoms — 礼包码中心",
@@ -210,7 +212,8 @@
     "nyHours": "时",
     "nyMinutes": "分",
     "nySeconds": "秒",
-    "nyArrived": "🎆 2027 新年快乐！祝主公旗开得胜，万事如意！"
+    "nyArrived": "🎆 2027 新年快乐！祝主公旗开得胜，万事如意！",
+    "tetLuckyBtn": "🧧 抽新年签"
   },
   "zh-TW": {
     "siteTitle": "Blade War: Three Kingdoms — 禮包碼中心",
@@ -281,7 +284,8 @@
     "nyHours": "時",
     "nyMinutes": "分",
     "nySeconds": "秒",
-    "nyArrived": "🎆 2027 新年快樂！祝主公旗開得勝，萬事如意！"
+    "nyArrived": "🎆 2027 新年快樂！祝主公旗開得勝，萬事如意！",
+    "tetLuckyBtn": "🧧 抽新年籤"
   },
   "ko": {
     "siteTitle": "Blade War: Three Kingdoms — 기프트 코드",
@@ -352,7 +356,8 @@
     "nyHours": "시간",
     "nyMinutes": "분",
     "nySeconds": "초",
-    "nyArrived": "🎆 2027 새해 복 많이 받으세요! 주군의 승리를 기원합니다!"
+    "nyArrived": "🎆 2027 새해 복 많이 받으세요! 주군의 승리를 기원합니다!",
+    "tetLuckyBtn": "🧧 새해 복주머니"
   },
   "ja": {
     "siteTitle": "Blade War: Three Kingdoms — ギフトコード",
@@ -423,6 +428,7 @@
     "nyHours": "時間",
     "nyMinutes": "分",
     "nySeconds": "秒",
-    "nyArrived": "🎆 2027年 明けましておめでとうございます！主君に勝利あれ！"
+    "nyArrived": "🎆 2027年 明けましておめでとうございます！主君に勝利あれ！",
+    "tetLuckyBtn": "🧧 新春おみくじ"
   }
 }

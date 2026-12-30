@@ -1055,6 +1055,66 @@
         if (!tick()) clearInterval(timer);
       }, 1000);
     }
+
+    const TET_BLESSINGS = {
+      vi: [
+        "🧧 Lộc đầu xuân: Quay tướng ra toàn SSR, mở rương toàn mảnh đỏ!",
+        "🏮 Xuân 2027 đại cát: Công thành thắng lợi, chiến lực tăng vùn vụt!",
+        "🌸 Chúc Chúa Công năm mới vạn sự như ý, kho quà luôn đầy ắp!",
+        "🎆 Phát tài phát lộc: Nhận hết giftcode, dẫn đầu bảng xếp hạng!",
+      ],
+      en: [
+        "🧧 New Year Blessing: May your pulls shine with SSR heroes!",
+        "🏮 Spring 2027 Fortune: Endless victories and overflowing rewards!",
+        "🌸 Happy New Year! Wishing your legion unstoppable power!",
+        "🎆 Prosperity Ahead: Claim every code and rule the battlefield!",
+      ],
+      "zh-CN": [
+        "🧧 新春大吉：十连必出神将，宝箱开出满满红装！",
+        "🏮 2027 鸿运当头：攻城拔寨无往不利，战力节节高升！",
+      ],
+      "zh-TW": [
+        "🧧 新春大吉：十連必出神將，寶箱開出滿滿紅裝！",
+        "🏮 2027 鴻運當頭：攻城拔寨無往不利，戰力節節高升！",
+      ],
+      ko: [
+        "🧧 새해 대박: 뽑기마다 SSR 장수 대풍년 기원!",
+        "🏮 2027년 만사형통: 공성전 연승과 풍성한 보상!",
+      ],
+      ja: [
+        "🧧 新春大吉：ガチャで神将がザクザク出ますように！",
+        "🏮 2027年 運気上昇：連戦連勝、報酬も山盛り！",
+      ],
+    };
+
+    const spawnTetBurst = (x, y) => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const icons = ["🌸", "✨", "🧧", "🎆", "🪙"];
+      for (let i = 0; i < 12; i++) {
+        const spark = document.createElement("span");
+        spark.className = "tet-spark";
+        spark.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.35;
+        const dist = 45 + Math.random() * 65;
+        spark.style.left = `${x}px`;
+        spark.style.top = `${y}px`;
+        spark.style.setProperty("--tx", `${Math.round(Math.cos(angle) * dist)}px`);
+        spark.style.setProperty("--ty", `${Math.round(Math.sin(angle) * dist - 20)}px`);
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 920);
+      }
+    };
+
+    const luckyBtn = document.getElementById("tetLuckyBtn");
+    if (luckyBtn) {
+      luckyBtn.addEventListener("click", (e) => {
+        const rect = luckyBtn.getBoundingClientRect();
+        spawnTetBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        const list = TET_BLESSINGS[state.lang] || TET_BLESSINGS.en;
+        const msg = list[Math.floor(Math.random() * list.length)];
+        showToastMessage(msg);
+      });
+    }
   }
 
   initNewYearCountdown();
