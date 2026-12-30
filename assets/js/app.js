@@ -142,7 +142,20 @@
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
-      el.textContent = t(key);
+      const val = t(key);
+      if (el.classList.contains("legal-lines")) {
+        el.innerHTML = "";
+        val.split("\n").forEach((line) => {
+          const trimmed = line.trim();
+          if (!trimmed) return;
+          const p = document.createElement("p");
+          p.className = "legal-line";
+          p.textContent = trimmed;
+          el.appendChild(p);
+        });
+      } else {
+        el.textContent = val;
+      }
     });
 
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
