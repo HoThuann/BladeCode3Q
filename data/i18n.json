@@ -49,7 +49,14 @@
     "autoRedeemNetErr": "Lỗi kết nối",
     "autoRedeemDone": "Hoàn tất! Thành công: {ok} • Đã dùng: {used} • Thất bại: {fail}",
     "autoRedeemBackupText": "Nếu link GitHub bị lỗi, dùng bản dự phòng:",
-    "autoRedeemBackupBtn": "Mở bản Vercel ↗"
+    "autoRedeemBackupBtn": "Mở bản Vercel ↗",
+    "copyAllBtn": "Copy tất cả còn hạn",
+    "copyAllSuccess": "Đã chép {n} code!",
+    "copyAllEmpty": "Không còn code nào chưa nhập.",
+    "markAllUsedBtn": "Đánh dấu tất cả",
+    "resetUsedBtn": "Bỏ đánh dấu hết",
+    "redeemedProgress": "Đã nhập {done}/{total} code còn hạn",
+    "backToTop": "Lên đầu trang"
   },
   "en": {
     "siteTitle": "Blade War: Three Kingdoms — Gift Code Vault",
@@ -101,7 +108,14 @@
     "autoRedeemNetErr": "Network error",
     "autoRedeemDone": "Done! Success: {ok} • Used: {used} • Failed: {fail}",
     "autoRedeemBackupText": "If GitHub link fails, use backup:",
-    "autoRedeemBackupBtn": "Open Vercel ↗"
+    "autoRedeemBackupBtn": "Open Vercel ↗",
+    "copyAllBtn": "Copy all active",
+    "copyAllSuccess": "Copied {n} codes!",
+    "copyAllEmpty": "No unredeemed active codes.",
+    "markAllUsedBtn": "Mark all used",
+    "resetUsedBtn": "Reset used",
+    "redeemedProgress": "Redeemed {done}/{total} active codes",
+    "backToTop": "Back to top"
   },
   "zh-CN": {
     "siteTitle": "Blade War: Three Kingdoms — 礼包码中心",
@@ -153,7 +167,14 @@
     "autoRedeemNetErr": "网络错误",
     "autoRedeemDone": "完成！成功: {ok} • 已用: {used} • 失败: {fail}",
     "autoRedeemBackupText": "如果 GitHub 链接出错，请使用备用站：",
-    "autoRedeemBackupBtn": "打开 Vercel 版 ↗"
+    "autoRedeemBackupBtn": "打开 Vercel 版 ↗",
+    "copyAllBtn": "复制全部有效码",
+    "copyAllSuccess": "已复制 {n} 个礼包码！",
+    "copyAllEmpty": "暂无未兑换的有效码。",
+    "markAllUsedBtn": "全部标记已兑换",
+    "resetUsedBtn": "重置已兑换",
+    "redeemedProgress": "已兑换 {done}/{total} 个有效码",
+    "backToTop": "返回顶部"
   },
   "zh-TW": {
     "siteTitle": "Blade War: Three Kingdoms — 禮包碼中心",
@@ -205,7 +226,14 @@
     "autoRedeemNetErr": "網路錯誤",
     "autoRedeemDone": "完成！成功: {ok} • 已用: {used} • 失敗: {fail}",
     "autoRedeemBackupText": "如果 GitHub 連結出錯，請使用備用站：",
-    "autoRedeemBackupBtn": "開啟 Vercel 版 ↗"
+    "autoRedeemBackupBtn": "開啟 Vercel 版 ↗",
+    "copyAllBtn": "複製全部有效碼",
+    "copyAllSuccess": "已複製 {n} 個禮包碼！",
+    "copyAllEmpty": "目前沒有未兌換的有效碼。",
+    "markAllUsedBtn": "全部標記已兌換",
+    "resetUsedBtn": "重置已兌換",
+    "redeemedProgress": "已兌換 {done}/{total} 個有效碼",
+    "backToTop": "返回頂部"
   },
   "ko": {
     "siteTitle": "Blade War: Three Kingdoms — 기프트 코드",
@@ -257,7 +285,14 @@
     "autoRedeemNetErr": "네트워크 오류",
     "autoRedeemDone": "완료! 성공: {ok} • 사용됨: {used} • 실패: {fail}",
     "autoRedeemBackupText": "GitHub 링크 오류 시 백업 사이트 이용:",
-    "autoRedeemBackupBtn": "Vercel 열기 ↗"
+    "autoRedeemBackupBtn": "Vercel 열기 ↗",
+    "copyAllBtn": "활성 코드 전체 복사",
+    "copyAllSuccess": "{n}개 코드 복사됨!",
+    "copyAllEmpty": "미사용 활성 코드가 없습니다.",
+    "markAllUsedBtn": "모두 사용 표시",
+    "resetUsedBtn": "표시 초기화",
+    "redeemedProgress": "활성 코드 {done}/{total}개 사용 완료",
+    "backToTop": "맨 위로"
   },
   "ja": {
     "siteTitle": "Blade War: Three Kingdoms — ギフトコード",
@@ -309,6 +344,13 @@
     "autoRedeemNetErr": "通信エラー",
     "autoRedeemDone": "完了！成功: {ok} • 使用済み: {used} • 失敗: {fail}",
     "autoRedeemBackupText": "GitHub版でエラーが出る場合はこちら:",
-    "autoRedeemBackupBtn": "Vercel版を開く ↗"
+    "autoRedeemBackupBtn": "Vercel版を開く ↗",
+    "copyAllBtn": "有効コードを全コピー",
+    "copyAllSuccess": "{n}件コピーしました！",
+    "copyAllEmpty": "未使用の有効コードはありません。",
+    "markAllUsedBtn": "すべて使用済みに",
+    "resetUsedBtn": "使用済みをリセット",
+    "redeemedProgress": "有効コード {done}/{total} 件使用済み",
+    "backToTop": "トップへ戻る"
   }
 }

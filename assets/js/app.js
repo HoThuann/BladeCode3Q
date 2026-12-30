@@ -50,6 +50,11 @@
     statActive: document.getElementById("statActive"),
     copyToast: document.getElementById("copyToast"),
     copyToastText: document.getElementById("copyToastText"),
+    copyAllBtn: document.getElementById("copyAllBtn"),
+    toggleAllUsedBtn: document.getElementById("toggleAllUsedBtn"),
+    redeemedProgressText: document.getElementById("redeemedProgressText"),
+    redeemedProgressFill: document.getElementById("redeemedProgressFill"),
+    backToTopBtn: document.getElementById("backToTopBtn"),
   };
 
   let toastTimer = null;
@@ -64,10 +69,9 @@
     }
   }
 
-  function showCopyToast(code) {
+  function showToastMessage(message) {
     if (!els.copyToast || !els.copyToastText) return;
-    const template = t("copySuccessToast") || "Copied {code}!";
-    els.copyToastText.textContent = template.replace("{code}", code);
+    els.copyToastText.textContent = message;
     els.copyToast.classList.add("show");
     els.copyToast.setAttribute("aria-hidden", "false");
     if (toastTimer) clearTimeout(toastTimer);
@@ -75,6 +79,11 @@
       els.copyToast.classList.remove("show");
       els.copyToast.setAttribute("aria-hidden", "true");
     }, 2200);
+  }
+
+  function showCopyToast(code) {
+    const template = t("copySuccessToast") || "Copied {code}!";
+    showToastMessage(template.replace("{code}", code));
   }
 
   function resolveInitialLang() {
@@ -187,7 +196,27 @@
     return diffMs > 0 && diffMs <= 48 * 3600000;
   }
 
+  function updateProgressUI() {
+    const activeCodes = state.codes.filter((c) => getEffectiveStatus(c) === "active");
+    const totalActive = activeCodes.length;
+    const doneCount = activeCodes.filter((c) => state.usedCodes.has(c.code.toUpperCase())).length;
+    if (els.redeemedProgressText) {
+      els.redeemedProgressText.textContent = t("redeemedProgress")
+        .replace("{done}", String(doneCount))
+        .replace("{total}", String(totalActive));
+    }
+    if (els.redeemedProgressFill) {
+      const pct = totalActive > 0 ? Math.round((doneCount / totalActive) * 100) : 0;
+      els.redeemedProgressFill.style.width = `${pct}%`;
+    }
+    if (els.toggleAllUsedBtn) {
+      const allMarked = totalActive > 0 && doneCount === totalActive;
+      els.toggleAllUsedBtn.textContent = allMarked ? t("resetUsedBtn") : t("markAllUsedBtn");
+    }
+  }
+
   function renderCodes() {
+    updateProgressUI();
     const query = state.search.trim().toLowerCase();
     const filtered = state.codes.filter((item) => {
       const effectiveStatus = getEffectiveStatus(item);
@@ -377,6 +406,76 @@
         state.filter = btn.getAttribute("data-filter") || "all";
         renderCodes();
       });
+    });
+
+    if (els.copyAllBtn) {
+      els.copyAllBtn.addEventListener("click", async () => {
+        const activeCodes = state.codes
+          .filter((c) => getEffectiveStatus(c) === "active" && !state.usedCodes.has(c.code.toUpperCase()))
+          .map((c) => c.code);
+        if (activeCodes.length === 0) {
+          showToastMessage(t("copyAllEmpty"));
+          return;
+        }
+        const text = activeCodes.join("\n");
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textarea);
+        }
+        showToastMessage(t("copyAllSuccess").replace("{n}", String(activeCodes.length)));
+        trackEvent("/event/copy-all", `Copy All (${activeCodes.length})`);
+      });
+    }
+
+    if (els.toggleAllUsedBtn) {
+      els.toggleAllUsedBtn.addEventListener("click", () => {
+        const activeCodes = state.codes.filter((c) => getEffectiveStatus(c) === "active");
+        const allMarked =
+          activeCodes.length > 0 &&
+          activeCodes.every((c) => state.usedCodes.has(c.code.toUpperCase()));
+        if (allMarked) {
+          activeCodes.forEach((c) => state.usedCodes.delete(c.code.toUpperCase()));
+        } else {
+          activeCodes.forEach((c) => state.usedCodes.add(c.code.toUpperCase()));
+        }
+        saveUsedCodes(state.usedCodes);
+        renderCodes();
+      });
+    }
+
+    if (els.backToTopBtn) {
+      window.addEventListener(
+        "scroll",
+        () => {
+          els.backToTopBtn.classList.toggle("show", window.scrollY > 350);
+        },
+        { passive: true }
+      );
+      els.backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      const isTyping = tag === "INPUT" || tag === "TEXTAREA";
+      if (e.key === "/" && !isTyping && els.searchInput) {
+        e.preventDefault();
+        els.searchInput.focus();
+      } else if (e.key === "Escape" && document.activeElement === els.searchInput) {
+        els.searchInput.value = "";
+        state.search = "";
+        els.searchInput.blur();
+        renderCodes();
+      }
     });
   }
 
