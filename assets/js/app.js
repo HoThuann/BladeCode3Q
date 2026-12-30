@@ -1175,6 +1175,33 @@
     });
   }
 
+  function initLegalModal() {
+    const openBtn = document.getElementById("openLegalBtn");
+    const modal = document.getElementById("legalModal");
+    const backdrop = document.getElementById("legalModalBackdrop");
+    const closeBtn = document.getElementById("legalModalClose");
+    const confirmBtn = document.getElementById("legalModalConfirm");
+    if (!openBtn || !modal) return;
+
+    const setModalOpen = (open) => {
+      modal.classList.toggle("hidden", !open);
+      modal.setAttribute("aria-hidden", open ? "false" : "true");
+      document.body.style.overflow = open ? "hidden" : "";
+    };
+
+    openBtn.addEventListener("click", () => setModalOpen(true));
+    if (backdrop) backdrop.addEventListener("click", () => setModalOpen(false));
+    if (closeBtn) closeBtn.addEventListener("click", () => setModalOpen(false));
+    if (confirmBtn) confirmBtn.addEventListener("click", () => setModalOpen(false));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+        setModalOpen(false);
+      }
+    });
+  }
+
+  initLegalModal();
   initInstallPrompt();
   initNewYearCountdown();
   initAutoRedeem();

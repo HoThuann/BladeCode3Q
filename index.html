@@ -380,11 +380,13 @@
               </div>
             </div>
             <p class="footer-note" data-i18n="footerNote">Community Gift Code Tracker for Blade War: Three Kingdoms.</p>
+            <span class="footer-community-badge" data-i18n="footerCommunityBadge">100% Free • Non-Profit • Community Project</span>
           </div>
 
           <nav class="footer-links" aria-label="Footer">
             <a href="#vault" class="footer-pill" data-i18n="filterAll">All</a>
             <a href="#redeem-guide" class="footer-pill" data-i18n="howToRedeemTitle">How to Redeem Gift Codes</a>
+            <button type="button" id="openLegalBtn" class="footer-pill" data-i18n="legalOpenBtn">Terms &amp; Policies</button>
             <a href="mailto:goldenbiuz6@gmail.com" class="footer-pill"
               aria-label="Contact via email goldenbiuz6@gmail.com">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -403,7 +405,10 @@
         </div>
 
         <div class="footer-bottom">
-          <span class="footer-meta">Blade War: Three Kingdoms • Community Vault</span>
+          <div class="footer-legal-summary">
+            <span class="footer-meta">Blade War: Three Kingdoms • Community Vault</span>
+            <p class="footer-disclaimer-short" data-i18n="footerDisclaimerShort">A 100% free, non-profit community project. Not affiliated with the official publisher; all trademarks belong to their respective owners.</p>
+          </div>
           <p class="author-signature">Crafted with ⚔ by <strong>1017 - M Thuận</strong></p>
         </div>
       </div>
@@ -437,6 +442,43 @@
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </button>
+
+  <div id="legalModal" class="legal-modal hidden" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle"
+    aria-hidden="true">
+    <div class="legal-modal-backdrop" id="legalModalBackdrop"></div>
+    <div class="legal-modal-dialog">
+      <div class="legal-modal-head">
+        <h2 id="legalModalTitle" class="legal-modal-title" data-i18n="legalModalTitle">Terms, Privacy &amp; Disclaimer</h2>
+        <button type="button" id="legalModalClose" class="legal-modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="legal-modal-body">
+        <section class="legal-section">
+          <h3 data-i18n="legalCommunityTitle">1. Free &amp; Non-Profit Community Purpose</h3>
+          <p data-i18n="legalCommunityBody"></p>
+        </section>
+        <section class="legal-section">
+          <h3 data-i18n="legalDisclaimerTitle">2. Disclaimer &amp; Intellectual Property</h3>
+          <p data-i18n="legalDisclaimerBody"></p>
+        </section>
+        <section class="legal-section">
+          <h3 data-i18n="legalAccuracyTitle">3. Limitation of Liability &amp; Auto-Redeem</h3>
+          <p data-i18n="legalAccuracyBody"></p>
+        </section>
+        <section class="legal-section">
+          <h3 data-i18n="legalPrivacyTitle">4. Privacy &amp; Local Storage</h3>
+          <p data-i18n="legalPrivacyBody"></p>
+        </section>
+        <section class="legal-section">
+          <h3 data-i18n="legalTermsTitle">5. Terms of Use</h3>
+          <p data-i18n="legalTermsBody"></p>
+        </section>
+      </div>
+      <div class="legal-modal-foot">
+        <span class="legal-modal-author">1017 - M Thuận • goldenbiuz6@gmail.com</span>
+        <button type="button" id="legalModalConfirm" class="legal-modal-btn" data-i18n="legalCloseBtn">Got it</button>
+      </div>
+    </div>
+  </div>
 
   <script src="./assets/js/app.js?v=20261213" defer></script>
   <script data-goatcounter="https://goldenbiu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
