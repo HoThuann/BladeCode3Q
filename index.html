@@ -13,6 +13,7 @@
   <title data-i18n="siteTitle">Blade War: Three Kingdoms - Gift Code Vault</title>
   <link rel="icon" type="image/webp" href="./img/logo.webp" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="alternate" type="application/rss+xml" title="BladeCode3Q Gift Codes" href="./feed.xml" />
   <meta name="theme-color" content="#0b0d14" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -113,6 +114,7 @@
               Redeem All
             </button>
           </div>
+          <div id="accountChips" class="account-chips hidden" aria-label="Saved Character IDs"></div>
           <div id="autoRedeemStatus" class="auto-redeem-status hidden" aria-live="polite"></div>
           <ul id="autoRedeemLog" class="auto-redeem-log hidden"></ul>
           <div class="auto-redeem-backup">
@@ -180,6 +182,8 @@
         <div class="filter-group" role="group" aria-label="Status filter">
           <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">All</button>
           <button type="button" class="filter-btn" data-filter="active" data-i18n="filterActive">Active</button>
+          <button type="button" class="filter-btn" data-filter="unredeemed" data-i18n="filterUnredeemed">Unredeemed</button>
+          <button type="button" class="filter-btn" data-filter="soon" data-i18n="filterSoon">Expiring soon</button>
           <button type="button" class="filter-btn" data-filter="expired" data-i18n="filterExpired">Expired</button>
         </div>
 
@@ -205,6 +209,12 @@
         <button type="button" id="toggleAllUsedBtn" class="vault-action-btn" data-i18n="markAllUsedBtn">
           Mark all used
         </button>
+        <button type="button" id="shareCodesBtn" class="vault-action-btn" data-i18n="shareCodesBtn">
+          Share codes
+        </button>
+        <a href="./feed.xml" target="_blank" rel="noopener noreferrer" class="vault-action-btn" title="RSS Feed">
+          RSS
+        </a>
       </div>
     </div>
 

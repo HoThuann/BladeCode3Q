@@ -10,6 +10,8 @@
     "filterAll": "Tất cả",
     "filterActive": "Còn hạn",
     "filterExpired": "Hết hạn",
+    "filterUnredeemed": "Chưa nhập",
+    "filterSoon": "Sắp hết hạn",
     "statusActive": "Còn hạn",
     "statusExpired": "Hết hạn",
     "copyBtn": "Sao chép",
@@ -56,7 +58,10 @@
     "markAllUsedBtn": "Đánh dấu tất cả",
     "resetUsedBtn": "Bỏ đánh dấu hết",
     "redeemedProgress": "Đã nhập {done}/{total} code còn hạn",
-    "backToTop": "Lên đầu trang"
+    "backToTop": "Lên đầu trang",
+    "shareCodesBtn": "Chia sẻ code",
+    "shareCodesSuccess": "Đã chép danh sách chia sẻ ({n} code)!",
+    "shareCodesHeader": "🎁 Code Blade War: Three Kingdoms mới nhất:"
   },
   "en": {
     "siteTitle": "Blade War: Three Kingdoms — Gift Code Vault",
@@ -69,6 +74,8 @@
     "filterAll": "All",
     "filterActive": "Active",
     "filterExpired": "Expired",
+    "filterUnredeemed": "Unredeemed",
+    "filterSoon": "Expiring soon",
     "statusActive": "Active",
     "statusExpired": "Expired",
     "copyBtn": "Copy",
@@ -115,7 +122,10 @@
     "markAllUsedBtn": "Mark all used",
     "resetUsedBtn": "Reset used",
     "redeemedProgress": "Redeemed {done}/{total} active codes",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "shareCodesBtn": "Share codes",
+    "shareCodesSuccess": "Copied share list ({n} codes)!",
+    "shareCodesHeader": "🎁 Latest Blade War: Three Kingdoms Gift Codes:"
   },
   "zh-CN": {
     "siteTitle": "Blade War: Three Kingdoms — 礼包码中心",
@@ -128,6 +138,8 @@
     "filterAll": "全部",
     "filterActive": "有效",
     "filterExpired": "已过期",
+    "filterUnredeemed": "未兑换",
+    "filterSoon": "即将过期",
     "statusActive": "有效",
     "statusExpired": "已过期",
     "copyBtn": "复制",
@@ -174,7 +186,10 @@
     "markAllUsedBtn": "全部标记已兑换",
     "resetUsedBtn": "重置已兑换",
     "redeemedProgress": "已兑换 {done}/{total} 个有效码",
-    "backToTop": "返回顶部"
+    "backToTop": "返回顶部",
+    "shareCodesBtn": "分享礼包码",
+    "shareCodesSuccess": "已复制分享文本（{n} 个礼包码）！",
+    "shareCodesHeader": "🎁 Blade War: Three Kingdoms 最新礼包码："
   },
   "zh-TW": {
     "siteTitle": "Blade War: Three Kingdoms — 禮包碼中心",
@@ -187,6 +202,8 @@
     "filterAll": "全部",
     "filterActive": "有效",
     "filterExpired": "已過期",
+    "filterUnredeemed": "未兌換",
+    "filterSoon": "即將過期",
     "statusActive": "有效",
     "statusExpired": "已過期",
     "copyBtn": "複製",
@@ -233,7 +250,10 @@
     "markAllUsedBtn": "全部標記已兌換",
     "resetUsedBtn": "重置已兌換",
     "redeemedProgress": "已兌換 {done}/{total} 個有效碼",
-    "backToTop": "返回頂部"
+    "backToTop": "返回頂部",
+    "shareCodesBtn": "分享禮包碼",
+    "shareCodesSuccess": "已複製分享文字（{n} 個禮包碼）！",
+    "shareCodesHeader": "🎁 Blade War: Three Kingdoms 最新禮包碼："
   },
   "ko": {
     "siteTitle": "Blade War: Three Kingdoms — 기프트 코드",
@@ -246,6 +266,8 @@
     "filterAll": "전체",
     "filterActive": "사용 가능",
     "filterExpired": "만료됨",
+    "filterUnredeemed": "미사용",
+    "filterSoon": "곧 만료",
     "statusActive": "사용 가능",
     "statusExpired": "만료됨",
     "copyBtn": "복사",
@@ -292,7 +314,10 @@
     "markAllUsedBtn": "모두 사용 표시",
     "resetUsedBtn": "표시 초기화",
     "redeemedProgress": "활성 코드 {done}/{total}개 사용 완료",
-    "backToTop": "맨 위로"
+    "backToTop": "맨 위로",
+    "shareCodesBtn": "코드 공유",
+    "shareCodesSuccess": "공유 목록 복사됨 ({n}개 코드)!",
+    "shareCodesHeader": "🎁 Blade War: Three Kingdoms 최신 기프트 코드:"
   },
   "ja": {
     "siteTitle": "Blade War: Three Kingdoms — ギフトコード",
@@ -305,6 +330,8 @@
     "filterAll": "すべて",
     "filterActive": "有効",
     "filterExpired": "期限切れ",
+    "filterUnredeemed": "未使用",
+    "filterSoon": "まもなく終了",
     "statusActive": "有効",
     "statusExpired": "期限切れ",
     "copyBtn": "コピー",
@@ -351,6 +378,9 @@
     "markAllUsedBtn": "すべて使用済みに",
     "resetUsedBtn": "使用済みをリセット",
     "redeemedProgress": "有効コード {done}/{total} 件使用済み",
-    "backToTop": "トップへ戻る"
+    "backToTop": "トップへ戻る",
+    "shareCodesBtn": "コードを共有",
+    "shareCodesSuccess": "共有リストをコピーしました（{n}件）！",
+    "shareCodesHeader": "🎁 Blade War: Three Kingdoms 最新ギフトコード："
   }
 }

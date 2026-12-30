@@ -66,6 +66,9 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Generate RSS feed
+        run: node scripts/generate-feed.mjs
+
       - name: Prepare clean site folder
         run: |
           mkdir -p _site

@@ -2,10 +2,24 @@
   const SUPPORTED_LANGS = ["vi", "en", "zh-CN", "zh-TW", "ko", "ja"];
   const STORAGE_KEY = "bw_giftcode_lang";
   const USED_CODES_KEY = "bw_used_codes";
+  const USER_ID_STORAGE_KEY = "bw_redeem_user_id";
+  const ACCOUNTS_STORAGE_KEY = "bw_saved_accounts";
 
-  function loadUsedCodes() {
+  function getActiveAccountId() {
     try {
-      const raw = localStorage.getItem(USED_CODES_KEY);
+      return (localStorage.getItem(USER_ID_STORAGE_KEY) || "").trim();
+    } catch {
+      return "";
+    }
+  }
+
+  function getUsedStorageKey(accountId) {
+    return accountId ? `bw_redeemed_${accountId}` : USED_CODES_KEY;
+  }
+
+  function loadUsedCodes(accountId = getActiveAccountId()) {
+    try {
+      const raw = localStorage.getItem(getUsedStorageKey(accountId));
       const arr = raw ? JSON.parse(raw) : [];
       return new Set(Array.isArray(arr) ? arr.map((c) => String(c).toUpperCase()) : []);
     } catch {
@@ -13,8 +27,22 @@
     }
   }
 
-  function saveUsedCodes(set) {
-    localStorage.setItem(USED_CODES_KEY, JSON.stringify(Array.from(set)));
+  function saveUsedCodes(set, accountId = getActiveAccountId()) {
+    localStorage.setItem(getUsedStorageKey(accountId), JSON.stringify(Array.from(set)));
+  }
+
+  function loadSavedAccounts() {
+    try {
+      const raw = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(Boolean).map((id) => String(id).trim()) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveAccounts(list) {
+    localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(list));
   }
 
   const state = {
@@ -52,6 +80,7 @@
     copyToastText: document.getElementById("copyToastText"),
     copyAllBtn: document.getElementById("copyAllBtn"),
     toggleAllUsedBtn: document.getElementById("toggleAllUsedBtn"),
+    shareCodesBtn: document.getElementById("shareCodesBtn"),
     redeemedProgressText: document.getElementById("redeemedProgressText"),
     redeemedProgressFill: document.getElementById("redeemedProgressFill"),
     backToTopBtn: document.getElementById("backToTopBtn"),
@@ -220,8 +249,12 @@
     const query = state.search.trim().toLowerCase();
     const filtered = state.codes.filter((item) => {
       const effectiveStatus = getEffectiveStatus(item);
-      if (state.filter !== "all" && effectiveStatus !== state.filter) return false;
-      if (state.hideUsed && state.usedCodes.has(item.code.toUpperCase())) return false;
+      const isUsed = state.usedCodes.has(item.code.toUpperCase());
+      if (state.filter === "active" && effectiveStatus !== "active") return false;
+      if (state.filter === "expired" && effectiveStatus !== "expired") return false;
+      if (state.filter === "unredeemed" && (effectiveStatus !== "active" || isUsed)) return false;
+      if (state.filter === "soon" && (effectiveStatus !== "active" || !isExpiringSoon(item))) return false;
+      if (state.hideUsed && isUsed) return false;
       if (!query) return true;
 
       const reward = (item.rewards?.[state.lang] || item.rewards?.en || "").toLowerCase();
@@ -448,6 +481,41 @@
         }
         saveUsedCodes(state.usedCodes);
         renderCodes();
+      });
+    }
+
+    if (els.shareCodesBtn) {
+      els.shareCodesBtn.addEventListener("click", async () => {
+        const activeCodes = state.codes
+          .filter((c) => getEffectiveStatus(c) === "active")
+          .map((c) => `• ${c.code}`);
+        if (activeCodes.length === 0) {
+          showToastMessage(t("copyAllEmpty"));
+          return;
+        }
+        const shareUrl = `${window.location.origin}${window.location.pathname}`;
+        const shareText = `${t("shareCodesHeader")}\n${activeCodes.join("\n")}\n\n🔗 ${shareUrl}`;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: t("siteTitle"), text: shareText });
+            trackEvent("/event/share-codes", `Share Codes (${activeCodes.length})`);
+            return;
+          } catch { }
+        }
+        try {
+          await navigator.clipboard.writeText(shareText);
+        } catch {
+          const textarea = document.createElement("textarea");
+          textarea.value = shareText;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textarea);
+        }
+        showToastMessage(t("shareCodesSuccess").replace("{n}", String(activeCodes.length)));
+        trackEvent("/event/share-codes", `Share Codes (${activeCodes.length})`);
       });
     }
 
@@ -734,7 +802,6 @@
   const REDEEM_API_BASE = window.location.hostname.endsWith(".vercel.app")
     ? "/api/redeem"
     : "https://bladecode3q.vercel.app/api/redeem";
-  const USER_ID_STORAGE_KEY = "bw_redeem_user_id";
 
   function initAutoRedeem() {
     const userIdInput = document.getElementById("autoRedeemUserId");
@@ -742,11 +809,72 @@
     const progressEl = document.getElementById("autoRedeemProgress");
     const statusEl = document.getElementById("autoRedeemStatus");
     const logEl = document.getElementById("autoRedeemLog");
+    const chipsEl = document.getElementById("accountChips");
 
     if (!userIdInput || !redeemBtn || !statusEl || !logEl) return;
 
-    const savedId = localStorage.getItem(USER_ID_STORAGE_KEY);
-    if (savedId) userIdInput.value = savedId;
+    const savedId = getActiveAccountId();
+    if (savedId) {
+      userIdInput.value = savedId;
+      const accounts = loadSavedAccounts();
+      if (!accounts.includes(savedId)) {
+        accounts.unshift(savedId);
+        saveAccounts(accounts.slice(0, 8));
+      }
+    }
+
+    function renderAccountChips() {
+      if (!chipsEl) return;
+      const accounts = loadSavedAccounts();
+      const activeId = getActiveAccountId();
+      chipsEl.innerHTML = "";
+      if (accounts.length === 0) {
+        chipsEl.classList.add("hidden");
+        return;
+      }
+      chipsEl.classList.remove("hidden");
+      accounts.forEach((id) => {
+        const chip = document.createElement("span");
+        chip.className = `account-chip${id === activeId ? " active" : ""}`;
+        chip.textContent = id;
+        chip.addEventListener("click", () => {
+          userIdInput.value = id;
+          localStorage.setItem(USER_ID_STORAGE_KEY, id);
+          state.usedCodes = loadUsedCodes(id);
+          renderAccountChips();
+          renderCodes();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "account-chip-del";
+        delBtn.textContent = "×";
+        delBtn.setAttribute("aria-label", `Remove ${id}`);
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const next = loadSavedAccounts().filter((a) => a !== id);
+          saveAccounts(next);
+          if (getActiveAccountId() === id) {
+            const fallback = next[0] || "";
+            if (fallback) {
+              localStorage.setItem(USER_ID_STORAGE_KEY, fallback);
+              userIdInput.value = fallback;
+            } else {
+              localStorage.removeItem(USER_ID_STORAGE_KEY);
+              userIdInput.value = "";
+            }
+            state.usedCodes = loadUsedCodes(fallback);
+            renderCodes();
+          }
+          renderAccountChips();
+        });
+
+        chip.appendChild(delBtn);
+        chipsEl.appendChild(chip);
+      });
+    }
+
+    renderAccountChips();
 
     const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -760,6 +888,11 @@
       }
 
       localStorage.setItem(USER_ID_STORAGE_KEY, userId);
+      const accounts = loadSavedAccounts().filter((a) => a !== userId);
+      accounts.unshift(userId);
+      saveAccounts(accounts.slice(0, 8));
+      state.usedCodes = loadUsedCodes(userId);
+      renderAccountChips();
 
       const redeemedKey = `bw_redeemed_${userId}`;
       let redeemedForUser = new Set();
