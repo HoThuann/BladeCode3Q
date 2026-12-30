@@ -36,8 +36,8 @@
    ========================================= */
 body.theme-tet-2027 {
   background-image:
-    radial-gradient(circle at 12% 8%, rgba(220, 38, 38, 0.16), transparent 42%),
-    radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.14), transparent 40%);
+    radial-gradient(circle at 15% 6%, rgba(245, 158, 11, 0.09), transparent 40%),
+    radial-gradient(circle at 85% 10%, rgba(185, 28, 28, 0.06), transparent 38%);
 }
 
 .tet-decor-layer {
@@ -150,32 +150,28 @@ body.theme-tet-2027 {
   .tet-lantern { display: none; }
 }
 
-/* Festive Card & Header Accents */
+/* Festive Header Accent */
 body.theme-tet-2027 .site-header {
   border-bottom-color: rgba(251, 191, 36, 0.22);
-}
-
-body.theme-tet-2027 .code-card:not(.expired) {
-  border-top-color: #ef4444;
-  background: linear-gradient(180deg, rgba(153, 27, 27, 0.08) 0%, var(--bg-panel) 45%);
 }
 
 /* Lucky Draw Button & Particle Burst */
 .ny-lucky-btn {
   padding: 0.32rem 0.78rem;
   border-radius: 999px;
-  border: 1px solid rgba(251, 191, 36, 0.6);
-  background: linear-gradient(135deg, rgba(220, 38, 38, 0.5), rgba(217, 119, 6, 0.42));
-  color: #fef3c7;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
 .ny-lucky-btn:hover {
   transform: translateY(-1px) scale(1.03);
-  box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+  background: rgba(245, 158, 11, 0.26);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.28);
 }
 
 .tet-spark {
@@ -212,9 +208,9 @@ body.theme-tet-2027 .code-card:not(.expired) {
   margin-bottom: 1.25rem;
   padding: 0.95rem 1.25rem;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(251, 191, 36, 0.38);
-  background: linear-gradient(125deg, rgba(153, 27, 27, 0.32) 0%, rgba(17, 18, 24, 0.92) 55%, rgba(217, 119, 6, 0.2) 100%);
-  box-shadow: 0 12px 32px rgba(220, 38, 38, 0.14), inset 0 1px 0 rgba(253, 230, 138, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  background: linear-gradient(125deg, rgba(127, 29, 29, 0.2) 0%, rgba(17, 18, 24, 0.94) 48%, rgba(217, 119, 6, 0.12) 100%);
+  box-shadow: var(--shadow-panel);
 }
 
 .ny-banner-left {
@@ -230,9 +226,9 @@ body.theme-tet-2027 .code-card:not(.expired) {
   gap: 0.35rem;
   padding: 0.28rem 0.7rem;
   border-radius: 999px;
-  background: rgba(220, 38, 38, 0.28);
-  border: 1px solid rgba(251, 191, 36, 0.45);
-  color: var(--amber-gold);
+  background: rgba(185, 28, 28, 0.22);
+  border: 1px solid rgba(248, 113, 113, 0.38);
+  color: #fecaca;
   font-size: 0.76rem;
   font-weight: 700;
 }
@@ -1818,32 +1814,28 @@ body {
   .tet-lantern { display: none; }
 }
 
-/* Festive Card & Header Accents */
+/* Festive Header Accent */
 body.theme-tet-2027 .site-header {
   border-bottom-color: rgba(251, 191, 36, 0.22);
-}
-
-body.theme-tet-2027 .code-card:not(.expired) {
-  border-top-color: #ef4444;
-  background: linear-gradient(180deg, rgba(153, 27, 27, 0.08) 0%, var(--bg-panel) 45%);
 }
 
 /* Lucky Draw Button & Particle Burst */
 .ny-lucky-btn {
   padding: 0.32rem 0.78rem;
   border-radius: 999px;
-  border: 1px solid rgba(251, 191, 36, 0.6);
-  background: linear-gradient(135deg, rgba(220, 38, 38, 0.5), rgba(217, 119, 6, 0.42));
-  color: #fef3c7;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
 .ny-lucky-btn:hover {
   transform: translateY(-1px) scale(1.03);
-  box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+  background: rgba(245, 158, 11, 0.26);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.28);
 }
 
 .tet-spark {
@@ -2142,32 +2134,28 @@ body.theme-tet-2027 .code-card:not(.expired) {
   .tet-lantern { display: none; }
 }
 
-/* Festive Card & Header Accents */
+/* Festive Header Accent */
 body.theme-tet-2027 .site-header {
   border-bottom-color: rgba(251, 191, 36, 0.22);
-}
-
-body.theme-tet-2027 .code-card:not(.expired) {
-  border-top-color: #ef4444;
-  background: linear-gradient(180deg, rgba(153, 27, 27, 0.08) 0%, var(--bg-panel) 45%);
 }
 
 /* Lucky Draw Button & Particle Burst */
 .ny-lucky-btn {
   padding: 0.32rem 0.78rem;
   border-radius: 999px;
-  border: 1px solid rgba(251, 191, 36, 0.6);
-  background: linear-gradient(135deg, rgba(220, 38, 38, 0.5), rgba(217, 119, 6, 0.42));
-  color: #fef3c7;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
 .ny-lucky-btn:hover {
   transform: translateY(-1px) scale(1.03);
-  box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+  background: rgba(245, 158, 11, 0.26);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.28);
 }
 
 .tet-spark {
