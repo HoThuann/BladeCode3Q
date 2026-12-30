@@ -70,7 +70,8 @@
     "nySeconds": "Giây",
     "nyArrived": "🎆 Chúc Mừng Năm Mới 2027! Chúc Chúa Công Bách Chiến Bách Thắng!",
     "tetLuckyBtn": "🧧 Hái Lộc Xuân",
-    "installAppBtn": "📲 Ghim ra màn hình",
+    "installAppBtn": "Ghim ra màn hình",
+    "installAppSub": "Mở nhanh như App • PWA",
     "installIosHint": "Trên iPhone/iPad: bấm nút Chia sẻ (⎙) → Thêm vào MH chính.",
     "installManualHint": "Mở menu trình duyệt (⋮) → Thêm vào màn hình chính."
   },
@@ -145,7 +146,8 @@
     "nySeconds": "Secs",
     "nyArrived": "🎆 Happy New Year 2027! May Victory Be Yours, My Lord!",
     "tetLuckyBtn": "🧧 Lucky Draw",
-    "installAppBtn": "📲 Pin to Home",
+    "installAppBtn": "Pin to Home",
+    "installAppSub": "Fast App Shortcut • PWA",
     "installIosHint": "On iPhone/iPad: tap Share (⎙) → Add to Home Screen.",
     "installManualHint": "Open browser menu (⋮) → Add to Home screen."
   },
@@ -220,7 +222,8 @@
     "nySeconds": "秒",
     "nyArrived": "🎆 2027 新年快乐！祝主公旗开得胜，万事如意！",
     "tetLuckyBtn": "🧧 抽新年签",
-    "installAppBtn": "📲 添加到桌面",
+    "installAppBtn": "添加到桌面",
+    "installAppSub": "像应用一样秒开 • PWA",
     "installIosHint": "在 iPhone/iPad 上：点击分享按钮 (⎙) → 添加到主屏幕。",
     "installManualHint": "打开浏览器菜单 (⋮) → 添加到主屏幕。"
   },
@@ -295,7 +298,8 @@
     "nySeconds": "秒",
     "nyArrived": "🎆 2027 新年快樂！祝主公旗開得勝，萬事如意！",
     "tetLuckyBtn": "🧧 抽新年籤",
-    "installAppBtn": "📲 加到主畫面",
+    "installAppBtn": "加到主畫面",
+    "installAppSub": "像 App 一樣秒開 • PWA",
     "installIosHint": "在 iPhone/iPad 上：點擊分享按鈕 (⎙) → 加入主畫面。",
     "installManualHint": "開啟瀏覽器選單 (⋮) → 加到主畫面。"
   },
@@ -370,7 +374,8 @@
     "nySeconds": "초",
     "nyArrived": "🎆 2027 새해 복 많이 받으세요! 주군의 승리를 기원합니다!",
     "tetLuckyBtn": "🧧 새해 복주머니",
-    "installAppBtn": "📲 홈 화면에 추가",
+    "installAppBtn": "홈 화면에 추가",
+    "installAppSub": "앱처럼 빠른 실행 • PWA",
     "installIosHint": "iPhone/iPad에서는 공유(⎙) → 홈 화면에 추가를 누르세요.",
     "installManualHint": "브라우저 메뉴(⋮) → 홈 화면에 추가를 선택하세요."
   },
@@ -445,7 +450,8 @@
     "nySeconds": "秒",
     "nyArrived": "🎆 2027年 明けましておめでとうございます！主君に勝利あれ！",
     "tetLuckyBtn": "🧧 新春おみくじ",
-    "installAppBtn": "📲 ホーム画面に追加",
+    "installAppBtn": "ホーム画面に追加",
+    "installAppSub": "アプリ感覚で即起動 • PWA",
     "installIosHint": "iPhone/iPadの場合：共有(⎙) → ホーム画面に追加をタップ。",
     "installManualHint": "ブラウザメニュー(⋮) → ホーム画面に追加を選択。"
   }
