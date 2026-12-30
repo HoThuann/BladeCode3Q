@@ -1062,40 +1062,55 @@
         "🏮 Xuân 2027 đại cát: Công thành thắng lợi, chiến lực tăng vùn vụt!",
         "🌸 Chúc Chúa Công năm mới vạn sự như ý, kho quà luôn đầy ắp!",
         "🎆 Phát tài phát lộc: Nhận hết giftcode, dẫn đầu bảng xếp hạng!",
+        "🌼 Hoa mai nở rộ, Gia Cát Lượng bấm quẻ báo năm nay nhân phẩm cực đỉnh!",
+        "🐎 Mã đáo thành công: Lữ Bố cũng không cản nổi bước tiến quân của bạn!",
+        "✨ An khang thịnh vượng: Sức khỏe dồi dào, leo rank không biết mệt!",
+        "🪙 Tiền vô như nước: Vàng ngập kho, đá cường hóa xài hoài không hết!",
+        "🎉 Chúc mừng năm mới 2027: Đoàn kết quân đoàn, thống nhất thiên hạ!",
+        "🥂 Nâng ly đón Tết: Vui vẻ bên gia đình, tối vào game săn boss rớt đồ xịn!",
       ],
       en: [
         "🧧 New Year Blessing: May your pulls shine with SSR heroes!",
         "🏮 Spring 2027 Fortune: Endless victories and overflowing rewards!",
         "🌸 Happy New Year! Wishing your legion unstoppable power!",
         "🎆 Prosperity Ahead: Claim every code and rule the battlefield!",
+        "🌼 Blossoms of Luck: Your gear upgrades succeed on the first try!",
+        "🐎 Swift Victory: Even Lu Bu cannot match your momentum in 2027!",
+        "🪙 Golden Fortune: Unlimited gold and mythic shards in your mail!",
       ],
       "zh-CN": [
         "🧧 新春大吉：十连必出神将，宝箱开出满满红装！",
         "🏮 2027 鸿运当头：攻城拔寨无往不利，战力节节高升！",
+        "🌸 花开富贵：礼包码领到手软，军团称霸全服！",
+        "🎆 马到成功：新年欧气爆棚，强化锻造一发入魂！",
       ],
       "zh-TW": [
         "🧧 新春大吉：十連必出神將，寶箱開出滿滿紅裝！",
         "🏮 2027 鴻運當頭：攻城拔寨無往不利，戰力節節高升！",
+        "🌸 花開富貴：禮包碼領到手軟，軍團稱霸全服！",
+        "🎆 馬到成功：新年歐氣爆棚，強化鍛造一發入魂！",
       ],
       ko: [
         "🧧 새해 대박: 뽑기마다 SSR 장수 대풍년 기원!",
         "🏮 2027년 만사형통: 공성전 연승과 풍성한 보상!",
+        "🌸 꽃길만 걷자: 장비 강화 원트에 성공, 랭킹 1위 달성!",
       ],
       ja: [
         "🧧 新春大吉：ガチャで神将がザクザク出ますように！",
         "🏮 2027年 運気上昇：連戦連勝、報酬も山盛り！",
+        "🌸 桜舞う勝利：装備強化も一発成功、天下統一へ！",
       ],
     };
 
     const spawnTetBurst = (x, y) => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const icons = ["🌸", "✨", "🧧", "🎆", "🪙"];
-      for (let i = 0; i < 12; i++) {
+      const icons = ["🌸", "🌼", "🌸", "🌼", "🧧", "🎆", "✨", "🪙"];
+      for (let i = 0; i < 18; i++) {
         const spark = document.createElement("span");
         spark.className = "tet-spark";
         spark.textContent = icons[i % icons.length];
-        const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.35;
-        const dist = 45 + Math.random() * 65;
+        const angle = (Math.PI * 2 * i) / 18 + Math.random() * 0.35;
+        const dist = 50 + Math.random() * 75;
         spark.style.left = `${x}px`;
         spark.style.top = `${y}px`;
         spark.style.setProperty("--tx", `${Math.round(Math.cos(angle) * dist)}px`);

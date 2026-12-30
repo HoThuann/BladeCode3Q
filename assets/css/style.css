@@ -51,20 +51,34 @@ body.theme-tet-2027 {
 .tet-petal {
   position: absolute;
   top: -10%;
-  font-size: 1.05rem;
-  opacity: 0.45;
+  font-size: 1.1rem;
+  opacity: 0.68;
   animation: tetFall linear infinite;
   user-select: none;
 }
 
-.tet-p1 { left: 6%; animation-duration: 13s; animation-delay: 0s; }
-.tet-p2 { left: 18%; animation-duration: 16s; animation-delay: 2s; font-size: 0.85rem; }
-.tet-p3 { left: 32%; animation-duration: 14s; animation-delay: 4s; }
-.tet-p4 { left: 48%; animation-duration: 18s; animation-delay: 1s; font-size: 1.15rem; }
-.tet-p5 { left: 64%; animation-duration: 15s; animation-delay: 3s; }
-.tet-p6 { left: 77%; animation-duration: 17s; animation-delay: 5s; font-size: 0.85rem; }
-.tet-p7 { left: 88%; animation-duration: 13.5s; animation-delay: 2.5s; }
-.tet-p8 { left: 94%; animation-duration: 19s; animation-delay: 6s; }
+.tet-p1 { left: 4%; animation-duration: 11s; animation-delay: 0s; }
+.tet-p2 { left: 11%; animation-duration: 14s; animation-delay: 1.8s; font-size: 0.9rem; }
+.tet-p3 { left: 19%; animation-duration: 12.5s; animation-delay: 3.4s; }
+.tet-p4 { left: 26%; animation-duration: 16s; animation-delay: 0.8s; font-size: 1.2rem; }
+.tet-p5 { left: 33%; animation-duration: 13s; animation-delay: 2.6s; }
+.tet-p6 { left: 41%; animation-duration: 15s; animation-delay: 4.5s; font-size: 0.9rem; }
+.tet-p7 { left: 49%; animation-duration: 11.5s; animation-delay: 1.2s; }
+.tet-p8 { left: 56%; animation-duration: 17s; animation-delay: 5.5s; }
+.tet-p9 { left: 62%; animation-duration: 12s; animation-delay: 0.4s; font-size: 1.25rem; }
+.tet-p10 { left: 68%; animation-duration: 14.5s; animation-delay: 3.1s; }
+.tet-p11 { left: 74%; animation-duration: 10.5s; animation-delay: 6.2s; font-size: 0.95rem; }
+.tet-p12 { left: 80%; animation-duration: 13.5s; animation-delay: 1.9s; font-size: 1.2rem; }
+.tet-p13 { left: 86%; animation-duration: 15.5s; animation-delay: 4.1s; }
+.tet-p14 { left: 92%; animation-duration: 12s; animation-delay: 2.2s; }
+.tet-p15 { left: 8%; animation-duration: 16.5s; animation-delay: 7s; font-size: 1.2rem; }
+.tet-p16 { left: 23%; animation-duration: 13.8s; animation-delay: 5.8s; }
+.tet-p17 { left: 38%; animation-duration: 11.8s; animation-delay: 8.1s; font-size: 0.95rem; }
+.tet-p18 { left: 52%; animation-duration: 14.2s; animation-delay: 6.7s; font-size: 1.25rem; }
+.tet-p19 { left: 65%; animation-duration: 16s; animation-delay: 9s; }
+.tet-p20 { left: 78%; animation-duration: 12.6s; animation-delay: 7.4s; }
+.tet-p21 { left: 89%; animation-duration: 14.8s; animation-delay: 8.5s; font-size: 0.9rem; }
+.tet-p22 { left: 96%; animation-duration: 11.2s; animation-delay: 3.8s; }
 
 @keyframes tetFall {
   0% {
