@@ -1132,6 +1132,50 @@
     }
   }
 
+  function initInstallPrompt() {
+    const installBtn = document.getElementById("installAppBtn");
+    if (!installBtn) return;
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+    if (isStandalone) return;
+
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    let deferredPrompt = null;
+
+    if (isIos) {
+      installBtn.classList.remove("hidden");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.classList.remove("hidden");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      installBtn.classList.add("hidden");
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (outcome === "accepted") {
+          installBtn.classList.add("hidden");
+        }
+      } else if (isIos) {
+        showToastMessage(t("installIosHint"));
+      } else {
+        showToastMessage(t("installManualHint"));
+      }
+    });
+  }
+
+  initInstallPrompt();
   initNewYearCountdown();
   initAutoRedeem();
   init();

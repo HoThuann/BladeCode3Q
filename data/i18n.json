@@ -69,7 +69,10 @@
     "nyMinutes": "Phút",
     "nySeconds": "Giây",
     "nyArrived": "🎆 Chúc Mừng Năm Mới 2027! Chúc Chúa Công Bách Chiến Bách Thắng!",
-    "tetLuckyBtn": "🧧 Hái Lộc Xuân"
+    "tetLuckyBtn": "🧧 Hái Lộc Xuân",
+    "installAppBtn": "📲 Ghim ra màn hình",
+    "installIosHint": "Trên iPhone/iPad: bấm nút Chia sẻ (⎙) → Thêm vào MH chính.",
+    "installManualHint": "Mở menu trình duyệt (⋮) → Thêm vào màn hình chính."
   },
   "en": {
     "siteTitle": "Blade War: Three Kingdoms — Gift Code Vault",
@@ -141,7 +144,10 @@
     "nyMinutes": "Mins",
     "nySeconds": "Secs",
     "nyArrived": "🎆 Happy New Year 2027! May Victory Be Yours, My Lord!",
-    "tetLuckyBtn": "🧧 Lucky Draw"
+    "tetLuckyBtn": "🧧 Lucky Draw",
+    "installAppBtn": "📲 Pin to Home",
+    "installIosHint": "On iPhone/iPad: tap Share (⎙) → Add to Home Screen.",
+    "installManualHint": "Open browser menu (⋮) → Add to Home screen."
   },
   "zh-CN": {
     "siteTitle": "Blade War: Three Kingdoms — 礼包码中心",
@@ -213,7 +219,10 @@
     "nyMinutes": "分",
     "nySeconds": "秒",
     "nyArrived": "🎆 2027 新年快乐！祝主公旗开得胜，万事如意！",
-    "tetLuckyBtn": "🧧 抽新年签"
+    "tetLuckyBtn": "🧧 抽新年签",
+    "installAppBtn": "📲 添加到桌面",
+    "installIosHint": "在 iPhone/iPad 上：点击分享按钮 (⎙) → 添加到主屏幕。",
+    "installManualHint": "打开浏览器菜单 (⋮) → 添加到主屏幕。"
   },
   "zh-TW": {
     "siteTitle": "Blade War: Three Kingdoms — 禮包碼中心",
@@ -285,7 +294,10 @@
     "nyMinutes": "分",
     "nySeconds": "秒",
     "nyArrived": "🎆 2027 新年快樂！祝主公旗開得勝，萬事如意！",
-    "tetLuckyBtn": "🧧 抽新年籤"
+    "tetLuckyBtn": "🧧 抽新年籤",
+    "installAppBtn": "📲 加到主畫面",
+    "installIosHint": "在 iPhone/iPad 上：點擊分享按鈕 (⎙) → 加入主畫面。",
+    "installManualHint": "開啟瀏覽器選單 (⋮) → 加到主畫面。"
   },
   "ko": {
     "siteTitle": "Blade War: Three Kingdoms — 기프트 코드",
@@ -357,7 +369,10 @@
     "nyMinutes": "분",
     "nySeconds": "초",
     "nyArrived": "🎆 2027 새해 복 많이 받으세요! 주군의 승리를 기원합니다!",
-    "tetLuckyBtn": "🧧 새해 복주머니"
+    "tetLuckyBtn": "🧧 새해 복주머니",
+    "installAppBtn": "📲 홈 화면에 추가",
+    "installIosHint": "iPhone/iPad에서는 공유(⎙) → 홈 화면에 추가를 누르세요.",
+    "installManualHint": "브라우저 메뉴(⋮) → 홈 화면에 추가를 선택하세요."
   },
   "ja": {
     "siteTitle": "Blade War: Three Kingdoms — ギフトコード",
@@ -429,6 +444,9 @@
     "nyMinutes": "分",
     "nySeconds": "秒",
     "nyArrived": "🎆 2027年 明けましておめでとうございます！主君に勝利あれ！",
-    "tetLuckyBtn": "🧧 新春おみくじ"
+    "tetLuckyBtn": "🧧 新春おみくじ",
+    "installAppBtn": "📲 ホーム画面に追加",
+    "installIosHint": "iPhone/iPadの場合：共有(⎙) → ホーム画面に追加をタップ。",
+    "installManualHint": "ブラウザメニュー(⋮) → ホーム画面に追加を選択。"
   }
 }
