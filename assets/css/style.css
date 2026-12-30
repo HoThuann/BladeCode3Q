@@ -36,8 +36,9 @@
    ========================================= */
 body.theme-tet-2027 {
   background-image:
-    radial-gradient(circle at 15% 6%, rgba(245, 158, 11, 0.09), transparent 40%),
-    radial-gradient(circle at 85% 10%, rgba(185, 28, 28, 0.06), transparent 38%);
+    radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.11), transparent 42%),
+    radial-gradient(circle at 86% 10%, rgba(251, 191, 36, 0.12), transparent 40%),
+    radial-gradient(circle at 50% 0%, rgba(185, 28, 28, 0.05), transparent 36%);
 }
 
 .tet-decor-layer {
@@ -79,6 +80,8 @@ body.theme-tet-2027 {
 .tet-p20 { left: 78%; animation-duration: 12.6s; animation-delay: 7.4s; }
 .tet-p21 { left: 89%; animation-duration: 14.8s; animation-delay: 8.5s; font-size: 0.9rem; }
 .tet-p22 { left: 96%; animation-duration: 11.2s; animation-delay: 3.8s; }
+.tet-p23 { left: 28%; animation-duration: 15.2s; animation-delay: 5.1s; font-size: 0.95rem; }
+.tet-p24 { left: 71%; animation-duration: 14.6s; animation-delay: 2.9s; font-size: 0.95rem; }
 
 @keyframes tetFall {
   0% {
@@ -208,8 +211,8 @@ body.theme-tet-2027 .site-header {
   margin-bottom: 1.25rem;
   padding: 0.95rem 1.25rem;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(251, 191, 36, 0.32);
-  background: linear-gradient(125deg, rgba(127, 29, 29, 0.2) 0%, rgba(17, 18, 24, 0.94) 48%, rgba(217, 119, 6, 0.12) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  background: linear-gradient(125deg, rgba(16, 185, 129, 0.12) 0%, rgba(17, 18, 24, 0.94) 48%, rgba(245, 158, 11, 0.14) 100%);
   box-shadow: var(--shadow-panel);
 }
 
@@ -1065,6 +1068,9 @@ body {
 }
 
 .vault-action-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   padding: 0.45rem 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
