@@ -553,7 +553,7 @@
 
     try {
       const [i18nRes, codesRes] = await Promise.all([
-        fetch("./data/i18n.json", { cache: "no-store" }),
+        fetch(`./data/i18n.json?v=${Date.now()}`, { cache: "no-store" }),
         fetch(`./data/codes.json?v=${Date.now()}`, { cache: "no-store" }),
       ]);
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = "bladecode3q-v1";
+const CACHE_NAME = "bladecode3q-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -30,8 +30,13 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for codes.json and HTML so new gift codes appear immediately
-  if (url.pathname.endsWith("/codes.json") || req.mode === "navigate") {
+  // Network-first for data JSON, HTML, CSS, and JS so updates appear immediately
+  if (
+    url.pathname.endsWith(".json") ||
+    url.pathname.endsWith(".css") ||
+    url.pathname.endsWith(".js") ||
+    req.mode === "navigate"
+  ) {
     event.respondWith(
       fetch(req)
         .then((res) => {
