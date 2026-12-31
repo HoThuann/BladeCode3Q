@@ -595,6 +595,8 @@ body {
   color: var(--text-secondary);
   font-size: 0.96rem;
   line-height: 1.62;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .hero-cta-row {
@@ -1874,20 +1876,32 @@ body {
   z-index: 1000;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  max-width: calc(100vw - 2rem);
-  padding: 0.65rem 1.15rem;
-  border-radius: 999px;
-  background: rgba(17, 18, 24, 0.96);
-  border: 1px solid rgba(16, 185, 129, 0.45);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  gap: 0.6rem;
+  width: max-content;
+  max-width: min(460px, calc(100vw - 1.75rem));
+  padding: 0.72rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(15, 17, 23, 0.96);
+  border: 1px solid rgba(16, 185, 129, 0.48);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
   opacity: 0;
   pointer-events: none;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
   transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+@media (max-width: 640px) {
+  .copy-toast {
+    width: calc(100vw - 1.75rem);
+    bottom: 1rem;
+    padding: 0.72rem 0.95rem;
+    font-size: 0.84rem;
+  }
 }
 
 .copy-toast.show {
