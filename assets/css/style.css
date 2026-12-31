@@ -289,6 +289,31 @@ body.theme-tet-2027 .site-header {
   font-size: 0.98rem;
   font-weight: 700;
   color: var(--amber-gold);
+  line-height: 1.45;
+}
+
+.ny-arrived-msg.is-celebrating {
+  color: #fde68a;
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+  animation: nyCelebratePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes nyCelebratePulse {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.18);
+  }
+}
+
+.ny-fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
 }
 
 @media (max-width: 640px) {
