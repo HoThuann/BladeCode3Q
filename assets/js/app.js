@@ -890,6 +890,18 @@
     renderAccountChips();
 
     const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const LAST_REDEEM_AT_KEY = "bw_last_redeem_at";
+    const RATE_LIMIT_BACKOFF_MS = [4000, 7000, 12000];
+    const BASE_CODE_DELAY_MS = 1800;
+    const COOLDOWN_CODE_DELAY_MS = 3200;
+    const INTER_RUN_COOLDOWN_MS = 5000;
+
+    function isRateLimitedResponse(res, json) {
+      if (res && res.status === 429) return true;
+      if (json && (json.code === 100009 || json.code === 429)) return true;
+      const detail = json && json.detail ? String(json.detail) : "";
+      return /limited|rate|too\s*many|frequent|頻繁|频繁|稍后|過快|过快/i.test(detail);
+    }
 
     redeemBtn.addEventListener("click", async () => {
       const userId = userIdInput.value.trim();
@@ -934,9 +946,19 @@
       logEl.classList.remove("hidden");
       statusEl.classList.remove("hidden");
 
+      const lastRunAt = Number(localStorage.getItem(LAST_REDEEM_AT_KEY) || 0);
+      const sinceLast = Date.now() - lastRunAt;
+      if (lastRunAt > 0 && sinceLast < INTER_RUN_COOLDOWN_MS) {
+        const waitMs = INTER_RUN_COOLDOWN_MS - sinceLast;
+        const waitSec = Math.ceil(waitMs / 1000);
+        statusEl.textContent = t("autoRedeemCooldown").replace("{sec}", String(waitSec));
+        await sleep(waitMs);
+      }
+
       let successCount = 0;
       let alreadyUsedCount = 0;
       let failCount = 0;
+      let hitRateLimit = false;
 
       for (let i = 0; i < targetCodes.length; i++) {
         const codeStr = String(targetCodes[i].code).trim();
@@ -960,12 +982,30 @@
             userId
           )}&code=${encodeURIComponent(codeStr)}&region=global&cloud_id=167`;
           let res = await fetch(url, { method: "GET" });
-          let json = await res.json();
-
-          if (json && json.code === 100009) {
-            await sleep(3000);
-            res = await fetch(url, { method: "GET" });
+          let json = null;
+          try {
             json = await res.json();
+          } catch {
+            json = null;
+          }
+
+          for (
+            let attempt = 0;
+            attempt < RATE_LIMIT_BACKOFF_MS.length && isRateLimitedResponse(res, json);
+            attempt++
+          ) {
+            hitRateLimit = true;
+            const waitMs = RATE_LIMIT_BACKOFF_MS[attempt];
+            statusEl.textContent = t("autoRedeemRateRetry")
+              .replace("{code}", codeStr)
+              .replace("{sec}", String(Math.round(waitMs / 1000)));
+            await sleep(waitMs);
+            res = await fetch(url, { method: "GET" });
+            try {
+              json = await res.json();
+            } catch {
+              json = null;
+            }
           }
 
           if (json && (json.code === 0 || json.code === 200)) {
@@ -980,18 +1020,16 @@
             msgSpan.textContent = t("autoRedeemUsed");
             state.usedCodes.add(codeStr.toUpperCase());
             redeemedForUser.add(codeStr.toUpperCase());
+          } else if (isRateLimitedResponse(res, json)) {
+            failCount++;
+            hitRateLimit = true;
+            msgSpan.className = "log-err";
+            msgSpan.textContent = t("autoRedeemRateLimited");
           } else {
             failCount++;
             msgSpan.className = "log-err";
             const detail = json && json.detail ? String(json.detail) : "";
-            if (detail.includes("操作太頻繁") || detail.includes("频繁")) {
-              msgSpan.textContent =
-                state.lang === "vi"
-                  ? "Thao tác quá nhanh, thử lại sau"
-                  : `Rate limited (${json.code})`;
-            } else {
-              msgSpan.textContent = detail || `Error (${json ? json.code : res.status})`;
-            }
+            msgSpan.textContent = detail || `Error (${json ? json.code : res.status})`;
           }
         } catch (err) {
           failCount++;
@@ -1005,10 +1043,11 @@
         logEl.scrollTop = logEl.scrollHeight;
 
         if (i < targetCodes.length - 1) {
-          await sleep(1200);
+          await sleep(hitRateLimit ? COOLDOWN_CODE_DELAY_MS : BASE_CODE_DELAY_MS);
         }
       }
 
+      localStorage.setItem(LAST_REDEEM_AT_KEY, String(Date.now()));
       localStorage.setItem(redeemedKey, JSON.stringify(Array.from(redeemedForUser)));
       saveUsedCodes(state.usedCodes);
       if (typeof renderCodes === "function") {
