@@ -1,7 +1,24 @@
 {
-  "lastUpdated": "2026-12-30T12:44:48.000Z",
-  "lastChecked": "2026-12-31T11:30:02.519Z",
+  "lastUpdated": "2026-12-31T16:26:44.000Z",
+  "lastChecked": "2026-12-31T16:26:44.000Z",
   "codes": [
+    {
+      "code": "HAPPY2027",
+      "status": "active",
+      "releaseDate": "2026-12-31",
+      "expiryDate": null,
+      "sourceChannelId": "gift-codes",
+      "sourceMessageId": "manual-happy2027",
+      "rewards": {
+        "vi": "Quà Năm Mới 2027 (HAPPY2027)",
+        "en": "New Year 2027 Gift Code (HAPPY2027)",
+        "zh-CN": "2027 新年礼包码奖励 (HAPPY2027)",
+        "zh-TW": "2027 新年禮包碼獎勵 (HAPPY2027)",
+        "ko": "2027 새해 기프트 코드 보상 (HAPPY2027)",
+        "ja": "2027 新年ギフトコード報酬 (HAPPY2027)"
+      },
+      "verified": true
+    },
     {
       "code": "LUCKYBOX",
       "status": "active",
