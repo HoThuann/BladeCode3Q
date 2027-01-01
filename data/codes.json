@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-31T16:26:44.000Z",
-  "lastChecked": "2026-12-31T18:58:43.870Z",
+  "lastUpdated": "2027-01-01T00:17:20.756Z",
+  "lastChecked": "2027-01-01T00:17:20.756Z",
   "codes": [
     {
       "code": "HAPPY2027",
@@ -174,7 +174,7 @@
     },
     {
       "code": "26DAILYSPIN",
-      "status": "active",
+      "status": "expired",
       "releaseDate": "2026-12-11",
       "expiryDate": "2026-12-31",
       "sourceChannelId": "1554103025256112149",
