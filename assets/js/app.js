@@ -52,6 +52,7 @@
     search: "",
     i18n: {},
     codes: [],
+    lastUpdated: null,
     usedCodes: loadUsedCodes(),
   };
 
@@ -227,7 +228,7 @@
     const relMs = Date.parse(`${item.releaseDate}T00:00:00Z`);
     if (Number.isNaN(relMs)) return false;
     const diffMs = Date.now() - relMs;
-    return diffMs >= 0 && diffMs <= 48 * 3600000;
+    return diffMs >= 0 && diffMs <= 7 * 24 * 3600000;
   }
 
   function isExpiringSoon(item) {
@@ -419,7 +420,9 @@
         els.langTrigger.setAttribute("aria-expanded", "false");
         updateLangUI();
         applyTranslations();
+        updateTetToggleLabel();
         updateMemeQuote();
+        renderRecentUpdates();
         renderCodes();
       });
     });
@@ -560,6 +563,76 @@
     });
   }
 
+  function renderRecentUpdates() {
+    const bar = document.getElementById("recentUpdatesBar");
+    const listEl = document.getElementById("recentUpdatesList");
+    const timeEl = document.getElementById("recentUpdatedAt");
+    if (!bar || !listEl) return;
+
+    const newest = state.codes
+      .filter((c) => getEffectiveStatus(c) === "active" && c.code)
+      .slice()
+      .sort((a, b) => String(b.releaseDate || "").localeCompare(String(a.releaseDate || "")))
+      .slice(0, 4);
+
+    if (newest.length === 0) {
+      bar.classList.add("hidden");
+      return;
+    }
+
+    if (timeEl) {
+      if (state.lastUpdated) {
+        const d = new Date(state.lastUpdated);
+        timeEl.textContent = Number.isNaN(d.getTime())
+          ? ""
+          : `${t("lastUpdated")}: ${d.toLocaleDateString(state.lang === "vi" ? "vi-VN" : undefined)}`;
+      } else {
+        timeEl.textContent = "";
+      }
+    }
+
+    listEl.innerHTML = "";
+    newest.forEach((item) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "recent-code-chip";
+      chip.title = item.rewards?.[state.lang] || item.rewards?.en || item.code;
+
+      const dot = document.createElement("span");
+      dot.className = "recent-code-dot";
+      dot.setAttribute("aria-hidden", "true");
+
+      const codeSpan = document.createElement("span");
+      codeSpan.textContent = item.code;
+
+      chip.append(dot, codeSpan);
+      chip.addEventListener("click", () => copyCode(item.code, chip));
+      listEl.appendChild(chip);
+    });
+
+    bar.classList.remove("hidden");
+  }
+
+  function populateReportDatalist() {
+    const datalist = document.getElementById("activeCodesDatalist");
+    if (!datalist) return;
+    datalist.innerHTML = "";
+    state.codes.forEach((item) => {
+      if (!item || !item.code) return;
+      const opt = document.createElement("option");
+      opt.value = item.code;
+      datalist.appendChild(opt);
+    });
+  }
+
+  function updateTetToggleLabel() {
+    const btn = document.getElementById("toggleTetThemeBtn");
+    if (!btn) return;
+    const isOff = document.body.classList.contains("tet-effects-off");
+    btn.setAttribute("aria-pressed", String(!isOff));
+    btn.textContent = isOff ? t("toggleTetEffectsOn") : t("toggleTetEffectsOff");
+  }
+
   async function init() {
     state.lang = resolveInitialLang();
     updateLangUI();
@@ -577,9 +650,13 @@
       state.i18n = await i18nRes.json();
       const codesPayload = await codesRes.json();
       state.codes = Array.isArray(codesPayload.codes) ? codesPayload.codes : [];
+      state.lastUpdated = codesPayload.lastUpdated || null;
 
       applyTranslations();
+      updateTetToggleLabel();
       renderStats();
+      renderRecentUpdates();
+      populateReportDatalist();
       renderCodes();
     } catch (err) {
       console.error(err);
@@ -1079,8 +1156,8 @@
     const secsEl = document.getElementById("nySeconds");
     if (!gridEl || !daysEl || !hoursEl || !minsEl || !secsEl) return;
 
-    const targetMs = new Date(2027, 0, 1, 0, 0, 0).getTime();
-    const celebrateEndMs = new Date(2027, 0, 2, 0, 0, 0).getTime();
+    const targetMs = new Date(2027, 1, 6, 0, 0, 0).getTime();
+    const celebrateEndMs = new Date(2027, 1, 9, 0, 0, 0).getTime();
     const pad = (n) => String(n).padStart(2, "0");
     let fireworksStarted = false;
 
@@ -1414,7 +1491,325 @@
     });
   }
 
+  function initTetEffectsToggle() {
+    const btn = document.getElementById("toggleTetThemeBtn");
+    const STORAGE_TET_KEY = "bw_tet_effects";
+    const saved = localStorage.getItem(STORAGE_TET_KEY);
+    if (saved === "off") {
+      document.body.classList.add("tet-effects-off");
+    }
+    updateTetToggleLabel();
+
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const nextOff = !document.body.classList.contains("tet-effects-off");
+      document.body.classList.toggle("tet-effects-off", nextOff);
+      localStorage.setItem(STORAGE_TET_KEY, nextOff ? "off" : "on");
+      updateTetToggleLabel();
+    });
+  }
+
+  function initShareCardExport() {
+    const exportBtn = document.getElementById("exportCardBtn");
+    const modal = document.getElementById("shareCardModal");
+    const backdrop = document.getElementById("shareCardBackdrop");
+    const closeBtn = document.getElementById("shareCardClose");
+    const previewImg = document.getElementById("shareCardPreview");
+    const downloadBtn = document.getElementById("downloadCardImageBtn");
+    const copyImgBtn = document.getElementById("copyCardImageBtn");
+    if (!exportBtn || !modal || !previewImg) return;
+
+    let currentCanvas = null;
+
+    const setModalOpen = (open) => {
+      modal.classList.toggle("hidden", !open);
+      modal.setAttribute("aria-hidden", open ? "false" : "true");
+      document.body.style.overflow = open ? "hidden" : "";
+    };
+
+    const drawRoundRect = (ctx, x, y, w, h, r) => {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    };
+
+    const loadLogo = () =>
+      new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = "./img/logo.webp";
+      });
+
+    exportBtn.addEventListener("click", async () => {
+      const activeCodes = state.codes.filter((c) => getEffectiveStatus(c) === "active");
+      if (activeCodes.length === 0) {
+        showToastMessage(t("copyAllEmpty"));
+        return;
+      }
+
+      const displayCodes = activeCodes.slice(0, 16);
+      const cols = displayCodes.length > 6 ? 2 : 1;
+      const rows = Math.ceil(displayCodes.length / cols);
+      const width = 1080;
+      const cardH = 88;
+      const gap = 16;
+      const headerH = 175;
+      const footerH = 88;
+      const height = headerH + rows * (cardH + gap) + footerH;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      // Background
+      const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+      bgGrad.addColorStop(0, "#0b0d14");
+      bgGrad.addColorStop(0.55, "#131724");
+      bgGrad.addColorStop(1, "#090b10");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Outer gold frame
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
+      ctx.lineWidth = 3;
+      drawRoundRect(ctx, 20, 20, width - 40, height - 40, 24);
+      ctx.stroke();
+
+      // Logo + Header
+      const logo = await loadLogo();
+      const padX = 52;
+      let titleX = padX;
+      if (logo) {
+        ctx.save();
+        drawRoundRect(ctx, padX, 46, 76, 76, 16);
+        ctx.clip();
+        ctx.drawImage(logo, padX, 46, 76, 76);
+        ctx.restore();
+        titleX = padX + 96;
+      }
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "800 32px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("BLADE WAR: THREE KINGDOMS", titleX, 82);
+
+      const dateStr = new Date().toLocaleDateString(state.lang === "vi" ? "vi-VN" : "en-US");
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "600 20px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText(`${t("shareCardSubtitle")} • ${dateStr} (${activeCodes.length})`, titleX, 114);
+
+      // Divider
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.22)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padX, 146);
+      ctx.lineTo(width - padX, 146);
+      ctx.stroke();
+
+      // Code cards
+      const gridW = width - padX * 2;
+      const colW = cols === 2 ? (gridW - gap) / 2 : gridW;
+
+      displayCodes.forEach((item, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const x = padX + col * (colW + gap);
+        const y = headerH + row * (cardH + gap);
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
+        drawRoundRect(ctx, x, y, colW, cardH, 14);
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.25)";
+        ctx.lineWidth = 1.2;
+        drawRoundRect(ctx, x, y, colW, cardH, 14);
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "700 24px 'JetBrains Mono', monospace";
+        ctx.fillText(item.code, x + 18, y + 36);
+
+        const rawReward = item.rewards?.[state.lang] || item.rewards?.en || "";
+        const maxChars = cols === 2 ? 42 : 82;
+        const rewardStr =
+          rawReward.length > maxChars ? `${rawReward.slice(0, maxChars - 1)}…` : rawReward;
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "500 16px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText(rewardStr, x + 18, y + 66);
+      });
+
+      // Footer
+      const footerY = height - 44;
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 18px 'Be Vietnam Pro', sans-serif";
+      const siteHost = window.location.host || "bladecode3q.vercel.app";
+      ctx.fillText(`🔗 ${siteHost}${window.location.pathname}`, padX, footerY);
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.textAlign = "right";
+      ctx.fillText("1017 - M Thuận", width - padX, footerY);
+      ctx.textAlign = "left";
+
+      currentCanvas = canvas;
+      previewImg.src = canvas.toDataURL("image/png");
+      setModalOpen(true);
+      trackEvent("/event/export-card", `Export Share Card (${activeCodes.length})`);
+    });
+
+    if (downloadBtn) {
+      downloadBtn.addEventListener("click", () => {
+        if (!currentCanvas) return;
+        const link = document.createElement("a");
+        const stamp = new Date().toISOString().slice(0, 10);
+        link.download = `bladewar-giftcodes-${stamp}.png`;
+        link.href = currentCanvas.toDataURL("image/png");
+        link.click();
+      });
+    }
+
+    if (copyImgBtn) {
+      copyImgBtn.addEventListener("click", async () => {
+        if (!currentCanvas) return;
+        if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
+          showToastMessage(t("copyCardUnsupported"));
+          return;
+        }
+        try {
+          const blob = await new Promise((resolve) => currentCanvas.toBlob(resolve, "image/png"));
+          if (!blob) throw new Error("Blob failed");
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          showToastMessage(t("copyCardSuccess"));
+        } catch {
+          showToastMessage(t("copyCardUnsupported"));
+        }
+      });
+    }
+
+    if (backdrop) backdrop.addEventListener("click", () => setModalOpen(false));
+    if (closeBtn) closeBtn.addEventListener("click", () => setModalOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+        setModalOpen(false);
+      }
+    });
+  }
+
+  const REPORT_API_BASE = window.location.hostname.endsWith(".vercel.app")
+    ? "/api/report"
+    : "https://bladecode3q.vercel.app/api/report";
+
+  function initReportModal() {
+    const openBtn = document.getElementById("openReportBtn");
+    const modal = document.getElementById("reportModal");
+    const backdrop = document.getElementById("reportModalBackdrop");
+    const closeBtn = document.getElementById("reportModalClose");
+    const form = document.getElementById("reportForm");
+    const codeInput = document.getElementById("reportCodeInput");
+    const noteInput = document.getElementById("reportNoteInput");
+    const statusEl = document.getElementById("reportStatusMsg");
+    const submitBtn = document.getElementById("reportSubmitBtn");
+    const emailFallback = document.getElementById("reportEmailFallback");
+    if (!openBtn || !modal || !form || !codeInput) return;
+
+    const setModalOpen = (open) => {
+      modal.classList.toggle("hidden", !open);
+      modal.setAttribute("aria-hidden", open ? "false" : "true");
+      document.body.style.overflow = open ? "hidden" : "";
+      if (open) {
+        if (statusEl) {
+          statusEl.className = "report-status hidden";
+          statusEl.textContent = "";
+        }
+        if (emailFallback) emailFallback.classList.add("hidden");
+        setTimeout(() => codeInput.focus(), 50);
+      }
+    };
+
+    openBtn.addEventListener("click", () => setModalOpen(true));
+    if (backdrop) backdrop.addEventListener("click", () => setModalOpen(false));
+    if (closeBtn) closeBtn.addEventListener("click", () => setModalOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+        setModalOpen(false);
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const typeEl = form.querySelector('input[name="reportType"]:checked');
+      const type = typeEl ? typeEl.value : "expired";
+      const code = codeInput.value.trim().toUpperCase();
+      const note = noteInput ? noteInput.value.trim() : "";
+
+      if (!code) {
+        codeInput.focus();
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (emailFallback) emailFallback.classList.add("hidden");
+      if (statusEl) {
+        statusEl.className = "report-status";
+        statusEl.textContent = t("reportSending");
+      }
+
+      const subject = encodeURIComponent(
+        type === "new_code" ? `[BladeCode3Q] New Code: ${code}` : `[BladeCode3Q] Expired Code: ${code}`
+      );
+      const body = encodeURIComponent(`Type: ${type}\nCode: ${code}\nNote: ${note || "(none)"}`);
+      if (emailFallback) {
+        emailFallback.href = `mailto:goldenbiuz6@gmail.com?subject=${subject}&body=${body}`;
+      }
+
+      try {
+        const res = await fetch(REPORT_API_BASE, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ type, code, note }),
+        });
+        const data = await res.json().catch(() => null);
+
+        if (res.ok && data && data.ok) {
+          if (statusEl) {
+            statusEl.className = "report-status is-ok";
+            statusEl.textContent = t("reportSuccess");
+          }
+          codeInput.value = "";
+          if (noteInput) noteInput.value = "";
+          trackEvent(`/event/report/${type}`, `Report: ${code}`);
+        } else {
+          if (statusEl) {
+            statusEl.className = "report-status is-err";
+            statusEl.textContent = t("reportFallbackMsg");
+          }
+          if (emailFallback) emailFallback.classList.remove("hidden");
+        }
+      } catch {
+        if (statusEl) {
+          statusEl.className = "report-status is-err";
+          statusEl.textContent = t("reportFallbackMsg");
+        }
+        if (emailFallback) emailFallback.classList.remove("hidden");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
   initLegalModal();
+  initReportModal();
+  initShareCardExport();
+  initTetEffectsToggle();
   initInstallPrompt();
   initNewYearCountdown();
   initAutoRedeem();

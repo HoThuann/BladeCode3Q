@@ -24,7 +24,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261213" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=20270102" />
 </head>
 
 <body class="theme-tet-2027">
@@ -120,9 +120,12 @@
   <main class="container main-content">
     <section class="ny-countdown-banner" id="nyCountdownBanner" aria-label="New Year 2027 Countdown">
       <div class="ny-banner-left">
-        <span class="ny-theme-pill" data-i18n="nyThemeBadge">🏮 New Year 2027</span>
-        <h2 class="ny-title" data-i18n="nyCountdownTitle">New Year 2027 Countdown</h2>
-        <button type="button" id="tetLuckyBtn" class="ny-lucky-btn" data-i18n="tetLuckyBtn">🧧 Lucky Draw</button>
+        <span class="ny-theme-pill" data-i18n="nyThemeBadge">🏮 Lunar New Year 2027</span>
+        <h2 class="ny-title" data-i18n="nyCountdownTitle">Lunar New Year 2027 Countdown</h2>
+        <div class="ny-banner-actions">
+          <button type="button" id="tetLuckyBtn" class="ny-lucky-btn" data-i18n="tetLuckyBtn">🧧 Lucky Draw</button>
+          <button type="button" id="toggleTetThemeBtn" class="ny-theme-toggle" data-i18n="toggleTetEffectsOff" aria-pressed="true">✨ Effects: ON</button>
+        </div>
       </div>
       <div class="ny-countdown-grid" id="nyCountdownGrid">
         <div class="ny-unit">
@@ -258,6 +261,14 @@
       </div>
     </section>
 
+    <section id="recentUpdatesBar" class="recent-updates-bar hidden" aria-label="Recently updated codes">
+      <div class="recent-updates-head">
+        <span class="recent-updates-badge" data-i18n="recentUpdatesTitle">🔥 Recently Updated</span>
+        <span id="recentUpdatedAt" class="recent-updated-time"></span>
+      </div>
+      <div id="recentUpdatesList" class="recent-updates-list"></div>
+    </section>
+
     <section id="vault" class="command-bar" aria-label="Filter and search">
       <div class="search-wrap">
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -303,6 +314,12 @@
         </button>
         <button type="button" id="shareCodesBtn" class="vault-action-btn" data-i18n="shareCodesBtn">
           Share codes
+        </button>
+        <button type="button" id="exportCardBtn" class="vault-action-btn" data-i18n="exportCardBtn">
+          Save Image
+        </button>
+        <button type="button" id="openReportBtn" class="vault-action-btn" data-i18n="reportOpenBtn">
+          Report / Submit
         </button>
         <a href="./feed.xml" target="_blank" rel="noopener noreferrer" class="vault-action-btn" title="RSS Feed">
           RSS
@@ -484,7 +501,71 @@
     </div>
   </div>
 
-  <script src="./assets/js/app.js?v=20261213" defer></script>
+  <div id="shareCardModal" class="legal-modal hidden" role="dialog" aria-modal="true"
+    aria-labelledby="shareCardModalTitle" aria-hidden="true">
+    <div class="legal-modal-backdrop" id="shareCardBackdrop"></div>
+    <div class="legal-modal-dialog share-card-dialog">
+      <div class="legal-modal-head">
+        <h2 id="shareCardModalTitle" class="legal-modal-title" data-i18n="shareCardTitle">Today's Gift Code Card</h2>
+        <button type="button" id="shareCardClose" class="legal-modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="legal-modal-body share-card-body">
+        <img id="shareCardPreview" class="share-card-preview" alt="Gift Code Share Card" />
+      </div>
+      <div class="legal-modal-foot share-card-foot">
+        <button type="button" id="copyCardImageBtn" class="vault-action-btn" data-i18n="copyCardImageBtn">Copy Image</button>
+        <button type="button" id="downloadCardImageBtn" class="legal-modal-btn" data-i18n="downloadCardImageBtn">Download PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="reportModal" class="legal-modal hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle"
+    aria-hidden="true">
+    <div class="legal-modal-backdrop" id="reportModalBackdrop"></div>
+    <div class="legal-modal-dialog report-modal-dialog">
+      <div class="legal-modal-head">
+        <h2 id="reportModalTitle" class="legal-modal-title" data-i18n="reportModalTitle">Report / Submit Gift Code</h2>
+        <button type="button" id="reportModalClose" class="legal-modal-close" aria-label="Close">✕</button>
+      </div>
+      <form id="reportForm" class="legal-modal-body report-form">
+        <div class="report-type-group" role="radiogroup" aria-label="Report type">
+          <label class="report-type-option">
+            <input type="radio" name="reportType" value="expired" checked />
+            <span data-i18n="reportTypeExpired">⚠️ Code Expired / Broken</span>
+          </label>
+          <label class="report-type-option">
+            <input type="radio" name="reportType" value="new_code" />
+            <span data-i18n="reportTypeNew">🎁 Submit New Code</span>
+          </label>
+        </div>
+
+        <label class="report-field">
+          <span class="report-label" data-i18n="reportCodeLabel">Gift Code</span>
+          <input type="text" id="reportCodeInput" class="auto-redeem-input" list="activeCodesDatalist"
+            data-i18n-placeholder="reportCodePlaceholder" placeholder="Enter gift code..." maxlength="64" required
+            autocomplete="off" />
+          <datalist id="activeCodesDatalist"></datalist>
+        </label>
+
+        <label class="report-field">
+          <span class="report-label" data-i18n="reportNoteLabel">Note / Reward (optional)</span>
+          <textarea id="reportNoteInput" class="report-textarea" rows="3" maxlength="300"
+            data-i18n-placeholder="reportNotePlaceholder"
+            placeholder="Describe the issue or reward details..."></textarea>
+        </label>
+
+        <div id="reportStatusMsg" class="report-status hidden" aria-live="polite"></div>
+
+        <div class="report-form-actions">
+          <a id="reportEmailFallback" href="mailto:goldenbiuz6@gmail.com" class="vault-action-btn hidden"
+            data-i18n="reportEmailFallbackBtn">Send via Email ↗</a>
+          <button type="submit" id="reportSubmitBtn" class="legal-modal-btn" data-i18n="reportSubmitBtn">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./assets/js/app.js?v=20270102" defer></script>
   <script data-goatcounter="https://goldenbiu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 
