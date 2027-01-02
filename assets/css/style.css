@@ -3122,16 +3122,13 @@ body.tet-effects-off .tet-decor-layer {
     font-size: 0.78rem;
   }
 
-  .vault-action-btns .vault-action-primary {
-    grid-column: 1 / -1;
-    min-height: 42px;
-    font-size: 0.86rem;
+  .vault-action-btns #shareCodesBtn,
+  .vault-action-btns a[title="RSS Feed"] {
+    display: none;
   }
 
-  .vault-action-btns a[title="RSS Feed"] {
-    grid-column: 1 / -1;
-    min-height: 32px;
-    font-size: 0.74rem;
-    opacity: 0.82;
+  .vault-action-btns .vault-action-primary {
+    min-height: 40px;
+    font-size: 0.82rem;
   }
 }

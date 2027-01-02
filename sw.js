@@ -1,4 +1,4 @@
-const CACHE_NAME = "bladecode3q-v3";
+const CACHE_NAME = "bladecode3q-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
